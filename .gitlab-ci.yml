@@ -13,3 +13,4 @@ pages:
       when: never # No runners will run on branches other than main
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: always
+      
