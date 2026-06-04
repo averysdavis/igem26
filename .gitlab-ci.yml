@@ -8,8 +8,15 @@ pages:
   artifacts:
     paths:
       - public
+    # Add these exclusions to keep artifacts small
+    exclude:
+      - "public/node_modules/**"
+      - "public/**/*.pyc"
+      - "public/**/__pycache__/**"
+      - "public/**/*.log"
+    expire_in: 1 week  # Automatically delete artifacts after a week
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-      when: never # No runners will run on branches other than main
+      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: always
