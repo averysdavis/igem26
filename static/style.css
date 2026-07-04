@@ -2,7 +2,7 @@
 body { padding-top: 56px; }
 .left-aligned { margin-left: auto; }
 .bg-dark { background-color: #343a40 !important; }
-.bg-hero { background-color: #45b06cff; }
+.bg-hero { background-color: rgb(35, 45, 240); }
 
 /* CALLOUT */
 .bd-callout { padding:1.25rem; margin-top:1.25rem; margin-bottom:1.25rem; border:1px solid #e9ecef; border-left-width:.25rem; border-radius:.25rem }
@@ -19,3 +19,7 @@ footer a { color: white; font-weight: bold; text-decoration: none; }
 footer a:hover { color: white; text-decoration: underline; }
 
 /*provided by iGEM: DON'T TOUCH */
+
+body{
+    text-decoration:underline;
+}
