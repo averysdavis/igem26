@@ -43,7 +43,7 @@ The static assets are in the `static` directory. The layout and templates are in
     |__ dependencies.txt    -> Software dependencies from the Python code
 
 ### Static content (photos, files, etc)
-This is on the iGEM cdn. The directory is as follows:
+This is on the iGEM cdn. To upload files go to [iGEM'S upload tool](https://teams.igem.org/6080/deliverables/wiki/uploads), and make sure you are logged in. The directory is as follows:
 
     |__ general/             -> Used across the wiki (headers, footer, etc)
     |__ home/                -> Files for home page
