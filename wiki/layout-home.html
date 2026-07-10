@@ -12,12 +12,7 @@
     <link href="{{ url_for('static', filename = 'bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom CSS -->
-    {% block general_css %}
-    <link href="{{ url_for('static', filename = 'style.css') }}" rel="stylesheet">
-    {% endblock %}
-
-    <!-- Page-specific CSS -->
-    {% block extra_css %}{% endblock %}
+    <link href="{{ url_for('static', filename = 'css/home.css') }}" rel="stylesheet">
 
     <title>{% block title %}{% endblock %} | KhanLab-BayArea - iGEM 2026</title>
 

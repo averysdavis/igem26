@@ -3,11 +3,6 @@
 {% block title %}Home{% endblock %}
 {% block lead %}<b>Your iGEM Journey Begins Here!</b> We wish you a successful and rewarding season!{% endblock %}
 
-{% block extra_css %}
-{# Exclude general style.css from home page #}
-<link href="{{ url_for('static', filename = 'css/home.css') }}" rel="stylesheet">
-{% endblock %}
-
 {% block page_content %}
 
 <div class="row">
