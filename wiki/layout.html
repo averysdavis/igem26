@@ -11,14 +11,13 @@
     <!-- Bootstrap CSS -->
     <link href="{{ url_for('static', filename = 'bootstrap.min.css') }}" rel="stylesheet">
 
-    <!-- General CSS -->
+    <!-- Custom CSS -->
     {% block general_css %}
     <link href="{{ url_for('static', filename = 'style.css') }}" rel="stylesheet">
     {% endblock %}
 
     <!-- Page-specific CSS -->
     {% block extra_css %}{% endblock %}
-
 
     <title>{% block title %}{% endblock %} | KhanLab-BayArea - iGEM 2026</title>
 
@@ -51,11 +50,8 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="{{ url_for('static', filename = 'bootstrap.bundle.min.js') }}"></script>
 
-  <!-- Bootstrap Bundle with Popper -->
-  <script src="{{ url_for('static', filename = 'bootstrap.bundle.min.js') }}"></script>
-
-  <!-- Page-specific JavaScript -->
-  {% block extra_js %}{% endblock %}
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
 </body>
 
 </html>
