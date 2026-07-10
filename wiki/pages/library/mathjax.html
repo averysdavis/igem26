@@ -12,25 +12,6 @@
 </style>
 {% endblock %}
 
-{% block extra_js %}
-<!-- MathJax config must be defined before loading mathjax.js -->
-<script>
-    MathJax = {
-        tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']]
-        },
-        svg: {
-            fontCache: 'global'
-        },
-        options: {
-            enableMenu: false
-        }
-    };
-</script>
-<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
-{% endblock %}
-
 {% block page_content %}
 
 <div class="row">
