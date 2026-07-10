@@ -42,6 +42,18 @@ The static assets are in the `static` directory. The layout and templates are in
     |__ app.py              -> Python code managing your wiki
     |__ dependencies.txt    -> Software dependencies from the Python code
 
+### Static content (photos, files, etc)
+This is on the iGEM cdn. The directory is as follows:
+
+    |__ general/             -> Used across the wiki (headers, footer, etc)
+    |__ home/                -> Files for home page
+    |__ team/                -> Used for team pages (members, appreciation)
+    |__ project/             -> Used for project pages (description, engineering, results, contribution)
+    |__ wetlab/              -> Used for wetlab pages (experiments, notebook, measurement, alternative platform, safety and security)
+    |__ drylab/              -> Used for drylab pages (model, software, hardware)
+    |__ engagement/          -> Used for engagement pages (entrepreneurship, human practices, education, inclusivity, sustainability)
+    
+
 ### Technologies
 
   * [GitLab Pages](https://docs.gitlab.com/ee/user/project/pages/)
