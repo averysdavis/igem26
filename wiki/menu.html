@@ -3,8 +3,17 @@
 		<!-- TEAM NAME -->
 		<a class="navbar-brand" href="#">Example</a>
 
-    <!-- TEAM NAME -->
-    <a class="navbar-brand" href="#">KhanLab-BayArea</a>
+		<!-- SMALL SCREEN MENU ICON -->
+		<button
+			class="navbar-toggler"
+			type="button"
+			data-bs-toggle="collapse"
+			data-bs-target="#navbarSupportedContent"
+			aria-controls="navbarSupportedContent"
+			aria-expanded="false"
+			aria-label="Toggle navigation">
+			<span class="navbar-toggler-icon"></span>
+		</button>
 
 		<div class="collapse navbar-collapse" id="navbarSupportedContent">
 			<ul class="navbar-nav ml-auto left-aligned">
@@ -49,10 +58,27 @@
 					</ul>
 				</li>
 
-        <!-- TEAM -->
-        <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('pages', page='team') }}">Team</a>
-        </li>
+				<!-- WET LAB -->
+				<li class="nav-item dropdown">
+					<a
+						class="nav-link dropdown-toggle"
+						href="#"
+						id="navbar-wet-lab"
+						role="button"
+						data-bs-toggle="dropdown"
+						aria-expanded="false">
+						Wet Lab
+					</a>
+					<ul class="dropdown-menu" aria-labelledby="navbar-wet-lab">
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='experiments') }}">Experiments</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='notebook') }}">Notebook</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='measurement') }}">Measurement</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='alternative-platform') }}">Alternative Platform</a></li>
+						<li>
+							<a class="dropdown-item" href="{{ url_for('pages', page='safety-and-security') }}">Safety and Security</a>
+						</li>
+					</ul>
+				</li>
 
 				<!-- DRY LAB -->
 				<li class="nav-item dropdown">
@@ -72,19 +98,25 @@
 					</ul>
 				</li>
 
-        <!-- WET LAB -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbar-wet-lab" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Wet Lab
-          </a>
-          <ul class="dropdown-menu" aria-labelledby="navbar-wet-lab">
-            <li><a class="dropdown-item" href="{{ url_for('pages', page='experiments') }}">Experiments</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('pages', page='notebook') }}">Notebook</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('pages', page='measurement') }}">Measurement</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('pages', page='alternative-platform') }}">Alternative Platform</a></li>
-            <li><a class="dropdown-item" href="{{ url_for('pages', page='safety-and-security') }}">Safety and Security</a></li>
-          </ul>
-        </li>
+				<!-- ENGAGEMENT -->
+				<li class="nav-item dropdown">
+					<a
+						class="nav-link dropdown-toggle"
+						href="#"
+						id="navbar-engagement"
+						role="button"
+						data-bs-toggle="dropdown"
+						aria-expanded="false">
+						Engagement
+					</a>
+					<ul class="dropdown-menu" aria-labelledby="navbar-engagement">
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='entrepreneurship') }}">Entrepreneurship</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='human-practices') }}">Human Practices</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='education') }}">Education</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='inclusivity') }}">Inclusivity</a></li>
+						<li><a class="dropdown-item" href="{{ url_for('pages', page='sustainability') }}">Sustainability</a></li>
+					</ul>
+				</li>
 
 				<!-- LIBRARY -->
 				<!--todo: delete this section-->
