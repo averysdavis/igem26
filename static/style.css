@@ -61,3 +61,12 @@ body {
 .nav-link:hover {
   color: #ffffff;
 }
+
+/*Scrollspy*/
+#scrollspy-nav .nav-link{
+  color:#000000 !important;
+}
+#scrollspy-nav .nav-link.active{
+  color:#ffffff !important;
+  background-color:#492b74 !important;
+}
