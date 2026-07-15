@@ -4,33 +4,92 @@
 {% block lead %}This page is dedicated to introducing the individuals who made our iGEM project possible. Here, you'll
 find information about our team members, instructors, and advisors.{% endblock %}
 
+{% block extra_css %}
+<link href="{{ url_for('static', filename = 'css/members.css') }}" rel="stylesheet">
+{% endblock %}
+
 {% block page_content %}
 
-<div class="row">
-  <div class="col-8">
-    <h2>What Should this Page Contain?</h2>
-    <hr />
-    <ul>
-      <li>Include pictures of your teammates, don't forget instructors and advisors!</li>
-      <li>You can add a small biography or a few words from each team member, to tell us what you like, and what motivated you to participate in iGEM.</li>
-      <li>Present your lab environment, your institution, and perhaps glimpses of your city or region.</li>
-      <li>Showcase the expertise and guidance of your instructors and advisors.</li>
-    </ul>
-    <div class="bd-callout bd-callout-info">
-      <strong>Important:</strong> Remember that your wiki will be archived and remain publicly accessible. Be mindful of the personal information you share. Avoid posting sensitive details. Be sure everyone shown in pictures agree to them being shown.
-    </div>
+<section class="py-5 bg-soft">
+  <div class="container py-5">
+      <!-- Section Header -->
+      <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-6">
+              <div class="section-subtitle">Our Team</div>
+              <h2 class="section-title">Meet the Experts</h2>
+              <p class="text-muted">Working together to create exceptional experiences</p>
+          </div>
+      </div>
+
+      <!-- Team Members -->
+      <div class="row g-4">
+          <!-- Team Member 1 -->
+          <div class="col-lg-3 col-md-6">
+              <div class="team-card h-100">
+                  <img src="https://randomuser.me/api/portraits/women/4.jpg" alt="Team member" class="team-image w-100">
+                  <div class="p-4">
+                      <span class="role-tag">Founder</span>
+                      <h5>Alexandra Chen</h5>
+                      <p class="text-muted mb-4">Visionary leader with a passion for innovation and sustainable
+                          growth.</p>
+                      <div class="member-social d-flex">
+                          <a href="#" class="social-link">LinkedIn</a>
+                          <a href="#" class="social-link">Twitter</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div class="col-lg-3 col-md-6">
+              <div class="team-card h-100">
+                  <img src="https://randomuser.me/api/portraits/men/63.jpg" alt="Team member" class="team-image w-100">
+                  <div class="p-4">
+                      <span class="role-tag">Design Lead</span>
+                      <h5>Marcus Wright</h5>
+                      <p class="text-muted mb-4">Creating beautiful, intuitive experiences that inspire and delight.
+                      </p>
+                      <div class="member-social d-flex">
+                          <a href="#" class="social-link">LinkedIn</a>
+                          <a href="#" class="social-link">Dribbble</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div class="col-lg-3 col-md-6">
+              <div class="team-card h-100">
+                  <img src="https://randomuser.me/api/portraits/women/34.jpg" alt="Team member" class="team-image w-100">
+                  <div class="p-4">
+                      <span class="role-tag">Tech Lead</span>
+                      <h5>Sarah Johnson</h5>
+                      <p class="text-muted mb-4">Building robust solutions with cutting-edge technology.</p>
+                      <div class="member-social d-flex">
+                          <a href="#" class="social-link">LinkedIn</a>
+                          <a href="#" class="social-link">GitHub</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <!-- Team Member 4 -->
+          <div class="col-lg-3 col-md-6">
+              <div class="team-card h-100">
+                  <img src="https://randomuser.me/api/portraits/men/14.jpg" alt="Team member" class="team-image w-100">
+                  <div class="p-4">
+                      <span class="role-tag">Strategy</span>
+                      <h5>David Kim</h5>
+                      <p class="text-muted mb-4">Driving growth through strategic planning and market analysis.</p>
+                      <div class="member-social d-flex">
+                          <a href="#" class="social-link">LinkedIn</a>
+                          <a href="#" class="social-link">Twitter</a>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
   </div>
-  <div class="col-4">
-    <h2>Inspirations</h2>
-    <hr />
-    <ul>
-      <li><a href="https://2025.igem.wiki/mcgill/team">2025 McGill</a></li>
-      <li><a href="https://2025.igem.wiki/epfl/team">2025 EPFL</a></li>
-      <li><a href="https://2024.igem.wiki/waseda-tokyo/members">2024 Waseda-Tokyo</a></li>
-      <li><a href="https://2024.igem.wiki/aachen/team">2024 Aachen</a></li>
-      <li><a href="https://2024.igem.wiki/patras/team">2024 Patras</a></li>
-    </ul>
-  </div>
-</div>
+</section>
 
 {% endblock %}
