@@ -1,3 +1,5 @@
+/*This CSS applies to everything except the home page */
+
 /*Scrollspy*/
 #scrollspy-nav .nav-link {
   color: #000000 !important;
@@ -8,8 +10,12 @@
   background-color: #492b74 !important;
 }
 
+section{
+  scroll-margin-top:70px;
+}
+
 /* References indentation */
-#references p{
-  text-indent:-36px;
-  padding-left:36px;
+#references p {
+  text-indent: -36px;
+  padding-left: 36px;
 }
