@@ -9,10 +9,11 @@
     <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
 
     <!-- Bootstrap CSS -->
-    <link href="{{ url_for('static', filename = 'bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename = 'css/bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename = 'css/home.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename = 'universal.css') }}" rel="stylesheet">
 
     <title>{% block title %}{% endblock %} | KhanLab-BayArea - iGEM 2026</title>
 
@@ -43,7 +44,7 @@
     {% include 'footer.html' %}
 
     <!-- Bootstrap Bundle with Popper -->
-    <script src="{{ url_for('static', filename = 'bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename = 'javascript/bootstrap.bundle.min.js') }}"></script>
 
     <!-- Page-specific JavaScript -->
     {% block extra_js %}{% endblock %}

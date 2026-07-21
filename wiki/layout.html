@@ -9,10 +9,11 @@
     <link rel="license" href="https://creativecommons.org/licenses/by/4.0/" />
 
     <!-- Bootstrap CSS -->
-    <link href="{{ url_for('static', filename = 'bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename = 'css/bootstrap.min.css') }}" rel="stylesheet">
 
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename = 'style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename = 'universal.css') }}" rel="stylesheet">
 
     <!-- Page-specific CSS -->
     {% block extra_css %}{% endblock %}
@@ -46,7 +47,7 @@
     {% include 'footer.html' %}
 
     <!-- Bootstrap Bundle with Popper -->
-    <script src="{{ url_for('static', filename = 'bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename = 'javascript/bootstrap.bundle.min.js') }}"></script>
 
 
 <!-- MathJax config must be defined before loading mathjax.js -->

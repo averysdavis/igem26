@@ -1,0 +1,63 @@
+/*provided by iGEM: DON'T TOUCH */
+body {
+    padding-top: 56px;
+    font-family: "Proxima Nova";
+  }
+  .left-aligned {
+    margin-left: auto;
+  }
+  .bg-dark {
+    background-color: #492b74 !important;
+  }
+  .bg-hero {
+    background-color: #45b06cff;
+  }
+  
+  /* CALLOUT */
+  .bd-callout {
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid #e9ecef;
+    border-left-width: 0.25rem;
+    border-radius: 0.25rem;
+  }
+  .bd-callout h4 {
+    margin-bottom: 1.25rem;
+  }
+  .bd-callout p:last-child {
+    margin-bottom: 0;
+  }
+  .bd-callout code {
+    border-radius: 0.25rem;
+  }
+  .bd-callout + .bd-callout {
+    margin-top: -0.25rem;
+  }
+  .bd-callout-info {
+    border-left-color: #5bc0de;
+  }
+  .bd-callout-warning {
+    border-left-color: #f0ad4e;
+  }
+  .bd-callout-danger {
+    border-left-color: #d9534f;
+  }
+  
+  /*provided by iGEM: DON'T TOUCH */
+  
+  /*Proxima Nova */
+  @font-face{
+      font-family:"Proxima Nova";
+      font-style:normal;
+      font-weight:400;
+      src:url(https://static.igem.wiki/teams/6080/wiki/general/proximanova-regular.ttf) format("truetype");
+  }
+  
+  /* Menu buttons colors */
+  .nav-link {
+    color: #d1d1d1;
+  }
+  .nav-link:hover {
+    color: #ffffff;
+  }
