@@ -1,33 +1,95 @@
 {% extends "layout.html" %}
 
-{% block title %}Education{% endblock %}
-{% block lead %}Innovative educational tools and outreach activities have the ability to establish a two-way dialogue
-with new communities by discussing public values and the science behind synthetic biology.{% endblock %}
+{% block title %}Example{% endblock %}
+{% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
+{% block header %}Example{% endblock %}
+
+{% block extra_css %}
+{#
+<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
+{% endblock %}
 
 {% block page_content %}
-<div class="row mt-4">
-  <div class="col">
-    <div class="bd-callout bd-callout-info">
-      <h4>Best Education</h4>
-      <p>Innovative educational and outreach activities open a two-way dialogue with new communities about the science and public values behind synthetic biology. Activities do not have to relate directly to your project; they can address wider issues in iGEM or synthetic biology. The only requirement is that they promote scientific learning rather than market iGEM or synthetic biology. Document your approach and what everyone involved learned.</p>
-      <hr />
-      <p>Visit the <a href="https://competition.igem.org/judging/awards/special">Special Awards page</a> for more information.</p>
+<div class="row">
+    <div class="col-12 col-md-3 col-lg-2 mb-5">
+        <nav id="scrollspy-nav" class="bg-light p-3 sticky-top" style="top: 80px;">
+            <div class="nav nav-pills flex-column">
+                <a class="nav-link" href="#section1">Section 1</a>
+                <a class="nav-link" href="#section2">Section 2</a>
+                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#references">References</a>
+            </div>
+        </nav>
     </div>
-  </div>
+
+    <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
+        <section id="section1" class="mb-5">
+            <h2>Title of Section 1</h2>
+            <hr />
+            <p>Content of Section 1</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                nostrud exercitation ullamco laboris.
+            </p>
+        </section>
+
+        <section id="section2" class="mb-5">
+            <h2>Title of Section 2</h2>
+            <hr />
+            <p>Content of Section 2</p>
+            <p>
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </section>
+
+        <section id="section3" class="mb-5">
+            <h2>Title of Section 3</h2>
+            <hr />
+            <p>Content of Section 3</p>
+            <p>
+                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+            </p>
+        </section>
+
+        <section id="references" class="mb-5">
+            <h2>References</h2>
+            <hr />
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
+                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
+                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
+                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
+                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
+                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+            </p>
+            <p>
+                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
+                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
+                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
+                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
+                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
+                bibendum turpis at elit luctus sollicitudin.
+            </p>
+            <p>
+                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
+                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
+                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
+                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
+                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
+                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
+                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+            </p>
+        </section>
+    </main>
 </div>
 
-<div class="row mt-4">
-  <div class="col">
-    <h2>Inspirations</h2>
-    <hr />
-    <ul>
-      <li><a href="https://2025.igem.wiki/heidelberg/education">2025 Heidelberg</a></li>
-      <li><a href="https://2025.igem.wiki/queens-canada/education">2025 Queens-Canada</a></li>
-      <li><a href="https://2025.igem.wiki/greatbay-scie/education">2025 GreatBay-SCIE</a></li>
-      <li><a href="https://2025.igem.wiki/bnu-china/education">2025 BNU-China</a></li>
-      <li><a href="https://2025.igem.wiki/leiden/education">2025 Leiden</a></li>
-      <li><a href="https://2025.igem.wiki/jlu-cp/education">2025 JLU-CP</a></li>
-    </ul>
-  </div>
-</div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}

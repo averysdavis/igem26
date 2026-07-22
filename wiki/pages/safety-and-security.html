@@ -1,57 +1,95 @@
 {% extends "layout.html" %}
 
-{% block title %}Safety and Security{% endblock %}
-{% block lead %}Detail the safety and security considerations of your project, adressing potential risks and outlining
-the measures taken to mitigate them.{% endblock %}
+{% block title %}Example{% endblock %}
+{% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
+{% block header %}Example{% endblock %}
+
+{% block extra_css %}
+{#
+<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
+{% endblock %}
 
 {% block page_content %}
-
-<div class="row mt-4">
-  <div class="col">
-    <div class="bd-callout bd-callout-info">
-      <h4>Safety and Security Award</h4>
-      <p>If local people are to use synthetic biology to solve local problems around the world, it must be used safely and securely. The Safety and Security Committee challenges teams to apply biological engineering approaches to manage the risks involved. Can you take the next step toward knowledge, understanding, and tools that make synthetic biology safer and more secure?</p>
-      <hr />
-      <p>Visit the <a href="https://competition.igem.org/judging/awards/special">Special Awards page</a> for more information.</p>
+<div class="row">
+    <div class="col-12 col-md-3 col-lg-2 mb-5">
+        <nav id="scrollspy-nav" class="bg-light p-3 sticky-top" style="top: 80px;">
+            <div class="nav nav-pills flex-column">
+                <a class="nav-link" href="#section1">Section 1</a>
+                <a class="nav-link" href="#section2">Section 2</a>
+                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#references">References</a>
+            </div>
+        </nav>
     </div>
-  </div>
+
+    <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
+        <section id="section1" class="mb-5">
+            <h2>Title of Section 1</h2>
+            <hr />
+            <p>Content of Section 1</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                nostrud exercitation ullamco laboris.
+            </p>
+        </section>
+
+        <section id="section2" class="mb-5">
+            <h2>Title of Section 2</h2>
+            <hr />
+            <p>Content of Section 2</p>
+            <p>
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </section>
+
+        <section id="section3" class="mb-5">
+            <h2>Title of Section 3</h2>
+            <hr />
+            <p>Content of Section 3</p>
+            <p>
+                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+            </p>
+        </section>
+
+        <section id="references" class="mb-5">
+            <h2>References</h2>
+            <hr />
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
+                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
+                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
+                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
+                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
+                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+            </p>
+            <p>
+                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
+                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
+                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
+                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
+                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
+                bibendum turpis at elit luctus sollicitudin.
+            </p>
+            <p>
+                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
+                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
+                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
+                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
+                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
+                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
+                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+            </p>
+        </section>
+    </main>
 </div>
 
-<div class="row mt-4">
-  <div class="col-lg-8">
-    <h2>What Should this Page Contain?</h2>
-    <hr />
-    <p>Describe all potential safety and security risks associated with your project, including:</p>
-    <ul>
-      <li>Biological risks (e.g., pathogenicity, toxicity, environmental impact).</li>
-      <li>Chemical risks (e.g., handling hazardous materials).</li>
-      <li>Physical risks (e.g., equipment safety).</li>
-      <li>Security risks (e.g., potential misuse of technology).</li>
-    </ul>
-    <p>Explain how you are addressing these risks and implementing safety measures.</p>
-    <p>Detail any safety features incorporated into your project design, such as:</p>
-    <ul>
-      <li>Choice of a non-pathogenic chassis.</li>
-      <li>Selection of parts that minimize harm to humans, animals, or plants;</li>
-      <li>Substitution of safer materials in experiments;</li>
-      <li>Implementation of "kill-switch" mechanisms or other safety controls.</li>
-    </ul>
-    <p>Explain the rationale behind these design choices.</p>
-    <div class="bd-callout bd-callout-info">
-      <p>Ensure that your project adheres to all safety requirements outlined in the <a href="https://responsibility.igem.org/safety-policies">Safety Policies page</a>.</p>
-    </div>
-  </div>
+{% endblock %}
 
-  <div class="col-lg-4">
-    <h2>Inspirations</h2>
-    <hr />
-    <ul>
-      <li><a href="https://2025.igem.wiki/hpi-potsdam/safety-and-security">2025 HPI-Potsdam</a></li>
-      <li><a href="https://2025.igem.wiki/gu-frankfurt/safety-and-security">2025 GU-Frankfurt</a></li>
-      <li><a href="https://2025.igem.wiki/ucalgary/safety-and-security">2025 UCalgary</a></li>
-      <li><a href="https://2025.igem.wiki/uprize-i/safety-and-security">2025 Uprize-I</a></li>
-      <li><a href="https://2025.igem.wiki/tsukuba/safety-and-security">2025 Tsukuba</a></li>
-    </ul>
-  </div>
-</div>
+{% block extra_js %}
+{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}

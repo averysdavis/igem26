@@ -1,57 +1,95 @@
 {% extends "layout.html" %}
 
-{% block title %}Software{% endblock %}
-{% block lead %}Software in iGEM should make synthetic biology based on standard parts easier, faster, better or more
-accessible to our community.{% endblock %}
+{% block title %}Example{% endblock %}
+{% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
+{% block header %}Example{% endblock %}
+
+{% block extra_css %}
+{#
+<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
+{% endblock %}
 
 {% block page_content %}
-
-<div class="row mt-4">
-  <div class="col">
-    <div class="bd-callout bd-callout-info">
-      <h4>Best Software</h4>
-      <p>iGEM projects often build or adapt computational tools to move their work forward. Born out of practical need, these tools can be surprisingly useful for others, and they don't have to be large or complex to make a real difference. This award finds and honors such "nuggets" of computational work.</p>
-      <p>To be eligible:</p>
-      <ul>
-        <li>Your software must be documented and released under an OSI-approved open-source license.</li>
-        <li>The source code must be hosted on the dedicated repository in iGEM's GitLab. See the <a href="https://teams.igem.org/go/deliverables/software">Software Project</a> page for full requirements.</li>
-        <li>Software &amp; AI Village teams are not eligible for this award.</li>
-      </ul>
-      <hr />
-      <p>Visit the <a href="https://competition.igem.org/judging/awards/special">Special Awards page</a> for more information.</p>
+<div class="row">
+    <div class="col-12 col-md-3 col-lg-2 mb-5">
+        <nav id="scrollspy-nav" class="bg-light p-3 sticky-top" style="top: 80px;">
+            <div class="nav nav-pills flex-column">
+                <a class="nav-link" href="#section1">Section 1</a>
+                <a class="nav-link" href="#section2">Section 2</a>
+                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#references">References</a>
+            </div>
+        </nav>
     </div>
-  </div>
+
+    <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
+        <section id="section1" class="mb-5">
+            <h2>Title of Section 1</h2>
+            <hr />
+            <p>Content of Section 1</p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+                nostrud exercitation ullamco laboris.
+            </p>
+        </section>
+
+        <section id="section2" class="mb-5">
+            <h2>Title of Section 2</h2>
+            <hr />
+            <p>Content of Section 2</p>
+            <p>
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
+                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+                culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+        </section>
+
+        <section id="section3" class="mb-5">
+            <h2>Title of Section 3</h2>
+            <hr />
+            <p>Content of Section 3</p>
+            <p>
+                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
+                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+            </p>
+        </section>
+
+        <section id="references" class="mb-5">
+            <h2>References</h2>
+            <hr />
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
+                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
+                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
+                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
+                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
+                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+            </p>
+            <p>
+                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
+                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
+                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
+                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
+                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
+                bibendum turpis at elit luctus sollicitudin.
+            </p>
+            <p>
+                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
+                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
+                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
+                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
+                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
+                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
+                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+            </p>
+        </section>
+    </main>
 </div>
 
-<div class="row mt-4">
-  <div class="col-lg-8">
-    <h2>What Should this Page Contain?</h2>
-    <hr />
-    <p>This page should aim to make your software accessible and understandable to a wide audience, supplementing the detailed technical documentation available on the repository.</p>
-    <ul>
-      <li>Provide a clear and concise overview of the software's purpose and functionality.</li>
-      <li>Use non-technical language to make it accessible to a broad audience.</li>
-      <li>Create step-by-step instructions on how to use the software.</li>
-      <li>Include screenshots and visual aids to guide users.</li>
-      <li>Explain how to integrate the software with other tools or platforms.</li>
-      <li>Explain the key design choices made during the software's development.</li>
-      <li>Discuss any trade-offs or compromises made during the design process.</li>
-      <li>Provide a high-level overview of the software's architecture.</li>
-      <li>Provide clear instructions on how to deploy and install the software.</li>
-      <li>Provide an overview of the software's API, if applicable.</li>
-    </ul>
-  </div>
-  <div class="col-lg-4">
-    <h2>Inspirations</h2>
-    <hr />
-    <ul>
-      <li><a href="https://2025.igem.wiki/marburg/software">2025 Marburg</a></li>
-      <li><a href="https://2025.igem.wiki/munich/software">2025 Munich</a></li>
-      <li><a href="https://2025.igem.wiki/epfl/software">2025 EPFL</a></li>
-      <li><a href="https://2025.igem.wiki/lambert-ga/software">2025 Lambert-GA</a></li>
-      <li><a href="https://2025.igem.wiki/bit-china/software">2025 BIT-China</a></li>
-    </ul>
-  </div>
-</div>
+{% endblock %}
 
+{% block extra_js %}
+{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
