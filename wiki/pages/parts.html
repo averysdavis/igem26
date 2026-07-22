@@ -1,8 +1,8 @@
 {% extends "layout.html" %}
 
-{% block title %}Example{% endblock %}
+{% block title %}Parts{% endblock %}
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
-{% block header %}Example{% endblock %}
+{% block header %}Parts{% endblock %}
 
 {% block extra_css %}
 {#
@@ -12,37 +12,21 @@
 {% block page_content %}
 <div class="row">
     <main class="col-12 col-md-12" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>Content of Section 1</p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
-            </p>
-        </section>
-
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
-            <hr />
-            <p>Content of Section 2</p>
-            <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-        </section>
-
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
-            <hr />
-            <p>Content of Section 3</p>
-            <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-            </p>
+        <section class="mb-5">
+            <h2>Library</h2>
+            <hr/>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">BioBrick</th>
+                        <th scope="col">Description</th>
+                    </tr>
+                    <tbody>
+                        <td><a href="https://registry.igem.org/parts/bba-25uqffq8">BBa_25UQFFQ8</a></th>
+                        <td>Basic part. N-terminal region of csgA, derived from Birnbaum, Daniel P et al., 2021.</td>
+                    </tbody>
+                </thead>
+            </table>
         </section>
 
         <section id="references" class="mb-5">
