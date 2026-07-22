@@ -1,0 +1,17 @@
+header {
+    aspect-ratio: 1900 / 400;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: var(--header-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+header h1 {
+    color: white;
+    font-size: 10vw;
+}
