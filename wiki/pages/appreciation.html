@@ -1,54 +1,62 @@
 {% extends "layout.html" %}
 
-{% block title %}Example{% endblock %}
+{% block title %}Appreciation{% endblock %}
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
-{% block header %}Example{% endblock %}
+{% block header %}Appreciation{% endblock %}
 
 {% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
+<link href="{{ url_for('static', filename = 'css/scroll.css') }}" rel="stylesheet">
 {% endblock %}
 
 {% block page_content %}
-<div class="row">
-    <main class="col-12 col-md-12" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>Content of Section 1</p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
-            </p>
-        </section>
+<main class="row" style="font-size:larger;">
+    <section class="col-lg">
+        <figure class="py-3 row">
+            <figcaption style="font-size:x-large"><b>Thank you to Baxter, the best PI in the world!</b>
+            </figcaption>
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/members/baxter-smith.avif" alt="Headshot of Baxter."
+                class="img-fluid" />
+        </figure>
+    </section>
+    <section class="col-lg py-5">
+        <p>Thank you to </p>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
-            <hr />
-            <p>Content of Section 2</p>
-            <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-        </section>
+    </section>
+    <hr />
+    <section>
+        <h2 class="text-center">Thank you to all our sponsors!</h2>
+        <div class="row autoscroll-wrapper">
+            <div class="col-12 d-flex justify-content-center p-0">
+                <div class="autoscroll">
+                    <div class="scroll-container">
+                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/biocurious.webp"
+                            alt="Biocurious logo." />
+                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif"
+                            alt="Google logo." />
+                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp"
+                            alt="Integrated DNA Technologies logo." />
+                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif"
+                            alt="Microsoft logo." />
+                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp"
+                            alt="Twist Bioscience logo." />
 
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
-            <hr />
-            <p>Content of Section 3</p>
-            <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-            </p>
-        </section>
-    </main>
-</div>
+                        <!--Duplicate-->
+                        <div aria-hidden="true">
+                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/biocurious.webp" alt="" />
+                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif" alt="" />
+                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp" alt="" />
+                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif" alt="" />
+                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp" alt="" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 {% endblock %}
 
 {% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/scroll.js') }}"></script>
 {% endblock %}
