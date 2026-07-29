@@ -72,3 +72,16 @@ body {
 .nav-link:hover {
   color: #ffffff;
 }
+
+/* default button color */
+.btn{
+  background-color: #492b74;
+}
+
+.btn:hover{
+  background-color:#3b235e;
+}
+
+.btn:active:focus{
+  background-color: rebeccapurple;
+}
