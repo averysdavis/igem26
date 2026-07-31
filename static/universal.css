@@ -85,3 +85,24 @@ body {
 .btn:active:focus{
   background-color: rebeccapurple;
 }
+
+/* Skip to main */
+.skip-link {
+  position: absolute;
+  display: inline-block;
+  padding: .375rem .75rem;
+  line-height: 1;
+  font-size: 1.25rem;
+  background-color: rebeccapurple;
+  color: white;
+  transform: translateY(0);
+  transition: transform 250ms ease-in;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-2rem);
+}
+
+.skip-link:focus {
+  outline: transparent solid 2px;
+}
