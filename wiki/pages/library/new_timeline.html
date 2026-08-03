@@ -1,0 +1,119 @@
+{% extends "layout.html" %} {% block title %}Timeline{% endblock %}
+{% block extra_css %}
+<link href="{{ url_for('static', filename = 'css/new_timeline.css') }}" rel="stylesheet" />
+{% endblock %}
+
+{% block page_content %}
+
+<main class="container my-5">
+  <h1 class="fs-3 fw-bold text-center color-purple">
+    <i class="fa-solid fa-timeline me-2" aria-hidden="true"></i>Timeline
+  </h1>
+  <div class="hr-line mt-4 mb-4" role="separator"></div>
+  
+  <h2 class="intro fs-4 my-4 fw-bold text-center color-brown">How to write a perfect assignment</h2>
+
+  <div class="tl-container ps-3 pe-3">
+    <div class="main-timeline">
+
+      <div class="timeline left">
+        <div class="card tl-card origin-right">
+          <div class="tl-img-container image-1 scale" role="img" aria-label="Brainstorming concept illustration"></div>
+          <div class="card-body p-0">
+            <div class="accordion" id="alwaysOpen-1">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingOne">
+                  <button class="accordion-button fw-bold justify-content-center" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="fa-solid fa-lightbulb fa-lg me-2" aria-hidden="true"></i>Brainstorm
+                  </button>
+                </h3>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne">
+                  <div class="accordion-body">
+                    <p class="fw-normal p-2 mb-0">
+                      Brainwriting – is a nonverbal brainstorming method in which everyone writes down three ideas that relate to the topic of the brainstorm. Allow about four to six minutes for this process. Then everyone passes their ideas to the person on their right (or left, whichever you prefer), who will then build off of the ideas, adding bullet points or creative strategies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline right">
+        <div class="card tl-card origin-left">
+          <div class="tl-img-container image-2 scale" role="img" aria-label="Mindmap concept illustration"></div>
+          <div class="card-body p-0">
+            <div class="accordion" id="alwaysOpen-2">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingTwo">
+                  <button class="accordion-button fw-bold justify-content-center collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    <i class="fa-solid fa-signs-post fa-lg me-2" aria-hidden="true"></i>Mindmap
+                  </button>
+                </h3>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo">
+                  <div class="accordion-body">
+                    <p class="fw-normal p-2 mb-0">
+                      Back when writing things down was much more expensive and time-consuming, Greeks and Romans used a visualization technique called loci to memorize and recall information. Essentially, they would develop mental visuals for the things they needed to remember, allowing them to recall large amounts of information—such as an entire speech—at will.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline left">
+        <div class="card tl-card origin-right">
+          <div class="tl-img-container image-3 scale" role="img" aria-label="Drafting concept illustration"></div>
+          <div class="card-body p-0">
+            <div class="accordion" id="alwaysOpen-3">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingThree">
+                  <button class="accordion-button fw-bold justify-content-center collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                    <i class="fa-solid fa-pencil fa-lg me-2" aria-hidden="true"></i>Write a Draft
+                  </button>
+                </h3>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree">
+                  <div class="accordion-body">
+                    <p class="fw-normal p-2 mb-0">
+                      Translate your structured mindmap into an initial rough draft, focusing on flow and comprehensive ideas rather than perfection.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline right">
+        <div class="card tl-card origin-left">
+          <div class="tl-img-container image-4 scale" role="img" aria-label="Proofreading concept illustration"></div>
+          <div class="card-body p-0">
+            <div class="accordion" id="alwaysOpen-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingFour">
+                  <button class="accordion-button fw-bold justify-content-center collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                    <i class="fa-solid fa-magnifying-glass fa-lg me-2" aria-hidden="true"></i>Proofread
+                  </button>
+                </h3>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour">
+                  <div class="accordion-body">
+                    <p class="fw-normal p-2 mb-0">
+                      The main purpose of proofreading is to improve the quality of the paper, ensuring there are no lingering mistakes, and correcting generalized discourse errors or writing inconsistencies.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+{% endblock %}
