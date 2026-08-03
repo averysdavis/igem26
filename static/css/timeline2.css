@@ -1,0 +1,163 @@
+#image-1 {
+  background-image: url("https://static.igem.wiki/teams/6080/wiki/bee-movie.avif");
+}
+
+#image-2 {
+  background-image: url("https://static.igem.wiki/teams/6080/wiki/bee-movie.avif");
+}
+
+
+.hr-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #492B74, #DAA248, transparent);
+}
+
+.tl-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.main-timeline {
+  position: relative;
+}
+
+.main-timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 2px dashed #DAA248;
+}
+
+.timeline {
+  position: relative;
+  width: 50%;
+}
+
+.left {
+  padding: 10px 40px 20px 0;
+}
+
+.right {
+  left: 50%;
+  padding: 10px 0 20px 40px;
+}
+
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #DAA248;
+  border: 3px solid white;
+  outline: 2px solid #492B74;
+  z-index: 2;
+}
+
+.left::after {
+  right: -11px;
+}
+
+.right::after {
+  left: -11px;
+}
+
+
+.tl-card {
+  overflow: hidden;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(73, 43, 116, .12);
+}
+
+.left .tl-card {
+  transform-origin: top right;
+}
+
+.right .tl-card {
+  transform-origin: top left;
+}
+
+.tl-img-container {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(.5);
+  transition: .4s;
+}
+
+.tl-card:hover .tl-img-container {
+  transform: scale(1.05);
+  filter: saturate(1);
+}
+
+.accordion-item {
+  border: 0;
+}
+
+.accordion-button {
+  font-size: 1.1rem;
+  background: #f8f9fa;
+  color: #000;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-button:not(.collapsed) {
+  background: #492B74;
+  color: white;
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: invert(1);
+}
+
+@supports (animation-timeline: view()) {
+
+  .tl-card {
+    scale: 0;
+    opacity: 0;
+    animation: fade-in linear forwards;
+    animation-timeline: view();
+    animation-range: 150px 350px;
+  }
+
+  @keyframes fade-in {
+    to {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width:700px) {
+
+  .main-timeline::after {
+    left: 10px;
+  }
+
+  .timeline {
+    width: 100%;
+    padding: 10px 20px 20px 40px;
+  }
+
+  .right {
+    left: 0;
+  }
+
+  .timeline::before {
+    left: 30px;
+    border-right-color: white;
+    border-left-color: transparent;
+  }
+
+  .timeline::after {
+    left: -1px;
+  }
+
+  .tl-card {
+    transform-origin: top left;
+  }
+}
