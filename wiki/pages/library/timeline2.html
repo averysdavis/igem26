@@ -1,0 +1,73 @@
+{% extends "layout.html" %} {% block title %}Timeline{% endblock %}
+{% block extra_css %}
+<link href="{{ url_for('static', filename = 'css/timeline2.css') }}" rel="stylesheet" />
+{% endblock %}
+
+{% block page_content %}
+<main>
+  <div class="tl-container main-timeline">
+
+    <section class="timeline left">
+      <article class="card tl-card">
+
+        <div id="image-1" class="tl-img-container"></div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+
+            <h3 class="accordion-header" id="heading1">
+              <button class="accordion-button justify-content-center" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                <i class="fa-solid fa-lightbulb fa-lg me-2"></i>
+                Brainstorm
+              </button>
+            </h3>
+
+            <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1">
+
+              <div class="accordion-body">
+                Brainwriting is a nonverbal brainstorming method in which everyone writes down three ideas...
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </article>
+    </section>
+
+    <section class="timeline right">
+      <article class="card tl-card">
+
+        <div id="image-2" class="tl-img-container"></div>
+
+        <div class="accordion">
+          <div class="accordion-item">
+
+            <h3 class="accordion-header" id="heading2">
+              <button class="accordion-button collapsed justify-content-center" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                <i class="fa-solid fa-signs-post fa-lg me-2"></i>
+                Mindmap
+              </button>
+            </h3>
+
+            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2">
+
+              <div class="accordion-body">
+                Back when writing things down was much more expensive...
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </article>
+    </section>
+
+  </div>
+</main>
+
+{% endblock %}
