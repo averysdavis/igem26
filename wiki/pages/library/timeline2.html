@@ -1,72 +1,175 @@
-{% extends "layout.html" %} {% block title %}Timeline{% endblock %}
+{% extends "layout.html" %}
+
+{% block title %}
+Timeline
+{% endblock %}
+
 {% block extra_css %}
-<link href="{{ url_for('static', filename = 'css/timeline2.css') }}" rel="stylesheet" />
+<link href="{{ url_for('static', filename='css/timeline2.css') }}" rel="stylesheet" />
 {% endblock %}
 
 {% block page_content %}
+
 <main>
-  <div class="tl-container main-timeline">
+  <div class="tl-container">
+    <div class="main-timeline">
 
-    <section class="timeline left">
-      <article class="card tl-card">
+      <!-- Timeline Item 1 -->
+      <section class="timeline-item">
+        <div class="timeline-date">January 2026</div>
 
-        <div id="image-1" class="tl-img-container"></div>
+        <article class="card tl-card">
+          <div class="accordion">
+            <div class="accordion-item">
 
-        <div class="accordion">
-          <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapse1"
+                  aria-expanded="false"
+                  aria-controls="collapse1">
 
-            <h3 class="accordion-header" id="heading1">
-              <button class="accordion-button justify-content-center" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
-                <i class="fa-solid fa-lightbulb fa-lg me-2"></i>
-                Brainstorm
-              </button>
-            </h3>
+                  <i class="fa-solid fa-lightbulb me-2"></i>
+                  <h2 class="accordion-title">Brainstorm</h2>
 
-            <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1">
+                </button>
+              </h3>
 
-              <div class="accordion-body">
-                Brainwriting is a nonverbal brainstorming method in which everyone writes down three ideas...
+              <div
+                id="collapse1"
+                class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+                  Brainwriting is a nonverbal brainstorming method in which everyone writes down three ideas...
+                </div>
+
               </div>
 
             </div>
-
           </div>
-        </div>
+        </article>
+      </section>
 
-      </article>
-    </section>
 
-    <section class="timeline right">
-      <article class="card tl-card">
+      <!-- Timeline Item 2 -->
+      <section class="timeline-item">
+        <div class="timeline-date">February 2026</div>
 
-        <div id="image-2" class="tl-img-container"></div>
+        <article class="card tl-card">
+          <div class="accordion">
+            <div class="accordion-item">
 
-        <div class="accordion">
-          <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapse2"
+                  aria-expanded="false"
+                  aria-controls="collapse2">
 
-            <h3 class="accordion-header" id="heading2">
-              <button class="accordion-button collapsed justify-content-center" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
-                <i class="fa-solid fa-signs-post fa-lg me-2"></i>
-                Mindmap
-              </button>
-            </h3>
+                  <i class="fa-solid fa-signs-post me-2"></i>
+                  <h2 class="accordion-title">Mindmap</h2>
 
-            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2">
+                </button>
+              </h3>
 
-              <div class="accordion-body">
-                Back when writing things down was much more expensive...
+              <div
+                id="collapse2"
+                class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+                  Back when writing things down was much more expensive...
+                </div>
+
               </div>
 
             </div>
-
           </div>
-        </div>
+        </article>
+      </section>
 
-      </article>
-    </section>
 
+      <!-- Timeline Item 3 -->
+      <section class="timeline-item">
+        <div class="timeline-date">March 2026</div>
+
+        <article class="card tl-card">
+          <div class="accordion">
+            <div class="accordion-item">
+
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapse3"
+                  aria-expanded="false"
+                  aria-controls="collapse3">
+
+                  <i class="fa-solid fa-signs-post me-2"></i>
+                  <h2 class="accordion-title">Mindmap</h2>
+
+                </button>
+              </h3>
+
+              <div
+                id="collapse3"
+                class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+                  Back when writing things down was much more expensive...
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </article>
+      </section>
+
+
+      <!-- Timeline Item 4 -->
+      <section class="timeline-item">
+        <div class="timeline-date">April 2026</div>
+
+        <article class="card tl-card">
+          <div class="accordion">
+            <div class="accordion-item">
+
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapse4"
+                  aria-expanded="false"
+                  aria-controls="collapse4">
+
+                  <i class="fa-solid fa-signs-post me-2"></i>
+                  <h2 class="accordion-title">Mindmap</h2>
+
+                </button>
+              </h3>
+
+              <div
+                id="collapse4"
+                class="accordion-collapse collapse">
+
+                <div class="accordion-body">
+                  Back when writing things down was much more expensive...
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </div>
   </div>
 </main>
 

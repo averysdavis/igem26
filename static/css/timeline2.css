@@ -1,124 +1,124 @@
-#image-1 {
-  background-image: url("https://static.igem.wiki/teams/6080/wiki/bee-movie.avif");
-}
-
-#image-2 {
-  background-image: url("https://static.igem.wiki/teams/6080/wiki/bee-movie.avif");
-}
-
-
 .hr-line {
   height: 2px;
-  background: linear-gradient(90deg, transparent, #492B74, #DAA248, transparent);
+  background: linear-gradient(90deg,
+      transparent,
+      #492B74,
+      #DAA248,
+      transparent);
 }
 
+/* Layout*/
+
 .tl-container {
-  max-width: 1200px;
-  margin: auto;
+  width: min(96%, 1700px);
+  margin: 0 auto;
+  padding: 30px 40px;
 }
 
 .main-timeline {
   position: relative;
 }
 
-.main-timeline::after {
+/* Vertical timeline line */
+.main-timeline::before {
   content: "";
   position: absolute;
+  left: 110px;
   top: 0;
   bottom: 0;
-  left: 50%;
-  border-left: 2px dashed #DAA248;
+  width: 2px;
+  background: #DAA248;
 }
 
-.timeline {
+/* Timeline Items*/
+
+.timeline-item {
   position: relative;
-  width: 50%;
+  padding-left: 145px;
+  margin-bottom: 40px;
 }
 
-.left {
-  padding: 10px 40px 20px 0;
-}
-
-.right {
-  left: 50%;
-  padding: 10px 0 20px 40px;
-}
-
-.timeline::after {
+/* Timeline dot */
+.timeline-item::before {
   content: "";
   position: absolute;
-  top: 15px;
-  width: 22px;
-  height: 22px;
+  left: 101px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: #DAA248;
-  border: 3px solid white;
+  border: 3px solid #fff;
   outline: 2px solid #492B74;
   z-index: 2;
 }
 
-.left::after {
-  right: -11px;
+/* Date label */
+.timeline-date {
+    position: absolute;
+    left: 0;
+    top: 14px;
+
+    width: 110px;
+    text-align: right;
+
+    white-space: nowrap;
+
+    font-weight: bold;
 }
 
-.right::after {
-  left: -11px;
+.main-timeline::before {
+    left: 135px;
 }
 
+.timeline-item::before {
+    left: 126px;
+}
+
+.timeline-item {
+    padding-left: 170px;
+}
+
+/* Card*/
 
 .tl-card {
-  overflow: hidden;
+  width: 100%;
   border: none;
-  border-radius: 6px;
-  box-shadow: 0 4px 14px rgba(73, 43, 116, .12);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(73, 43, 116, 0.12);
 }
 
-.left .tl-card {
-  transform-origin: top right;
-}
-
-.right .tl-card {
-  transform-origin: top left;
-}
-
-.tl-img-container {
-  height: 200px;
-  background-size: cover;
-  background-position: center;
-  filter: saturate(.5);
-  transition: .4s;
-}
-
-.tl-card:hover .tl-img-container {
-  transform: scale(1.05);
-  filter: saturate(1);
+/* Accordion*/
+.accordion-title {
+    margin: 0;
+    font-size: large;
+    font-weight: bold;
 }
 
 .accordion-item {
-  border: 0;
+  border: none;
 }
 
-.accordion-button {
-  font-size: 1.1rem;
-  background: #f8f9fa;
-  color: #000;
-  border-bottom: 1px solid #e0e0e0;
-}
-
+.accordion-button,
+.accordion-button.collapsed,
 .accordion-button:not(.collapsed) {
-  background: #492B74;
-  color: white;
+    background: #492B74;
+    color: white;
 }
 
-.accordion-button:not(.collapsed)::after {
-  filter: invert(1);
+.accordion-button::after {
+    filter: invert(1);
 }
+
+/* Scroll Animation*/
 
 @supports (animation-timeline: view()) {
 
   .tl-card {
     scale: 0;
     opacity: 0;
+
     animation: fade-in linear forwards;
     animation-timeline: view();
     animation-range: 150px 350px;
@@ -132,32 +132,34 @@
   }
 }
 
-@media (max-width:700px) {
+/* Mobile */
 
-  .main-timeline::after {
-    left: 10px;
-  }
+@media (max-width: 700px) {
 
-  .timeline {
+  .tl-container {
     width: 100%;
-    padding: 10px 20px 20px 40px;
+    padding: 20px;
   }
 
-  .right {
+  .main-timeline::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    padding-left: 55px;
+    margin-bottom: 30px;
+  }
+
+  .timeline-item::before {
+    left: 11px;
+  }
+
+  .timeline-date {
+    position: relative;
+    top: 0;
     left: 0;
-  }
-
-  .timeline::before {
-    left: 30px;
-    border-right-color: white;
-    border-left-color: transparent;
-  }
-
-  .timeline::after {
-    left: -1px;
-  }
-
-  .tl-card {
-    transform-origin: top left;
+    width: auto;
+    text-align: left;
+    margin-bottom: 10px;
   }
 }
