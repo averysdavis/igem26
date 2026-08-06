@@ -1,4 +1,4 @@
-{% extends "layout.html" %} {% block title %}Example{% endblock %} {% block header_image
+{% extends "layout.html" %} {% block title %}Human Practices{% endblock %} {% block header_image
 %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %} {% block header %}Human Practices{%
 endblock %} {% block extra_css %}
 <link href="{{ url_for('static', filename = 'css/timeline.css') }}" rel="stylesheet" />
@@ -36,6 +36,21 @@ endblock %} {% block extra_css %}
 
 							<div id="collapsePitch" class="accordion-collapse collapse">
 								<div class="accordion-body">
+									<!--images-->
+									<div class="d-flex justify-content-center align-items-start gap-4 flex-wrap pb-5">
+										<img
+											src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/emig.avif"
+											alt="Christopher Emig in a lab coat smiling."
+											class="rounded"
+											style="height: 350px; width: auto" />
+
+										<img
+											src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/benwang.avif"
+											alt="Ben Wang smiling."
+											class="rounded"
+											style="height: 350px; width: auto" />
+									</div>
+
 									<h3>Expertise</h3>
 									<p>
 										Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem
@@ -89,6 +104,15 @@ endblock %} {% block extra_css %}
 
 							<div id="collapseCoffer" class="accordion-collapse collapse">
 								<div class="accordion-body">
+									<!--images-->
+									<div class="d-flex justify-content-center pb-4">
+										<img
+											src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/ravencoffer.avif"
+											alt="Headshot of Raven Coffer."
+											class="rounded"
+											style="height: 350px; width: auto" />
+									</div>
+
 									<h3>Expertise</h3>
 									<p>
 										Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem
@@ -142,6 +166,53 @@ endblock %} {% block extra_css %}
 
 							<div id="collapseHernandez" class="accordion-collapse collapse">
 								<div class="accordion-body">
+									<!--images-->
+									<div class="row flex justify-content-center pb-4">
+										<div
+											id="carouselControlsHernandez"
+											class="carousel slide"
+											data-bs-ride="carousel"
+											role="region"
+											aria-label="Image carousel">
+											<div class="carousel-inner" role="listbox">
+												<div class="carousel-item active" aria-roledescription="slide">
+													<img
+														src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez1.avif"
+														class="d-block w-100 rounded"
+														alt="Christopher Hernandez standing in front of a TV with a slide labeled why make a scientific presentation." />
+												</div>
+												<div class="carousel-item" aria-roledescription="slide">
+													<img
+														src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez2.avif"
+														class="d-block w-100 rounded"
+														alt="Christopher Hernandez standing in front of a TV showing information on slideshow formatting." />
+												</div>
+												<div class="carousel-item" aria-roledescription="slide">
+													<img
+														src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez3.avif"
+														class="d-block w-100 rounded"
+														alt="Christopher Hernandez in front of a TV with an example of good slide design." />
+												</div>
+												<button
+													class="carousel-control-prev"
+													type="button"
+													data-bs-target="#carouselControlsHernandez"
+													data-bs-slide="prev"
+													aria-label="Previous image">
+													<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+												</button>
+												<button
+													class="carousel-control-next"
+													type="button"
+													data-bs-target="#carouselControlsHernandez"
+													data-bs-slide="next"
+													aria-label="Next image">
+													<span class="carousel-control-next-icon" aria-hidden="true"></span>
+												</button>
+											</div>
+										</div>
+									</div>
+
 									<h3>Expertise</h3>
 									<p>
 										Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem
@@ -650,7 +721,6 @@ endblock %} {% block extra_css %}
 					</div>
 				</article>
 			</section>
-
 		</div>
 	</div>
 </main>
