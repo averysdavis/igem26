@@ -2,6 +2,7 @@
 body {
   padding-top: 56px;
   font-family: "Proxima Nova";
+  overflow-wrap:break-word;
 }
 
 .left-aligned {
@@ -63,6 +64,7 @@ body {
   font-weight: 400;
   src: url(https://static.igem.wiki/teams/6080/wiki/general/proximanova-regular.ttf) format("truetype");
 }
+
 
 /* Menu buttons colors */
 .nav-link {
