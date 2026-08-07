@@ -102,6 +102,10 @@
     filter: invert(1);
 }
 
+.accordion-body{
+  padding:5%;
+}
+
 /* Scroll Animation*/
 
 @supports (animation-timeline: view()) {
