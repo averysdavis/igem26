@@ -26,6 +26,7 @@
         <section id="section1" class="mb-5">
             <h2>Title of Section 1</h2>
             <hr />
+            <p>\[a^2 + b^2 = c^2\]</p>
             <p>Content of Section 1</p>
             <p>
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
@@ -91,5 +92,6 @@
 {% endblock %}
 
 {% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
+<script src="{{ url_for('static', filename='javascript/mathjax-config.js')}}"></script>
+<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
 {% endblock %}

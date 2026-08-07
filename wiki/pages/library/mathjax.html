@@ -37,3 +37,8 @@
     </main>
 </div>
 {% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='javascript/mathjax-config.js')}}"></script>
+<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
+{% endblock %}

@@ -46,22 +46,6 @@
     <script src="{{ url_for('static', filename = 'javascript/bootstrap.bundle.min.js') }}"></script>
 
 
-<!-- MathJax config must be defined before loading mathjax.js -->
-<script>
-    MathJax = {
-        tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']]
-        },
-        svg: {
-            fontCache: 'global'
-        },
-        options: {
-            enableMenu: false
-        }
-    };
-</script>
-<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
 
     <!-- Page-specific JavaScript -->
     {% block extra_js %}{% endblock %}
