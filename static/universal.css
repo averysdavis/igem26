@@ -1,7 +1,7 @@
 /*provided by iGEM: DON'T TOUCH */
 body {
   padding-top: 56px;
-  font-family: "Proxima Nova";
+  font-family: "Nunito Sans";
   overflow-wrap:break-word;
 }
 
@@ -59,10 +59,10 @@ body {
 
 /*Proxima Nova */
 @font-face {
-  font-family: "Proxima Nova";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 400;
-  src: url(https://static.igem.wiki/teams/6080/wiki/general/proximanova-regular.ttf) format("truetype");
+  src: url(https://static.igem.wiki/teams/6080/wiki/general/nunitosans-regular.ttf) format("truetype");
 }
 
 
