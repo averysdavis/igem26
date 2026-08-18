@@ -20,6 +20,7 @@ git .team-card {
     display:block;
     filter: grayscale(35%);
     transition: all 0.5s ease;
+    border-radius: 16px 16px 0 0;
 }
 
 .team-card:hover .team-image {
