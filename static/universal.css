@@ -57,7 +57,7 @@ body {
 
 /*provided by iGEM: DON'T TOUCH */
 
-/*Proxima Nova */
+/*Font */
 @font-face {
   font-family: "Nunito Sans";
   font-style: normal;
@@ -107,4 +107,15 @@ body {
 
 .skip-link:focus {
   outline: transparent solid 2px;
+}
+
+/*Accordion*/
+.accordion-button{
+  background-color:#492b74;
+  color:white;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rebeccapurple;
+  color: white;
 }
