@@ -1,3 +1,24 @@
 .bg-hero {
   background-color: #492b74 !important;
 }
+
+.card {
+  background-color: #f3e8ff;
+  border-radius: 1.5rem;
+  font-size: 1.35rem;
+}
+
+.card-body {
+  padding: 2rem;
+  font-size: 2rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.card b {
+  font-weight: 600;
+}
+
+.large-text {
+  font-size: 4rem;
+}
