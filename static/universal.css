@@ -2,7 +2,7 @@
 body {
   padding-top: 56px;
   font-family: "Nunito Sans";
-  overflow-wrap:break-word;
+  overflow-wrap: break-word;
 }
 
 .left-aligned {
@@ -76,15 +76,15 @@ body {
 }
 
 /* default button color */
-.btn{
+.btn {
   background-color: #492b74;
 }
 
-.btn:hover{
-  background-color:#3b235e;
+.btn:hover {
+  background-color: #3b235e;
 }
 
-.btn:active:focus{
+.btn:active:focus {
   background-color: rebeccapurple;
 }
 
@@ -110,12 +110,16 @@ body {
 }
 
 /*Accordion*/
-.accordion-button{
-  background-color:#492b74;
-  color:white;
+.accordion-button {
+  background-color: #492b74;
+  color: white;
 }
 
 .accordion-button:not(.collapsed) {
   background-color: rebeccapurple;
   color: white;
+}
+
+.accordion-button::after {
+  filter: brightness(0) invert(1);
 }
