@@ -10,6 +10,10 @@
   background-color: #492b74 !important;
 }
 
+#scrollspy-nav{
+  top:80px;
+}
+
 section {
   scroll-margin-top: 70px;
 }
