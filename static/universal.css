@@ -123,3 +123,13 @@ body {
 .accordion-button::after {
   filter: brightness(0) invert(1);
 }
+
+.landscape-pdf {
+  width:100%;
+  aspect-ratio:8.5/11;
+}
+
+.portrait-pdf {
+  width:100%;
+  aspect-ratio:11/8.5;
+}
