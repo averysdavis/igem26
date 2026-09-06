@@ -22,3 +22,22 @@
 .large-text {
   font-size: 4rem;
 }
+
+/* Header */
+header {
+  aspect-ratio: 3840/1696;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("https://static.igem.wiki/teams/6080/wiki/general/headers/test1.avif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+header h1 {
+  color: white;
+  font-size: 10vw;
+}
