@@ -25,7 +25,9 @@
 
 /* Header */
 header {
+  width: 100%;
   aspect-ratio: 3840/1696;
+  max-height: 850px;
 
   display: flex;
   justify-content: center;
@@ -39,5 +41,15 @@ header {
 
 header h1 {
   color: white;
-  font-size: 10vw;
+  font-size: clamp(1.75rem, 10vw, 10rem);
+}
+
+header .row {
+  width: 100%;
+  max-width: 1600px;
+}
+
+header .col-12.col-md-5 {
+  display: flex;
+  justify-content: center;
 }
