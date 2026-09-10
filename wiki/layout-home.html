@@ -14,6 +14,7 @@
     <!-- Custom CSS -->
     <link href="{{ url_for('static', filename = 'css/home.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename = 'universal.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename = 'css/home-animation.css') }}" rel="stylesheet">
 
     <title>{% block title %}{% endblock %} | KhanLab-BayArea - iGEM 2026</title>
 
@@ -41,9 +42,7 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="{{ url_for('static', filename = 'javascript/bootstrap.bundle.min.js') }}"></script>
-
-    <!-- Page-specific JavaScript -->
-    {% block extra_js %}{% endblock %}
+    <script src="{{ url_for('static', filename = 'javascript/home-animation.js') }}"></script>
 </body>
 
 </html>
