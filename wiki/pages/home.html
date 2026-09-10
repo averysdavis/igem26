@@ -4,7 +4,8 @@
 {% block header %}
 <div class="row px-5">
   <div class="col-md-4 pt-5 ps-5">
-    <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/general/project-logo-transparent.avif" alt="Project logo of a chicken drumstick smiling with a magnifying glass over it."> 
+    <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/general/project-logo-transparent.avif"
+    alt="Project logo of a chicken drumstick smiling with a magnifying glass over it.">
   </div>
   <div class="col-md-8 py-5">
     <h1 class="text-center">The Cluck is Ticking</h1>
@@ -16,9 +17,9 @@
 {% block page_content %}
 
 <main>
-  <h2 class="text-center py-5 large-text">We eat a <strong>LOT</strong> of meat.</h2>
+  <p class="text-center py-5 large-text">We eat a <strong>LOT</strong> of meat.</p>
 
-  <!-- First Row -->
+  <!-- person fridge -->
   <div class="row align-items-center py-2">
     <div class="col-lg">
       <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/fridge.avif"
@@ -32,23 +33,143 @@
     </div>
   </div>
 
-  <!-- Second Row -->
-  <div class="row align-items-center py-2">
-      <div class="col-lg pb-5 ps-5">
-        <div class="card">
-          <div class="card-body">
-            But not all of that meat gets eaten. <strong>25.6</strong> pounds of meat per American was wasted, almost
-            <strong>25%</strong> of what was available.</div>
+  <!-- pile of garbage -->
+  <div class="row align-items-center py-2 g-5">
+    <div class="col-lg">
+      <div class="card">
+        <div class="card-body">
+          But not all of that meat gets eaten. <strong>25.6</strong> pounds of meat per American was wasted, almost
+          <strong>25%</strong> of what was available.
         </div>
       </div>
-      <div class="col-lg">
-        <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/meat-trash.avif"
-          alt="Piles of packaged meat with odor coming out of it.">
+    </div>
+    <div class="col-lg">
+      <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/meat-trash.avif"
+        alt="Piles of packaged meat with odor coming out of it.">
+    </div>
+  </div>
+
+  <p class="text-center py-5 large-text">And this food waste hasn’t stopped.</p>
+
+  <!-- meat conditions -->
+  <div class="row align-items-center py-2">
+    <div class="col-lg-5">
+      <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/meat-conditions.avif"alt="Diagram shows a magnified chicken drumstick in a refrigerator, and the same drumstick on a table outdoors under a bright sun.">
+    </div>
+    <div class="col-lg-7 pb-5 ps-5">
+      <div class="card">
+        <div class="card-body">
+          A major cause of this waste is fixed expiration dates, which don’t account for differences in how individual
+          packages of meat are stored and handled.
+        </div>
       </div>
     </div>
-  </div>  
+  </div>
 
-  <h2 class="text-center py-5 large-text">And this food waste hasn’t stopped.</h2>
+  <!-- no standardization -->
+  <div class="row align-items-center py-2 g-5">
+    <div class="col-lg">
+      <div class="card">
+        <div class="card-body">
+         In the U.S., these dates are not federally standardized or regulated, meaning companies can set date labels as they see fit.
+        </div>
+      </div>
+    </div>
+    <div class="col-lg">
+      <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/different-companies.avif"
+        alt="Split illustration compares Company A and Company B: stick figures hold signs dated 5/15/25 and 11/2/25 beside labeled boxes.">
+    </div>
+  </div>
+
+  <p class="text-center pb-4 small-text">But we can’t just ignore these expiration dates either, because spoiled meat can make us <u>sick</u>.</p>
+
+  <!-- sick people -->
+  <div class="row align-items-center py-2">
+    <div class="col-lg">
+      <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/sick-people.avif"
+        alt="A stick-figure diagram showing nine people standing in a row, one crouching, and two figures fallen down.">
+    </div>
+    <div class="col-lg pt-5 ps-5">
+      <div class="card">
+        <div class="card-body">
+          Every year, nearly 1 in 9 people in the world (~886 million total) fall ill after eating contaminated food, and 1.52 million die.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row py-5 justify-content-center">
+    <div class="col-auto pt-3">
+      <p class="text-center medium-text mb-0">So, how can we tell if meat is spoiled?</p>
+    </div>
+    <div class="col-auto">
+      <img class="img-fluid" style="max-width: 175px;" src="https://static.igem.wiki/teams/6080/wiki/home/confused-chicken.avif" alt="A chicken drumstick frowning with a question mark.">
+    </div>
+  </div>
+
+  <h2 class="text-center pt-5 x-large-text"><strong>OUR SOLUTION</strong></h2>
+
+  <!-- colorimetric readout -->
+  <div class="row align-items-center pb-2 g-5">
+    <div class="col-lg-4 pt-4">
+      <div class="card">
+        <div class="card-body">
+         We are engineering a biosensor that turns blue as meat spoils.
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <img class="img-fluid" src="https://static.igem.wiki/teams/6080/wiki/home/spoilage-to-color.avif"
+        alt="A chicken drumstick with mold spots, followed by a right-pointing arrow toward a glowing, blurred blue circular shape.">
+    </div>
+  </div>
+
+  <p class="text-center py-4 small-text">As bacteria break down meat, they produce the compound <u>cadaverine</u>. Our E. coli biosensor detects cadaverine using the transcriptional regulator <u>cadC</u>.
+  </p>
+
+  <!--todo: add animation here-->
+
+  <p class="text-center py-4 small-text">
+    As cadaverine levels increase, our biosensor produces a blue chromoprotein, creating a visible indicator of spoilage. 
+  </p>
+
+  <div class="card">
+    <div class="card-body small-text">
+      At the same time, we are creating a mathematical model that uses the meat’s current condition to predict an expiration date.
+    </div>
+  </div>
+
+  <p class="text-center large-text mt-5 py-5">
+    Together, we can <strong>BEAT THE CLUCK!</strong>
+  </p>
+
+  <p class="text-center medium-text">Learn more!</p>
+
+  <div class="container justify-content-center text-center my-5">
+    <div class="row align-items-center">
+      <div class="col-md-2 justify-content-center py-3">
+        <div class="d-flex flex-row flex-md-column justify-content-center align-items-center gap-3 gap-md-5">
+          <a href="{{ url_for('pages', page='description') }}" class="btn btn-link" role="button">Description</a>
+          <a href="{{ url_for('pages', page='parts') }}" class="btn btn-link" role="button">Parts</a>
+        </div>
+      </div>
+      <div class="col-md-8 align-items-center">
+        <div class="video-container" style="margin-bottom: 2.5%;">
+          <iframe title="KhanLab-BayArea: The Cluck is Ticking! (2026) - Project Promotion"
+            src="https://video.igem.org/videos/embed/1qUXaL9ND5KZCcmvqKZeNL"
+            allowfullscreen
+            sandbox="allow-same-origin allow-scripts allow-popups allow-forms">
+          </iframe>
+        </div>
+      </div>
+      <div class="col-md-2 py-3">
+        <div class="d-flex flex-row flex-md-column justify-content-center align-items-center gap-3 gap-md-5">
+          <a href="{{ url_for('pages', page='human-practices') }}" class="btn btn-link" role="button">Human Practices</a>
+          <a href="{{ url_for('pages', page='inclusivity') }}" class="btn btn-link" role="button">Inclusivity</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
 </main>
 

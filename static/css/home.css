@@ -1,7 +1,3 @@
-.bg-hero {
-  background-color: #492b74 !important;
-}
-
 .card {
   background-color: #f3e8ff;
   border-radius: 1.5rem;
@@ -19,8 +15,20 @@
   font-weight: 600;
 }
 
+.x-large-text{
+  font-size:5rem;
+}
+
 .large-text {
   font-size: 4rem;
+}
+
+.medium-text{
+  font-size:3.5rem;
+}
+
+.small-text{
+  font-size:3rem
 }
 
 /* Header */
@@ -52,4 +60,29 @@ header .row {
 header .col-12.col-md-5 {
   display: flex;
   justify-content: center;
+}
+
+.video-container {
+position: relative;
+width: 100%;
+height: 0;
+padding-bottom: 56.25%; /* 16:9 aspect ratio */
+margin: 0 auto;
+}
+.video-container iframe {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+min-height: 180px;
+}
+
+.btn-link{
+  color:white;
+  width:10rem;
+}
+
+.btn-link:hover{
+  color:white;
 }
