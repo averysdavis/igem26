@@ -157,6 +157,11 @@
     text-align: left;
     margin-bottom: 10px;
   }
+
+  /* Limiting scroll on small devices */
+  .tl-card {
+    animation-range: 0px 40px;
+  }
 }
 
 h4{
