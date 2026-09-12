@@ -5,6 +5,10 @@
   color: #000000 !important;
 }
 
+#scrollspy-nav{
+  top:80px;
+}
+
 #scrollspy-nav .nav-link.active {
   color: #ffffff !important;
   background-color: #492b74 !important;
