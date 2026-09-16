@@ -5,29 +5,29 @@
 {% block page_content %}
 <!--carousel starts here:-->
 <div class="row flex justify-content-center py-2">
-    <div id="carouselControlsEDITID" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Image carousel">
-        <div class="carousel-inner" role="group">
-            <div class="carousel-item active" aria-roledescription="slide">
+    <div id="carouselControlsEDITID" class="carousel slide" role="region" aria-label="Image carousel">
+        <div class="carousel-inner" aria-live="polite">
+            <div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 of 3">
                 <img src="https://static.igem.wiki/teams/5761/humanpractices/education/chinese-visit-zoya-chuckling-at-presentation.webp"
                     class="d-block w-100 rounded" alt="change alt">
             </div>
-            <div class="carousel-item" aria-roledescription="slide">
+            <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 3">
                 <img src="https://static.igem.wiki/teams/5761/humanpractices/education/chinese-visit-avery-helping.webp"
                     class="d-block w-100 rounded" alt="change alt">
             </div>
-            <div class="carousel-item" aria-roledescription="slide">
+            <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 3">
                 <img src="https://static.igem.wiki/teams/5761/humanpractices/education/chinese-visit-alyssa-helping.webp"
                     class="d-block w-100 rounded" alt="change alt">
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselControlsEDITID"
-                data-bs-slide="prev" aria-label="Previous image">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselControlsEDITID"
-                data-bs-slide="next" aria-label="Next image">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            </button>
         </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselControlsEDITID"
+            data-bs-slide="prev" aria-label="Previous image">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselControlsEDITID"
+            data-bs-slide="next" aria-label="Next image">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
     </div>
 </div>
 <!--carousel ends here-->

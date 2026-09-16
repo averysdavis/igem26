@@ -27,3 +27,11 @@ section {
   text-indent: -36px;
   padding-left: 36px;
 }
+
+
+/*Carousel*/
+
+.carousel-item img {
+  aspect-ratio: 966 / 560;
+  object-fit: cover;
+}

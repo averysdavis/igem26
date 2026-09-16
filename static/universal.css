@@ -133,13 +133,6 @@ body {
   aspect-ratio:8.5/11;
 }
 
-/*Carousel*/
-
-.carousel-item img {
-  height: 35em;
-  object-fit: cover;
-}
-
 .video-container {
   position: relative;
   width: 100%;
