@@ -14,18 +14,20 @@
     <main class="col-12 col-md-12">
         <section class="mb-5">
             <h2>Library</h2>
-            <hr/>
+            <hr />
             <table class="table">
                 <thead>
                     <tr>
                         <th scope="col">BioBrick</th>
                         <th scope="col">Description</th>
                     </tr>
-                    <tbody>
+                </thead>
+                <tbody>
+                    <tr>
                         <td><a href="https://registry.igem.org/parts/bba-25uqffq8">BBa_25UQFFQ8</a></th>
                         <td>Basic part. N-terminal region of csgA, derived from Birnbaum, Daniel P et al., 2021.</td>
-                    </tbody>
-                </thead>
+                    </tr>
+                </tbody>
             </table>
         </section>
 
@@ -64,5 +66,6 @@
 {% endblock %}
 
 {% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
+{#
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
