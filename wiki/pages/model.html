@@ -4,87 +4,423 @@
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
 {% block header %}Model{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#img-proc">Image Processing and Absorbance Extraction</a>
+                <a class="nav-link" href="#verify">Verifying the Image-Processing Model</a>
+                <a class="nav-link" href="#cal">Calibrating the Hill Activation Model</a>
+                <a class="nav-link" href="#spoil">Spoilage Kinetics and Shelf Life Prediction</a>
+                <a class="nav-link" href="#contribution">Contribution to the iGEM Community</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
+        <section class="mb-5">
+            <h2>Overview</h2>
             <hr />
-            <p>\[a^2 + b^2 = c^2\]</p>
-            <p>Content of Section 1</p>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                A key step in predicting meat spoilage is translating the chromoprotein output of our biosensor into an
+                accurate cadaverine concentration, and ultimately, a concrete shelf-life estimate. To accomplish this,
+                we built a dry-lab model divided into three main stages: image processing and absorbance extraction,
+                calibration of the Hill activation model, and spoilage kinetics prediction. Together, these stages
+                convert the visible color produced by our engineered bacteria into analytics on when the meat will
+                spoil.
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="img-proc" class="mb-5">
+            <h2>Image Processing and Absorbance Extraction</h2>
             <hr />
-            <p>Content of Section 2</p>
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                We took smartphone photographs of the chromoprotein output, accounting for variation in lighting
+                conditions by using a white reference card to reflect the maximal absorbance within the space. The
+                eventual mobile application of this model would automatically lock ISO, shutter speed, and white balance
+                during photo capture. This step is critical because standard smartphone camera algorithms are tuned to
+                enhance photos for human perception by dynamically shifting features such as white balance and exposure
+                to make images look “prettier,” which distorts the raw pixel values. By locking these settings across
+                photos, the software ensures that variations in pixel intensity reflect actual changes in chromoprotein
+                concentration rather than automated camera adjustments.
+            </p>
+            <p>
+                Our chromoprotein, amilCP, is dark-blue with peak absorption at 588 nanometers (CLSB-UK-2016 iGEM Team).
+                588 nm light falls in the yellow-amber region of the spectrum. Thus, we anticipated tuning our algorithm
+                to isolate the camera’s red pixel channel, where the absorption is theoretically strongest. However,
+                empirical testing on our test-tube images showed that the camera sensor’s green channel yielded stronger
+                absorbance values than red.
+            </p>
+            <p>
+                One potential reason for this is that, for the majority of smartphone cameras, a Bayer Filter Array is
+                placed over monochrome photodetectors; the array is a 2 by 2 repeating grid consisting of 1 red pixel, 2
+                green pixels, and 1 blue pixel (Bayer, 1976). This higher pixel density gives the green channel a
+                significantly higher signal-to-noise ratio, when compared to the red and blue pixel grids. In addition,
+                overlap among the operational wavelength ranges of the three color channels may contribute to green
+                having higher absorbance: Tominaga et al. (2021) observed that the green channel exhibits response
+                curves extending well past the expected peak of 510 nm and even beyond 600 nm, overlapping with the red
+                channel and amilCP’s maximal absorbance at 588 nm.
+            </p>
+
+            <figure class="py-3">
+                <img class="img-fluid rounded" src="https://static.igem.wiki/teams/6080/wiki/drylab/model/tube.avif"
+                    alt="Eight microcentrifuge tubes arranged from left to right with progressively decreasing 
+                    blue-purple color, ranging from strongly colored to nearly clear." />
+                <figcaption>
+                    <strong>Figure 1. Example amilCP color gradient used for image-processing calibration.</strong> A
+                    series of samples with high to low amilCP intensity was photographed under controlled conditions.
+                    The decrease in blue-purple color provides a range of chromoprotein signals which are useful for
+                    testing the image-processing pipeline.
+                </figcaption>
+            </figure>
+
+            <p>
+                The standard RGB data is then linearized by reversing the phone’s built-in gamma correction curve (Muiña
+                et al., 2025), allowing us to calculate Beer-Lambert absorbance using our white reference image as the
+                control.
+            </p>
+            <p>
+                These absorbance values correlate with the intensity and amount of amilCP expressed. We plugged these
+                amilCP signals into our Hill equation to convert them back to cadaverine concentrations.
             </p>
         </section>
 
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
+        <section id="verify" class="mb-5">
+            <h2>Verifying the Image-Processing Model</h2>
             <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                To evaluate the accuracy of our smartphone-based image-processing model, we ran the model on a dilution
+                series of amilCP and ran the series on a plate reader to evaluate absorbance readings.
+            </p>
+            <p>
+                The two methods – smartphone and plate reader – correlated at $r = 0.99$ across the range both
+                instruments resolve. More informatively, because the samples were a known two-fold series, each step
+                should halve. Our smartphone measurements did so, with consecutive ratios of 1.88 and 1.85, while the
+                plate reader did not, giving 1.21, 1.26 and 1.34 and recovering only 15% of the expected optical density
+                for the undiluted sample.
+            </p>
+            <p>
+                The smartphone method has the opposite limitation: samples beyond roughly eight-fold dilution fell
+                beneath its detection threshold. We attribute this to the imaging setup rather than the sensor, since
+                background illumination across the frame varied by more than the signal from the faint samples, while
+                the camera's own quantization floor is approximately 25 times smaller. However, this lower limit does
+                not compromise real-world utility, as low cadaverine concentrations simply correspond to extremely fresh
+                meat. In practice, our software would handle samples below this threshold by returning a maximum
+                shelf-life threshold (e.g., “>5 days remaining”) rather than an exact numerical concentration.
+            </p>
+
+            <figure class="py-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/smartphone-vs-plate-reader.avif" alt="A 
+                    three-panel comparison of smartphone and plate-reader absorbance across a series of dilutions, 
+                    showing a linear smartphone response curve and plate-reader saturation at high concentration."
+                    aria-describedby="smartphone-platereader-long-desc" />
+                <details>
+                    <summary>Long description</summary>
+                    <p id="smartphone-platereader-long-desc">
+                        A three-panel figure comparing smartphone and plate reader absorbance. Panel 1 plots both
+                        instruments against relative concentration alongside an ideal Beer-Lambert line, with the plate
+                        reader falling below it at high concentration. Panel 2 plots smartphone absorbance against
+                        relative concentration with a linear fit through the points above the detection threshold. Panel
+                        3 plots plate reader recovery as a percentage of the value expected from the dilution factor,
+                        falling from 100% at high dilution to 15% for the undiluted sample.
+                    </p>
+                </details>
+                <figcaption>
+                    <strong>Figure 2</strong>: Validation of smartphone absorbance against a reference instrument. Panel
+                    1: both
+                    instruments measured against a known two-fold dilution series. Panel 2: smartphone linearity over
+                    its working range. Panel 3: plate reader recovery relative to the value expected from the dilution
+                    factor, showing saturation above Optical Density (OD) = 1.0.
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <section id="cal" class="mb-5">
+            <h2>Calibrating the Hill Activation Model</h2>
+            <hr />
+            <p>
+                The second step in developing our model was calibrating our Hill equation, which allows us to convert
+                the measured color intensity of our bacterial sensor into a specific cadaverine concentration. Hill
+                functions are widely used to mathematically model gene expression (Santillán, 2008). A lumped model was
+                used to represent our multistage genetic circuit due to difficulties with modeling the expression of
+                every wet-lab stage. Lumped, or phenomenological, models are commonly used to reduce complexity while
+                preserving the overall input-output data needed for fitting the model (Kraeutler et al., 2010; Maria,
+                2009). They can reliably represent the overall shape of the dose-response curve, but can be inaccurate
+                for estimating the local slope of the curve (Altszyler et al., 2017). This limitation is less impactful
+                for our application. Our goal is to construct an empirical calibration relating cadaverine concentration
+                to amilCP output at a given time rather than accurately reconstruct the local sensitivity of the
+                dose-response curve.
+            </p>
+            <p>
+                We exposed our transformed bacteria to a range of known cadaverine concentrations, and measured the
+                resulting amilCP chromoprotein output for each concentration. We then compared the semi-quantitative
+                evaluation of chromoprotein expression via a smartphone camera with quantitative plate reader absorbance
+                for reference. These measurements were used to map cadaverine concentration to chromoprotein signal, and
+                this data was fit to a Hill equation. Because our construct is clear-to-blue, with color increasing as
+                cadaverine increases, we use the activation form, algebraically inverted with absorbance as the input
+                and cadaverine concentration as the output:
+            </p>
+            <p>
+                $$\text{[Cadaverine]} = EC_{50} \left( \frac{A_{\text{amilCP}} - A_{\text{min}}}{A_{\text{max}} -
+                A_{\text{amilCP}}} \right)^{\frac{1}{n}}$$
+            </p>
+            <p>
+                $A_{\text{amilCP}}$ indicates the predicted absorbance of our biosensor’s readout via amilCP.
+                $A_{\text{min}}$ and $A_{\text{max}}$ indicate the baseline background absorbance and maximum absorbance
+                values, respectively, of amilCP as determined through in vitro dose response assays. $EC_{50}$ indicates
+                half maximal effective concentration (the concentration of cadaverine that produced half of the maximum
+                amilCP absorbance). And $n$ indicates the Hill coefficient (the steepness of the curve).
+            </p>
+            <p>
+                To validate the image-processing pipeline's accuracy, we generated synthetic plate images with a known
+                $EC_{50}$ value and ran the pipeline end-to-end. Because real wet-lab samples introduce biological and
+                pipetting variations that make it impossible to isolate software error alone, synthetic images provide
+                an exact ground truth benchmark to test our code independently.
+            </p>
+            <p>
+                The generator begins from a chosen $EC_{50}$ and Hill coefficient ($n$). For each concentration in the
+                series it evaluates the Hill equation to obtain the predicted absorbance signal ($A_{\text{amilCP}}$),
+                bounded by the baseline background absorbance ($A_{\text{min}}$) and maximum absorbance
+                ($A_{\text{max}}$). The generator then converts this absorbance to transmitted light through the
+                Beer–Lambert relationship and renders the result as a circular well on a microplate background. By using
+                the Beer-Lambert law and amilCP’s known absorbance spectrum, every pixel color is mathematically
+                grounded in optical physics rather than arbitrary RGB values. Camera noise, vignetting and JPEG
+                compression are then applied to approximate a real photograph. The resulting images are handled exactly
+                as a real plate photograph would be, with no shortcut back to the values used to build them.
+            </p>
+            <p>
+                Wet-lab measurements are pending, so the model currently runs on a literature placeholder of $EC_{50} =
+                1 \pm 0.11\text{ mM}$, taken from the cadaverine half-inhibition of CadC, with $n = 1.8$ (Haneburger et
+                al., 2012). The 1 mM value is a placeholder as it describes only the first stage of a three-stage
+                circuit (cadaverine inhibits CadC, which activates CI, which represses amilCP), and combining stages
+                shifts the midpoint of the overall response.
+            </p>
+            <p>
+                While wet-lab measurements will establish the absolute absorbance bounds ($A_{\text{min}}$ and
+                $A_{\text{max}}$) for amilCP expression, this synthetic test evaluates whether our image-processing
+                pipeline can accurately identify the curve’s midpoint ($EC_{50}$) from a multi-well photograph. We
+                seeded the generator at $EC_{50} = 1 mM$ to match the literature placeholder used elsewhere in the
+                model, though the test does not depend on that choice: any seeded value should be recovered. While
+                end-users in the field will photograph a single sample to estimate its unknown cadaverine concentration
+                using a pre-loaded calibration curve, this synthetic benchmark tests our ability to construct that
+                calibration curve accurately from a multi-well photograph.
+            </p>
+            <p>
+                The pipeline returned an $EC_{50}$ of 0.9746 mM, a 2.5% error, with $R^2 = 0.9997$. In a noise-free
+                control test without added photographic artifacts, the pipeline would return the seeded value exactly.
+                The 2.5% residual error therefore directly quantifies the information loss caused purely by camera
+                noise, lens vignetting, and JPEG compression.
+            </p>
+            <p>
+                The choice of concentrations is significant: a series stopping at $1.6\times$ the $EC_{50}$ (in this
+                case, 1.6mM cadaverine) returns an $EC_{50}$ 9.6% too high, while one extending to $8\times$ is accurate
+                to 2.5%. Both give $R^2 > 0.999$, so quality of fit does not reveal the bias. When the series stops
+                close to the midpoint the upper plateau is never observed, and the fit cannot separate $A_{\text{max}}$
+                from the $EC_{50}$. We therefore use a series extending to roughly eight times the expected $EC_{50}$.
+            </p>
+
+            <figure class="py-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/calibration.avif" alt="A two-panel 
+                    calibration graph of a sigmoidal Hill curve on panel 1, relating cadaverine concentration to 
+                    normalized amilCP absorbance, with a literature placeholder EC50 of approximately 1 mM, while panel 
+                    2 shows an inverse relationship." />
+                <figcaption>
+                    <strong>Figure 3. Colorimetric calibration of the cadaverine biosensor.</strong> Left: Forward
+                    Hill-model calibration
+                    relating cadaverine concentration to normalized amilCP absorbance using the provisional
+                    literature-derived $EC_{50}$ of 1 mM. Right: An algebraic inversion of the same model, allowing
+                    amilCP absorbance to be converted into an estimated cadaverine concentration. The current parameters
+                    are placeholders due to pending experimental calibration of the complete biosensor.
+                </figcaption>
+            </figure>
+
+        </section>
+
+        <section id="spoil" class="mb-5">
+            <h2>Spoilage Kinetics and Shelf Life Prediction</h2>
+            <hr />
+            <p>
+                Finally, we compiled literature data for cadaverine concentration in chicken breast in different
+                conditions over many days (Chmiel et al., 2022; Balamatsia et al., 2006). We used this data to fit a
+                concentration to time-until-spoilage curve, following the approach used for chicken shelf-life
+                prediction from <em>Pseudomonas</em> growth kinetics (Tarlak & Pérez-Rodríguez, 2022).
+            </p>
+            <p>
+                We define spoilage as <em>Pseudomonas</em> spp. exceeding $7\text{ log CFU g}^{-1}$, the standard
+                microbiological
+                criterion (ICMSF, 1986; Latou et al., 2014). <em>Pseudomonas</em> is the dominant spoilage organism in
+                aerobically stored chilled poultry, and correlated with cadaverine content at $r = 0.81–0.93$ in our
+                datasets. For each condition we found the day <em>Pseudomonas</em> crossed the threshold and read the
+                corresponding cadaverine concentration off the fitted curve, giving a spoilage threshold of 43–146 mg/kg
+                (median 67), strongly dependent on packaging.
+            </p>
+            <p>
+                We compiled 48 concentration-time points across eight storage conditions and fitted each separately,
+                since packaging changes which bacteria grow and how fast. We compared exponential, Gompertz and logistic
+                models (Zwietering et al., 1990) using the small-sample corrected Akaike information criterion (AICc),
+                which quantifies the tradeoff between model fit and parameter complexity (Burnham & Anderson, 2002).
+                Sigmoidal models require additional parameters to describe the lag phase and upper growth plateau (3-4
+                parameters compared to 2 for the exponential model). AICc penalizes these additional parameters to
+                prevent overfitting, favoring simpler models unless extra parameters significantly improve the curve
+                fit. The exponential model was selected in 7 of 8 conditions (the logistic model was selected in the 8th
+                condition): within the 1–9 day window the data show steady exponential growth, with no visible lag at
+                the start or leveling off at the end.
+            </p>
+
+            <figure class="py-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/cadaverine-accumulation.avif" alt="A two-panel 
+                    graph of cadaverine accumulation in chicken. Panel 1 shows cadaverine increasing over time, with AP 
+                    cold and AP display increasing much faster than Balamatsia air. Panel 2 compares growth-rate 
+                    constants across eight storage conditions, highlighting substantial differences."
+                    aria-describedby="cad-accum-long-desc" />
+                <details>
+                    <summary>Long description</summary>
+                    <p id="cad-accum-long-desc">
+                        A two-panel graph of cadaverine accumulation shows 2 figures. Panel 1, titled “Cadaverine
+                        accumulation in air-packaged chicken breast” is a chart of Cadaverine (mg/kg) on the y axis,
+                        ranging from 0 to 300, and Storage time (days) on the x axis, ranging from 0.0 to 17.5. There
+                        are three series plotted on the chart. AP cold 2.2C and AP display 3.5C show steep exponential
+                        curves, while Balamatsia air 4C shows a less steep exponential curve. Panel 2,
+                        titled “Growth rate by storage condition", is a chart showing the Growth rate constant k for
+                        8 different storage conditions. Hi-O2 MAP cold, VP cold, Hi-O2-MAP display, and VP display show
+                        high growth rates of around 0.7 to 0.8. AP cold 2.2C and AP display 3.5c show lower rates of
+                        0.5 to 0.6, and Balamatsia air 4C and Balamatsia MAP 4C show very low rates of 0.1-0.2.
+                    </p>
+                </details>
+                <figcaption>
+                    <strong>Figure 4. Cadaverine accumulation kinetics under different chicken storage
+                        conditions.</strong>
+                    Panel 1: literature measurements of cadaverine concentration plotted over storage time for three
+                    air-packaged
+                    chicken datasets, each with fitted exponential models. Panel 2; Fitted exponential growth-rate
+                    constants plotted across eight packaging and storage conditions. The substantial differences in
+                    growth rates show that cadaverine accumulation depends strongly on storage conditions.
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/selection.avif"
+                    alt="Panel 1 compares exponential, Gompertz, and logistic growth. The exponential model has a low 
+                    AICc for 7/8 conditions. Panel 2 compares cadaverine concentrations from Balamatsia et al., which 
+                    have less of an intense slope, to values from Chmiel et al, which have more of an intense slope. " />
+                <figcaption>
+                    <strong>Figure 5. Model selection and cross-study validation of cadaverine models.</strong> Left
+                    panel: AICc values for Gompertz, logistic, and exponential models fitted to 8 packaging/storage
+                    conditions. The exponential was the best in seven out of 8 conditions, indicating that simple
+                    exponential functions generally described cadaverine accumulation better than complex sigmoidal
+                    alternatives. Right panel: Cross-study transfer test comparing observed Balamatsia et al. (2006)
+                    data with predictions from a model fitted to Chmiel et al. (2022). The observed divergence between
+                    the datasets after five days shows that models fitted to one study do not necessarily transfer neatly
+                    to another, supporting the use of condition-specific calibration curves.
+                </figcaption>
+            </figure>
+
+            <p>
+                Plugging in our previous experimentally estimated cadaverine concentrations, we predicted the spoilage
+                stage of the sample to be, for air-packaged chicken at $2.2\text{--}4.0^\circ\text{C}$:
+            </p>
+            <p>
+                10 mg/kg &#8594; 5.2 days (90% interval 4.5–8.1)
+            </p>
+            <p>
+                20 mg/kg &#8594; 3.8 days (3.3–6.0)
+            </p>
+            <p>
+                30 mg/kg &#8594; 3.0 days (2.1–3.5)
+            </p>
+            <p>
+                50 mg/kg &#8594; 1.9 days (0.4–2.1)
+            </p>
+            <p>
+                We report the lower bound of each interval rather than the middle value, so that the prediction is a
+                conservative estimate of remaining shelf life.
+            </p>
+            <p>
+                Because our shelf-life prediction depends on multiple experimental and statistical variables, we used a
+                Monte Carlo simulation to quantify how measurement errors compound into the final prediction. Four key
+                sources of uncertainty were propagated: replicate scatter within each study (4–12% on the growth rate
+                constant), curve-fit parameter error (approximately 1%), variation between studies ($3.4\times$), and
+                the method used to locate the spoilage threshold (up to 41%). Variation between studies dominates by an
+                order of magnitude. Propagating only the curve-fit covariance, the conventional approach, returns
+                intervals of approximately ±0.1 days, which substantially overstates the confidence the data support.
+            </p>
+            <p>
+                The intervals are wide mainly because the source studies disagree with each other. Two datasets of
+                air-packaged chicken stored at similar temperatures differ $3.4\times$ in how fast cadaverine
+                accumulates, and a curve fitted to one does not predict the other; applying the curve from one dataset
+                to the other predicted roughly 9400 mg/kg at day 17 against an observed 253 mg/kg. We therefore fit a
+                separate curve for each storage condition instead of presenting a single curve for chicken breast. With
+                the sparsity of literature on cadaverine levels at different spoilage points across meat types,
+                commercialization of our technology would require further data gathering to robustly establish such
+                spoilage levels.
+            </p>
+            <p>
+                We also tested whether a Ratkowsky temperature term could be added, which would allow us to capture how
+                bacterial growth rates scale with storage temperature (Ratkowsky et al., 1982), but the data covered a
+                range of only $1.3^\circ\text{C}$ and the fitted values were physically implausible. We discarded this
+                model.
+            </p>
+        </section>
+
+        <section id="contribution" class="mb-5">
+            <h2>Contribution to the iGEM Community</h2>
+            <hr />
+            <p>
+                We believe that our model is novel within iGEM, because we did not find an iGEM team that combines
+                chromoprotein image analysis with the Hill equation to predict analyte concentration. Previous iGEM
+                teams have created parts of our workflow: Baltimore-BioCrew 2025 and Uppsala 2024 used RGB or grayscale
+                image analysis to quantify chromoprotein output; Duesseldorf 2024 predicts chromoprotein concentration
+                based on RGB measurements; Heidelberg 2025 used the Hill equation to approximate a dose-response curve.
+            </p>
+            <p>
+                Our model is less novel in a broader research context, as Zevallos-Aliaga et al. (2024) photographed
+                amilCP in bacterial pellets, quantified its color, and fit the resulting dose-response curve to a Hill
+                equation. However, whereas Zevallos-Aliaga et al. (2024) quantified color by measuring the Euclidean RGB
+                distance between the sample and a non-transformed E. coli pellet, our tool reverses the built-in gamma
+                correction to linearize the raw RGB data before computing Beer-Lambert absorbance. By linearizing, our
+                tool calculates absorbance based on how light physically scales – linearly – thus providing a more
+                physically robust metric.
+            </p>
+            <p>
+                To improve real-world diagnostic applications, we published our core image processing pipeline. By
+                converting standard smartphone camera sensors into portable spectrophotometers, our tool gives iGEM
+                teams a simple, standardized way to measure quantitative colorimetric readouts for other
+                chromoprotein-based biosensors.
             </p>
         </section>
 
         <section id="references" class="mb-5">
             <h2>References</h2>
             <hr />
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
-            </p>
-            <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
-            </p>
-            <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
-            </p>
+            <p>Altszyler, E., Ventura, A. C., Colman-Lerner, A., & Chernomoretz, A. (2017). Ultrasensitivity in signaling cascades revisited: Linking local and global ultrasensitivity estimations. <em>PLOS ONE</em>, <em>12</em>(6), e0180083. <a href="https://doi.org/10.1371/journal.pone.0180083">https://doi.org/10.1371/journal.pone.0180083</a></p>
+            <p>Balamatsia, C. C., Patsias, A., Kontominas, M. G., & Savvaidis, I. N. (2006). Correlation between microbial flora, sensory changes and biogenic amines formation in fresh chicken meat stored aerobically or under modified atmosphere packaging at 4 °C. <em>Antonie van Leeuwenhoek</em>, <em>89</em>, 9–17. <a href="https://doi.org/10.1007/s10482-005-9003-4">https://doi.org/10.1007/s10482-005-9003-4</a></p>
+            <p>Baltimore-BioCrew iGEM team (2025). Retrieved September 13, 2026, from <a href="https://2025.igem.wiki/baltimore-biocrew/measurement">https://2025.igem.wiki/baltimore-biocrew/measurement</a>.</p>
+            <p>Bayer, B. E. (1976). <em>Color imaging array</em>. <a href="https://patents.google.com/patent/US3971065A/en">https://patents.google.com/patent/US3971065A/en</a></p>
+            <p>Burnham, K. P., & Anderson, D. R. (2002). <em>Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach</em> (2nd ed.). Springer.</p>
+            <p>Chmiel, M., Roszko, M., Hać-Szymańczuk, E., Adamczak, L., Florowski, T., Pietrzak, D., Cegiełka, A., & Bryła, M. (2022). Changes in the microbiological quality and content of biogenic amines in chicken fillets packed using various techniques and stored under different conditions. <em>Food Microbiology</em>, <em>102</em>, 103920. <a href="https://www.sciencedirect.com/science/article/pii/S0740002021001866">https://www.sciencedirect.com/science/article/pii/S0740002021001866</a></p>
+            <p>CLSB-UK iGEM Team. (2016). <em>AmilCP</em>. <a href="https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP">https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP</a></p>
+            <p>Duesseldorf iGEM team (2024). Retrieved September 13, 2026, from <a href="https://2024.igem.wiki/duesseldorf/software/">https://2024.igem.wiki/duesseldorf/software/</a>.</p>
+            <p>Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., & Jung, K. (2012). Deactivation of the E. coli pH stress sensor CadC by cadaverine. <em>Journal of Molecular Biology</em>, <em>424</em>(1–2), 15–27. <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
+            <p>Heidelberg iGEM team (2025). Retrieved September 13, 2026, from <a href="https://2025.igem.wiki/heidelberg/model">https://2025.igem.wiki/heidelberg/model</a>.</p>
+            <p>ICMSF (International Commission on Microbiological Specifications for Foods). (1986). <em>Microorganisms in Foods 2: Sampling for Microbiological Analysis: Principles and Scientific Applications</em> (2nd ed.). University of Toronto Press.</p>
+            <p>Kraeutler, M. J., Soltis, A. R., & Saucerman, J. J. (2010). Modeling cardiac β-adrenergic signaling with normalized-hill differential equations: Comparison with a biochemical model. <em>BMC Systems Biology</em>, <em>4</em>(1). <a href="https://doi.org/10.1186/1752-0509-4-157">https://doi.org/10.1186/1752-0509-4-157</a></p>
+            <p>Latou, E., Mexis, S. F., Badeka, A. V., Kontakos, S., & Kontominas, M. G. (2014). Combined effect of chitosan and modified atmosphere packaging for shelf life extension of chicken breast fillets. <em>LWT – Food Science and Technology</em>, <em>55</em>(1), 263–268. <a href="https://www.sciencedirect.com/science/article/pii/S002364381300323X">https://www.sciencedirect.com/science/article/pii/S002364381300323X</a></p>
+            <p>Muiña, A., et al. (2025). Gamma Correction and Color Space Transformations for Quantitative Analysis of Electrochemiluminescence Images Using Smartphone Cameras. <em>Chemical & Biomedical Imaging</em>. <a href="https://doi.org/10.1021/cbmi.5c00056">https://doi.org/10.1021/cbmi.5c00056</a></p>
+            <p>Ratkowsky, D. A., Olley, J., McMeekin, T. A., & Ball, A. (1982). Relationship between temperature and growth rate of bacterial cultures. <em>Journal of Bacteriology</em>, <em>149</em>(1), 1–5. <a href="https://doi.org/10.1128/jb.149.1.1-5.1982">https://doi.org/10.1128/jb.149.1.1-5.1982</a></p>
+            <p>Tarlak, F., & Pérez-Rodríguez, F. (2022). Development and validation of a one-step modelling approach for the determination of chicken meat shelf-life based on the growth kinetics of <em>Pseudomonas</em> spp. <em>Food Science and Technology International</em>. <a href="https://doi.org/10.1177/10820132211049616">https://doi.org/10.1177/10820132211049616</a></p>
+            <p>Tominaga, S., Nishi, S., & Ohtera, R. (2021). Measurement and estimation of spectral sensitivity functions for mobile phone cameras. <em>Sensors</em>, <em>21</em>(15), 4985. <a href="https://doi.org/10.3390/s21154985">https://doi.org/10.3390/s21154985</a></p>
+            <p>Santillán, M. (2008). On the use of the hill functions in mathematical models of gene regulatory networks. <em>Mathematical Modelling of Natural Phenomena</em>, <em>3</em>(2), 85–97. <a href="https://doi.org/10.1051/mmnp:2008056">https://doi.org/10.1051/mmnp:2008056</a></p>
+            <p>Uppsala iGEM team (2024). Retrieved September 13, 2026, from <a href="https://2024.igem.wiki/uppsalauniversity/measurement">https://2024.igem.wiki/uppsalauniversity/measurement</a>.</p>
+            <p>Zevallos-Aliaga, D., De Graeve, S., Obando-Chávez, P., Vaccari, N. A., Gao, Y., Peeters, T., & Guerra, D. G. (2024). Highly sensitive Whole-Cell Mercury biosensors for environmental monitoring. <em>Biosensors</em>, <em>14</em>(5), 246. <a href="https://doi.org/10.3390/bios14050246">https://doi.org/10.3390/bios14050246</a></p>
+            <p>Zwietering, M. H., Jongenburger, I., Rombouts, F. M., & van 't Riet, K. (1990). Modeling of the bacterial growth curve. <em>Applied and Environmental Microbiology</em>, <em>56</em>(6), 1875–1881.</p>
+            <p>Maria, G. (2009). Building-up lumped models for a bistable genetic regulatory circuit under whole-cell modelling framework. <em>Asia-Pacific Journal of Chemical Engineering</em>, <em>4</em>(6), 916–928. <a href="https://doi.org/10.1002/apj.297">https://doi.org/10.1002/apj.297</a></p>
         </section>
     </main>
 </div>
