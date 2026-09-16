@@ -4,11 +4,6 @@
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
 {% block header %}Inclusivity{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-lg-2">
@@ -37,7 +32,7 @@
             <p>
                 Synthetic biology is an expanding field with applications ranging from agriculture to medicine.
                 Nonetheless,
-                if synthetic biology is to reach its potential in enriching humanity, it needs to be inclusive..
+                if synthetic biology is to reach its potential in enriching humanity, it needs to be inclusive.
                 Unfortunately, access is not equally distributed. Our team identified key barriers to accessing
                 synthetic
                 biology:
@@ -56,7 +51,7 @@
         </section>
 
         <section id="barriers" class="mb-5">
-            <h2>Indentifying Barriers</h2>
+            <h2>Identifying Barriers</h2>
             <hr />
             <p>
                 Through careful research and reflection, we recognized that access to synthetic biology is often shaped
@@ -90,14 +85,15 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseFlyer" aria-expanded="false" aria-controls="collapseFlyer">
-                            iGEM Recruitment Flyer
+                            Recruitment Flyer
                         </button>
                     </h2>
                     <div id="collapseFlyer" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/recruitment-flyer.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="iGEM Recruitment Flyer PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/recruitment-flyer.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/recruitment-flyer.pdf" aria-label="Open iGEM Recruitment Flyer PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/recruitment-flyer.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/recruitment-flyer.pdf">Open the iGEM Recruitment Flyer PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -135,9 +131,10 @@
                     </h2>
                     <div id="collapsePresentation" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="landscape-pdf" aria-label="Hillview Presentation"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview.pdf" aria-label="Open Hillview Presentation in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="landscape-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview.pdf">Open the Hillview Presentation</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -151,9 +148,10 @@
                     </h2>
                     <div id="collapseActivity" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Hillview Bracelet Activity"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf" aria-label="Open Hillview Bracelet Activity in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">Open the Hillview Bracelet Activity</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -167,9 +165,10 @@
                     </h2>
                     <div id="collapseCards" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Hillview Trait Cards"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf" aria-label="Open Hillview Trait Cards in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">Open the Hillview Trait Cards</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -195,20 +194,20 @@
             <!-- photo carousel of ACTIVITY -->
             <div class="row flex justify-content-center pb-4">
                 <div id="carouselControlsSeniorCenter" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Presentation at Senior Center">
-                    <div class="carousel-inner" role="listbox">
-                        <div class="carousel-item active" aria-roledescription="slide">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/helping-senior.avif"
                                 class="d-block w-100 rounded" alt="Team member helping senior woman dump strawberries into her cup.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/seniors-smiling-while-doing-activity.avif"
                                 class="d-block w-100 rounded" alt="Two seniors smiling while doing dumping strawberry mush into a cup.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/clean-activity-workspace.avif"
                                 class="d-block w-100 rounded" alt="Senior smoothing out her strawberries in her ziploc.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/back-view-of-seniors-doing-activity.avif"
                                 class="d-block w-100 rounded" alt="Back view of seniors doing the activity.">
                         </div>
@@ -232,20 +231,20 @@
             <!-- photo carousel of presentation -->
              <div class="row flex justify-content-center pb-4">
                 <div id="carouselControlsSeniorCenter2" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Activities at Senior Center">
-                    <div class="carousel-inner" role="listbox">
-                        <div class="carousel-item active" aria-roledescription="slide">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/team-seniorcenter.avif"
                                 class="d-block w-100 rounded" alt="Four team members standing in front of title slide.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/bioethics-pres-seniorcenter.avif"
                                 class="d-block w-100 rounded" alt="Member speaking into a mic about bioethics of synthetic biology.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/full-room-seniorcenterpres.avif"
                                 class="d-block w-100 rounded" alt="Team presenting to full room of seniors.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-center-carousel/avery-giving-pres.avif"
                                 class="d-block w-100 rounded" alt="Avery explaining the science behind the activity.">
                         </div>
@@ -280,10 +279,11 @@
                     </h2>
                     <div id="collapseSeniorFeedback" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-feedback-transcribed.pdf" role="button">Open PDF in this tab</a>
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-feedback-transcribed.pdf" aria-label="Open Senior Feedback in this tab">Open PDF in this tab</a>
                             <p>Note: Many wrote in cursive, so we transcribed their feedback into printed text for readability.</p>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Senior Feedback"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-feedback-transcribed.pdf">
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-feedback-transcribed.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/senior-feedback-transcribed.pdf">Open the Senior Feedback</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -302,32 +302,32 @@
             </p>
             <div class="row flex justify-content-center py-4">
                 <div id="carouselControlsHinduTemple" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Presentation at Hindu Temple">
-                    <div class="carousel-inner" role="listbox">
-                        <div class="carousel-item active" aria-roledescription="slide">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/end-team-photo.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/students-recieving-presentation.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/hindu-temple-feedback.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/kids-doing-activity.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/student-helping-kids-with-activity.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/cheese-making.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
-                        <div class="carousel-item" aria-roledescription="slide">
+                        <div class="carousel-item" role="group" aria-roledescription="slide">
                             <img src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hindu-temple/chesse-making-activity-with-pot.avif"
                                 class="d-block w-100 rounded" alt="Here.">
                         </div>
@@ -404,14 +404,15 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseBingo" aria-expanded="false" aria-controls="collapseBingo">
-                            Codon Bingo Instructions
+                            Codon Bingo
                         </button>
                     </h2>
                     <div id="collapseBingo" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Codon Bingo Instructions PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf" aria-label="Open Codon Bingo Instructions PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">Open the Codon Bingo Instructions PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -455,14 +456,15 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseCRISPRLiteracy" aria-expanded="false" aria-controls="collapseCRISPRLiteracy">
-                            CRISPR Literacy
+                            CRISPR Literacy Flyer
                         </button>
                     </h2>
                     <div id="collapseCRISPRLiteracy" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-literacy.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="CRISPR Literacy PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-literacy.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-literacy.pdf" aria-label="Open CRISPR Literacy PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-literacy.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-literacy.pdf">Open the CRISPR Literacy PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -495,9 +497,10 @@
                     </h2>
                     <div id="collapseCRISPRInteractiveTool" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-simulation-interactive-gene-regulation-learning-tool.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="CRISPRKit Simulation Flyer PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-simulation-interactive-gene-regulation-learning-tool.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-simulation-interactive-gene-regulation-learning-tool.pdf" aria-label="Open CRISPRKit Simulation Flyer PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-simulation-interactive-gene-regulation-learning-tool.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-simulation-interactive-gene-regulation-learning-tool.pdf">Open the CRISPRKit Simulation Flyer PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -510,9 +513,10 @@
                     </h2>
                     <div id="collapseCRISPRInteractiveTool2" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/isha-crispr-collab-simulation-project.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="landscape-pdf" aria-label="CRISPRKit Simulation Presentation PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/isha-crispr-collab-simulation-project.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/isha-crispr-collab-simulation-project.pdf" aria-label="Open CRISPRKit Simulation Presentation PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="landscape-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/isha-crispr-collab-simulation-project.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/isha-crispr-collab-simulation-project.pdf">Open the CRISPRKit Simulation Presentation PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -522,7 +526,7 @@
                 introduction to CRISPR technology. The simulation is designed for users to drag components into reaction
                 tubes and see how CRISPRi (CRISPR interference) affects gene expression.
             </p>
-            <!-- CRISPR Sim 1(Check screen shot for order).pdf (Caption: Melanin experiment simulation screens)-->
+            <!-- CRISPR Sim 1(Check screen shot for order).pdf-->
             <div class="accordion pb-4" id="accordionSim1">
                 <div class="accordion-item">
                     <h2 class="accordion-header">
@@ -533,10 +537,10 @@
                     </h2>
                     <div id="collapseSim1" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-1.pdf" role="button">Open PDF in this tab</a>
-                            <p>Melanin experiment simulation screens</p>
-                            <embed type="application/pdf" class="landscape-pdf" aria-label="CRISPRi Simulation Presentation PDF for Melanin Experiment"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-1.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-1.pdf" aria-label="Open CRISPRi Simulation Presentation PDF for Melanin Experiment in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="landscape-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-1.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-1.pdf">Open the CRISPRi Simulation Presentation PDF for Melanin Experiment</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -556,10 +560,11 @@
                     </h2>
                     <div id="collapseSim2" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-2.pdf" role="button">Open PDF in this tab</a>
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-2.pdf" aria-label="Open CRISPR Simulation Presentation PDF for antibiotic resistance in this tab">Open PDF in this tab</a>
                             <p>Antibiotic resistance simulation screens</p>
-                            <embed type="application/pdf" class="landscape-pdf" aria-label="CRISPR Simulation Presentation PDF for antibiotic resistance"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-2.pdf">
+                            <object type="application/pdf" class="landscape-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-2.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crispr-sim-2.pdf">Open the CRISPR Simulation Presentation PDF for antibiotic resistance</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -571,7 +576,7 @@
         </section>
 
         <section id="pamphlet" class="mb-5">
-            <h2>Pamphlet Translations </h2>
+            <h2>Pamphlet Translations</h2>
             <hr />
             <p><strong>Target group: Readers with limited or no English proficiency</strong></p>
             <p>
@@ -612,7 +617,7 @@
                 identified key accessibility tools: Accessible Rich Internet Applications (ARIAs), alternative text,
                 Document Object Model (DOM) order, color contrast, keyboard navigation, and mobile compatibility.
             </p>
-            <!-- [Intro to Web A11y collapsible] -->
+            <!-- [Intro to Web A11y accordion] -->
             <div class="accordion pb-4" id="accordionWebA11y">
                 <div class="accordion-item">
                     <h2 class="accordion-header">
@@ -623,9 +628,10 @@
                     </h2>
                     <div id="collapseWebA11y" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/intro-to-web-a11y.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="landscape-pdf" aria-label="Intro to Web Accessibility Presentation"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/intro-to-web-a11y.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/intro-to-web-a11y.pdf" aria-label="Open Intro to Web Accessibility Presentation in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="landscape-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/intro-to-web-a11y.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/intro-to-web-a11y.pdf">Open the Intro to Web Accessibility Presentation</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -650,20 +656,21 @@
                 write appropriate alternative text, to make sure that every image is properly accessible. As a result,
                 our wiki is AA compliant with WCAG, the second highest level of compliance.
             </p>
-            <!-- [collapsible Alt Text V2 Presentation] -->
-            <div class="accordion pb-4" id="accordionV2Pres">
+            <!-- [accordion Alt Text Presentation] -->
+            <div class="accordion pb-4" id="accordionAltTextPres">
                 <div class="accordion-item">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseV2Pres" aria-expanded="false" aria-controls="collapseV2Pres">
-                            iGEM Alternative Text Presentation V2
+                            data-bs-target="#collapseAltTextPres" aria-expanded="false" aria-controls="collapseAltTextPres">
+                            iGEM Alternative Text Presentation
                         </button>
                     </h2>
-                    <div id="collapseV2Pres" class="accordion-collapse collapse">
+                    <div id="collapseAltTextPres" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/alt-text-presentation-v2.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Alternative Text Presentation V2"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/alt-text-presentation-v2.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/alt-text-presentation-v2.pdf" aria-label="Open Alternative Text Presentation where members practiced drafting alternative text in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/alt-text-presentation-v2.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/alt-text-presentation-v2.pdf">Open the Alternative Text Presentation where members practiced drafting alternative text</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -706,7 +713,8 @@
                 transforming bacteria with a plasmid from the iGEM distribution kit. From there the course moved on to
                 newer technologies including optogenetics and sequencing, even successfully sequencing a strand of DNA.
             </p>
-            <img class="img-fluid rounded mb-4" src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/neel-ansh-synbio-class.avif">
+            <img class="img-fluid rounded mb-4" src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/neel-ansh-synbio-class.avif"
+                alt="A smiling boy sitting at a table with a laptop, pipettes, gloves, and more equipment.">
             <p>
                 Alyssa, one of the team’s co-leads, ran a 6 week long bootcamp with 13 students at Proof School in San
                 Francisco. The course covered an in-depth review of the central dogma of biology, gene-editing
@@ -758,14 +766,15 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseBingo2" aria-expanded="false" aria-controls="collapseBingo2">
-                            Codon Bingo Instructions
+                            Codon Bingo
                         </button>
                     </h2>
                     <div id="collapseBingo2" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Codon Bingo Instructions PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf" aria-label="Open Codon Bingo Instructions PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">Open the Codon Bingo Instructions PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -778,12 +787,14 @@
                     </h2>
                     <div id="collapseActivity3" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Hillview Bracelet Activity"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Hillview Trait Cards Activity"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf" aria-label="Open Hillview Bracelet Activity in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">Open the Hillview Bracelet Activity</a>.</p>
+                            </object>
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf" aria-label="Open Hillview Trait Cards Activity in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">Open the Hillview Trait Cards Activity</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -796,24 +807,10 @@
                     </h2>
                     <div id="collapseCheese" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Cheese Making Activity PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseStrawberryActivity" aria-expanded="false" aria-controls="collapseStrawberryActivity">
-                            Strawberry DNA Extraction (English)
-                        </button>
-                    </h2>
-                    <div id="collapseStrawberryActivity" class="accordion-collapse collapse">
-                        <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Strawberry DNA Extraction PDF"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf" aria-label="Open Cheese Making Activity PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">Open the Cheese Making Activity PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -821,14 +818,15 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseStrawberryActivity2" aria-expanded="false" aria-controls="collapseStrawberryActivity2">
-                            Strawberry DNA Extraction (Gujurati)
+                            Strawberry DNA Extraction (Gujarati)
                         </button>
                     </h2>
                     <div id="collapseStrawberryActivity2" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Strawberry DNA Extraction PDF" lang="gu"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf" aria-label="Open Strawberry DNA Extraction PDF (Gujarati) in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf" lang="gu">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf">Open the Strawberry DNA Extraction PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -841,9 +839,10 @@
                     </h2>
                     <div id="collapseStrawberryActivity3" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Strawberry DNA Extraction PDF" lang="hi"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf" aria-label="Open Strawberry DNA Extraction PDF (Hindi) in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf" lang="hi">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf">Open the Strawberry DNA Extraction PDF</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -858,30 +857,16 @@
                 <div class="accordion-item">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseStrawberryDNAActivity" aria-expanded="false" aria-controls="collapseStrawberryDNAActivity">
-                            Strawberry DNA Extraction Activity
-                        </button>
-                    </h2>
-                    <div id="collapseStrawberryDNAActivity" class="accordion-collapse collapse">
-                        <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/dna-from-strawberry-extraction.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="Strawberry Activity"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/dna-from-strawberry-extraction.pdf">
-                        </div>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#collapseCRISPRactivity" aria-expanded="false" aria-controls="collapseCRISPRactivity">
-                            CRISPRkit Activity
+                            CRISPR Paper Simulation
                         </button>
                     </h2>
                     <div id="collapseCRISPRactivity" class="accordion-collapse collapse">
                         <div class="accordion-body">
-                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-activity.pdf" role="button">Open PDF in this tab</a>
-                            <embed type="application/pdf" class="portrait-pdf" aria-label="CRISPRkit Activity"
-                                src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-activity.pdf">
+                            <a class="btn btn-primary my-4" href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-activity.pdf" aria-label="Open CRISPR paper simulation instructions and printouts in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-activity.pdf">
+                                <p>Your browser can't display this PDF inline. <a href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/crisprkit-activity.pdf">Open the CRISPR paper simulation instructions and printouts</a>.</p>
+                            </object>
                         </div>
                     </div>
                 </div>
@@ -889,7 +874,7 @@
             <p>
                 Other teams and educators are welcome to use our materials and adapt them to expand access to synthetic
                 biology. All educational material is compiled on the <a
-                    href="https://2026.igem.wiki/khanlab-bayarea/contribution">contribution page</a> and is free to
+                    href="{{ url_for('pages', page='contribution') }}">contribution page</a> and is free to
                 download.
             </p>
         </section>
@@ -918,19 +903,14 @@
             <p>
                 W3C (World Wide Web Consortium). (2024, September 17). Captions/Subtitles. Web Accessibility Initiative
                 (WAI), World Wide Web Consortium (W3C). Making Audio and Video Media Accessible.
-                https://www.w3.org/WAI/media/av/captions/
+                <a href="https://www.w3.org/WAI/media/av/captions/">https://www.w3.org/WAI/media/av/captions/</a>
             </p>
             <p>
                 WHO (World Health Organization). Disability. 7 Mar. 2023,
-                https://www.who.int/news-room/fact-sheets/detail/disability-and-health.
+                <a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">https://www.who.int/news-room/fact-sheets/detail/disability-and-health.</a>
             </p>
         </section>
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#
-<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
