@@ -4,94 +4,282 @@
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
 {% block header %}Hardware{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#design">Biosensor Design</a>
+                <a class="nav-link" href="#safety">Safety and Regulations</a>
+                <a class="nav-link" href="#future">Future Work</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>\[a^2 + b^2 = c^2\]</p>
-            <p>Content of Section 1</p>
+        <section class="mb-5">
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                To drive meaningful change in the real world, we looked for ways to embed the biosensor in the meat
+                supply chain. The expert outreach we conducted in our Human Practices efforts really grounded the
+                hardware team in this effort. Meeting with stakeholders at the food pantry, West Valley Community
+                Services, guided our thinking. We learned that there just isn’t a reliable way to judge chicken spoilage
+                beyond smell and sight. Consequently, the workers at the food pantry dispose of more meat than they
+                distribute. Discussion with grocery stores and restaurants also made it clear that solutions catered
+                towards food banks would also be appropriate for grocery stores and restaurants.
+            </p>
+            <p>
+                With this understanding, the hardware team began brainstorming biosensor implementations. We considered
+                whether or not to incorporate the sensors into meat packaging, leading us to consider a gauze pad design
+                absorbing meat exudate, a test strip-like device, and a lateral-flow assay. These ideas were ultimately
+                rejected because they all simplified to a more efficient design that we chose to implement within the
+                meat packaging to maximize the benefits and usefulness of our hardware design. By placing our biosensor
+                within the packaging, we can deliver a more reliable and accurate readout while allowing for easier
+                checking of spoiled meat in packages.
+            </p>
+            <p>
+                A typical meat package consists of a Styrofoam or plastic tray with a PVC wrap on top. The wrap allows
+                oxygen to flow inside, which then binds to myoglobin in red meat that gives it its red color. Meat
+                vendors and sellers capitalize on this and often try to enhance the red color of meat to increase sales.
+                However, increased oxygen flow leads to a rise in bacterial growth, which further accelerates meat
+                spoilage. Even though chicken doesn’t experience such dramatic color change, PVC wrap is still used by
+                the industry to package chicken. Current meat packages also feature an absorbent pad that sits right
+                below the meat product to help manage moisture. This pad has three main layers: an outer cloth layer on
+                the top, a desiccant pad in the middle, and a leak-proof layer on the bottom to absorb the exudate.
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="design" class="mb-5">
+            <h2>Biosensor Design</h2>
             <hr />
-            <p>Content of Section 2</p>
+
+            <figure class="pt-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/hardware/internal.avif" alt="A diagram of the 
+                    internal view of the reinvented packaging, where the biosensor replaces a traditional styrofoam tray
+                    . Meat exudate drips from the meat, passing through the indicated Janus membrane into the hydrogel 
+                    with bacteria." />
+            </figure>
+
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                For our proposed meat package design, we plan to replace the entire bottom of the Styrofoam tray and all
+                layers of the absorbent pad with our biosensor containing our modified <em>E. coli</em> bacteria. Our
+                biosensor will act as the desiccant pad by pulling in exudate from the meat to produce a colorimetric
+                readout while managing moisture at the same time. The sensor also consists of a specific membrane that
+                separates
+                it from the meat, a hydrogel layer containing our modified <em>E. coli</em>, giving clear colorimetric
+                visibility, and an outer shell which gives structure and resiliency. Since PVC wrap is still used in
+                this packaging, our bacteria will be able to thrive on the influx of oxygen while in the biosensor.
+            </p>
+
+            <figure class="pt-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/hardware/janus-membrane.avif" alt="A zoomed in view of the indicated Janus membrane consisting of two layers. The top layer is 
+                    labeled hydrophilic and the bottom layer is labeled hydrophobic. Arrows depict that meat exudate can 
+                    only flow downwards. " aria-describedby="janus-long-desc" />
+                <details>
+                    <summary>Long description</summary>
+                    <p id="janus-long-desc">Diagram labeled ‘Janus Membrane Description’ with two parts. One in the
+                        upper left corner, with the same internal biosensor cross section as before showing meat above a
+                        Janus membrane and a hydrogel layer with bacteria below. On the right, a zoomed-in circular
+                        inset of the membrane itself, labeled with a hydrophilic end facing the meat exudate droplets
+                        (allowing downward passage) and a hydrophobic end below it (marked with a red X, blocking upward
+                        or reverse passage), illustrating the one-way movement of meat exudate through the membrane.</p>
+                </details>
+            </figure>
+
+            <p>
+                The membrane in our biosensor takes inspiration from a Janus membrane. This membrane features a
+                hydrophilic outer layer that attracts fluids (e.g., meat exudate). The opposite side of the membrane is
+                porous and hydrophobic. The porosity allows the exudate to flow via capillary action. The hydrophobic
+                side of the membrane keeps the exudate in the membrane. This membrane overall creates an effective
+                containment mechanism that can withstand tough shipping or handling conditions (e.g., when the meat
+                package is upside down or shaken).
+            </p>
+            <p>
+                We chose to place our bacteria in an agarose hydrogel to minimize bacterial motility, concentrating the
+                <em>E. coli</em> into a single area for improved visibility of amilCP. We chose agarose over alginate as
+                our
+                hydrogel matrix primarily because agarose gels harden through thermal gelation instead of calcium ionic
+                crosslinking. Alginate is inadequate because chelators (i.e., phosphate and citrate) that are present in
+                meat exudate can strip calcium crosslinks and degrade alginate beads and hydrogels within hours. Agarose
+                gels, however, have a trade-off in that pore size decreases as agarose concentration increases.
+                Nonetheless, most pore sizes in agarose sit close to or above an <em>E. coli</em> cell width (~0.5–1
+                µm). This
+                creates a problem that remains to be resolved because agarose alone cannot guarantee physical exclusion
+                of bacteria the way a purpose-built tough shell can. While one could raise agarose concentration to
+                tighten exclusion, this would actively suppress bacterial growth, as <em>E. coli</em> grow best in
+                softer, more
+                hydrated gels. With this in mind, we chose to prioritize the growth of our bacteria, because even if the
+                bacteria can escape the hydrogel, they cannot pass through the Janus membrane. To preserve the bacteria
+                placed in the agarose gel, we plan to use agar with a congealing temperature at 26-30&#8451;, far below the
+                temperatures that would strain or kill our bacteria, allowing us to safely incorporate our bacteria into
+                the hydrogel as it cools. The gel will also contain M9 minimal media for nutrients and IPTG to sustain
+                plasmid expression. Since our bacteria will be stored under 4&#8451;, their metabolism will be slowed enough
+                for the minimal media to be sufficient.
+            </p>
+
+            <figure class="pt-3">
+                <img class="img-fluid rounded"
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/hardware/readout.avif"
+                    alt="Diagram titled 'Readout: Side of Packaging (External View)'. Meat sits within a gray package exterior. On the side of the packaging is a blue strip with a QR code in its center." />
+            </figure>
+
+            <p>
+                Our hydrogel will be encased in plastic around the sides and bottom to prevent any external disturbances
+                (i.e., shipping, tampering, mishandling of product, etc.) while allowing exudate through the top. One of
+                the sides of our proposed meat package design contains a transparent window that would display a blue
+                color, as well as a QR code that redirects consumers towards our web-based software model that gives the
+                user a tentative expiration date.
             </p>
         </section>
 
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
+        <section id="safety" class="mb-5">
+            <h2>Safety and Regulations</h2>
             <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                We considered numerous safety constraints, including US federal requirements for actual implementation.
+                The table below notes important criteria by the US Environmental Protection Agency (EPA) Toxic
+                Substances Control Act (TSCA) and US Microbial Commercial Activity Notice (MCAN) that are integral for
+                bringing our biosensor design to life. The table below also indicates design features that already
+                satisfy the EPA TSCA and MCAN requirements and future implementations that would do the same.
+            </p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Regulation</th>
+                        <th scope="col">EPA Requirement</th>
+                        <th scope="col">Implementations in Our Design</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--row 1-->
+                    <tr>
+                        <td>&#167; 725.420</td>
+                        <td>
+                            <p>
+                                Host strain used in device must be a recipient microorganism on EPA’s approved list for
+                                eligibility of Tier I/II exemption.
+                            </p>
+                            <p>
+                                Only K-12 derivatives of <em>E. coli</em> are approved for Tier 1 exemption.
+                            </p>
+                        </td>
+                        <td>
+                            Since our design currently utilizes the BL21 (DE3) <em>E. coli</em> strain for its native T7
+                            RNA
+                            polymerase, our plan is to move the circuit into a K-12 vector for our design to comply with
+                            this regulation.
+                        </td>
+                    </tr>
+                    <!--row 2-->
+                    <tr>
+                        <td>&#167; 725.421</td>
+                        <td>
+                            Any introduced genetic material must be limited to sequences necessary for the intended
+                            effect of the product, and must not encode toxins.
+                        </td>
+                        <td>
+                            <p>
+                                Our plasmid carries only promoters, repressors, and genes that are needed for sensing
+                                cadC levels and reporting amilCP output.
+                            </p>
+                            <p>
+                                We’ve ensured that all coding sequences on our plasmid do not encode toxins/harmful
+                                substances.
+                            </p>
+                        </td>
+                    </tr>
+                    <!--row 3-->
+                    <tr>
+                        <td>&#167; 725.422</td>
+                        <td>
+                            Any microorganisms and their byproducts must be contained in the device.
+                        </td>
+                        <td>
+                            We’ve included a Janus membrane inside our biosensor to hold and contain our bacteria. The
+                            membrane’s hydrophobicity blocks liquid backflow, thus physically containing our bacteria
+                            and their byproducts within the constraints of our biosensor.
+                        </td>
+                    </tr>
+                    <!--row 4-->
+                    <tr>
+                        <td>&#167; 725.424</td>
+                        <td>
+                            Tier I exemption is granted only when all of the above criteria are met.
+                        </td>
+                        <td>
+                            We can achieve this after the above criteria for our biosensor are met.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="future" class="mb-5">
+            <h2>Future Work</h2>
+            <hr />
+            <p>
+                For the sake of characterizing our plasmid, we only ran our assays at room temperature. In the future,
+                we plan to design and test the bacterial biosensor to work efficiently in cold environments. Safe meat
+                handling requires that meat be continuously stored at a maximum of 4&#8451;. Low temperatures benefit the
+                biosensor as the metabolic strain and energy consumption of <em>E. coli</em> decrease dramatically.
+                However, the
+                <em>E. coli</em> ribosomes produce 40% less protein at 4&#8451;. This could impact the speed at which our
+                bacteria
+                respond to the cadaverine biomarker. Real-world testing is necessary to determine the effectiveness at
+                different temperatures. We expect that testing will result in iterative redesigns and tweaks.
             </p>
         </section>
 
         <section id="references" class="mb-5">
             <h2>References</h2>
             <hr />
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
-            </p>
-            <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
-            </p>
-            <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
-            </p>
+            <p>2021 Team Presentations. (2021, October 31). <em>ZJUT-China: CRISPR/Cas9-based cell-free biosensors for RNA biomarkers (2021) - team presentation [English]</em>. iGEM Video Universe. <a href="https://video.igem.org/w/gjYWZNNTYZxEQ45PccytKF">https://video.igem.org/w/gjYWZNNTYZxEQ45PccytKF</a></p>
+            <p><em>40 CFR 725.420 -- recipient microorganisms</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420</a></p>
+            <p><em>40 CFR 725.421 -- introduced genetic material</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421</a></p>
+            <p><em>40 CFR 725.422 -- physical containment and control technologies</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422</a></p>
+            <p>Andersen, K. B., & von Meyenburg, K. (1980). Are growth rates of Escherichia coli in batch cultures limited by respiration? <em>Journal of Bacteriology</em>, <em>144</em>(1), 114–123. <a href="https://doi.org/10.1128/jb.144.1.114-123.1980">https://doi.org/10.1128/jb.144.1.114-123.1980</a></p>
+            <p>Cognito. (2019, December 31). <em>GCSE biology - how do pregnancy tests work?</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=umRe7GBJ5GE">https://www.youtube.com/watch?v=umRe7GBJ5GE</a></p>
+            <p><em>DNA and RNA Molecular Weights and Conversions - US</em>. (n.d.). Thermo Fisher Scientific. Retrieved September 14, 2026, from <a href="https://www.thermofisher.com/us/en/home/references/ambion-tech-support/rna-tools-and-calculators/dna-and-rna-molecular-weights-and-conversions.html">https://www.thermofisher.com/us/en/home/references/ambion-tech-support/rna-tools-and-calculators/dna-and-rna-molecular-weights-and-conversions.html</a></p>
+            <p>Dsouza, A., Taylor, D., Parmenter, C., Hand, R. A., Brettschneider, J., Unnikrishnan, M., Constantinidou, C., & Charmet, J. (2026). Dynamic bacterial growth modulation in structurally distinct and functionally tuneable agarose hydrogels. <em>Communications Materials</em>, <em>7</em>(1). <a href="https://doi.org/10.1038/s43246-025-01067-9">https://doi.org/10.1038/s43246-025-01067-9</a></p>
+            <p>eCFR. (n.d.). <em>Electronic Code of Federal Regulations (eCFR)</em>. Electronic Code of Federal Regulations (eCFR). Retrieved September 14, 2026, from <a href="https://www.ecfr.gov/">https://www.ecfr.gov/</a></p>
+            <p>Eqbal, M. D., Naaz, F., Sharma, K., & Gundabala, V. (2021). Microfluidics-based generation of cell-encapsulated microbeads in the presence of electric fields and spatio-temporal viability studies. <em>Colloids and Surfaces B: Biointerfaces</em>, <em>208</em>, 112065. <a href="https://doi.org/10.1016/j.colsurfb.2021.112065">https://doi.org/10.1016/j.colsurfb.2021.112065</a></p>
+            <p>FDA. (2018, March 29). <em>Federal Food, drug, and cosmetic act (FD&C act)</em>. U.S. Food and Drug Administration. <a href="https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act">https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act</a></p>
+            <p><em>Filing a biotechnology submission under TSCA</em> | US EPA. (2015, August 14). US EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/filing-biotechnology-submission-under-tsca">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/filing-biotechnology-submission-under-tsca</a></p>
+            <p>Fraser, S. (2022, February 28). How do rapid antigen tests work? <em>Clinicallab</em>. <a href="https://www.clinicallab.com/how-do-rapid-antigen-tests-work-26279">https://www.clinicallab.com/how-do-rapid-antigen-tests-work-26279</a></p>
+            <p>Gao, X., Li, C., & Shen, C. (2025). Biomimetic Janus membranes fabricated via single-step electrospinning: Bead-on-string architecture for enhanced atmospheric fog harvesting. <em>ACS Omega</em>, <em>10</em>(22), 23421–23426. <a href="https://doi.org/10.1021/acsomega.5c01849">https://doi.org/10.1021/acsomega.5c01849</a></p>
+            <p>Guo, X., Chen, X., & Hu, W. (2009). Studies on cleaning the polyvinyl chloride ultrafiltration membrane fouled by sodium alginate. <em>Environmental Technology</em>, <em>30</em>(5), 431–435. <a href="https://doi.org/10.1080/09593330902757454">https://doi.org/10.1080/09593330902757454</a></p>
+            <p><em>Hardware</em> | AshesiGhana - iGEM 2022. (2022). iGEM Wiki. <a href="https://2022.igem.wiki/ashesighana/hardware">https://2022.igem.wiki/ashesighana/hardware</a></p>
+            <p>Li, P., Müller, M., Chang, M. W., Frettlöh, M., & Schönherr, H. (2017). Encapsulation of autoinducer sensing reporter bacteria in reinforced alginate-based microbeads. <em>ACS Applied Materials & Interfaces</em>, <em>9</em>(27), 22321–22331. <a href="https://doi.org/10.1021/acsami.7b07166">https://doi.org/10.1021/acsami.7b07166</a></p>
+            <p>Li, Y., Zhang, H., Qi, Y., & You, C. (2023). Recent studies and applications of hydrogel-based biosensors in food safety. <em>Foods (Basel, Switzerland)</em>, <em>12</em>(24), 4405. <a href="https://doi.org/10.3390/foods12244405">https://doi.org/10.3390/foods12244405</a></p>
+            <p>Liu, Q., Li, Y., Zhao, X., Yang, X., Liu, Q., & Kong, Q. (2015). Construction of an Escherichia coli mutant with decreased endotoxic activity by modifying lipid A structure. <em>Marine Drugs</em>, <em>13</em>(6), 3388–3406. <a href="https://doi.org/10.3390/md13063388">https://doi.org/10.3390/md13063388</a></p>
+            <p>Moya-Ramírez, I., Kotidis, P., Marbiah, M., Kim, J., Kontoravdi, C., & Polizzi, K. (2022). Polymer encapsulation of bacterial biosensors enables coculture with mammalian cells. <em>ACS Synthetic Biology</em>, <em>11</em>(3), 1303–1312. <a href="https://doi.org/10.1021/acssynbio.1c00577">https://doi.org/10.1021/acssynbio.1c00577</a></p>
+            <p><em>Nitrocellulose membranes, 0.2 μm</em>. (2026). Thermo Fisher Scientific. <a href="https://www.thermofisher.com/order/catalog/product/88024">https://www.thermofisher.com/order/catalog/product/88024</a></p>
+            <p>Office of Pollution Prevention and Toxics. (1997). <em>Points to consider in the preparation of TSCA biotechnology submissions for microorganisms I. Purpose II. Overview of the final biotechnology rule under Section 5 of TSCA III. Administrative details for microorganism submissions IV. Points to consider for microorganism submissions</em>. <a href="https://www.epa.gov/sites/default/files/2015-08/documents/biotech_points_to_consider.pdf">https://www.epa.gov/sites/default/files/2015-08/documents/biotech_points_to_consider.pdf</a></p>
+            <p><em>Penn State</em> - iGEM 2024. (2024). iGEM Wiki. <a href="https://2024.igem.wiki/pennstate/">https://2024.igem.wiki/pennstate/</a></p>
+            <p><em>Prototype</em> | HKUST - iGEM 2022. (2022). iGEM Wiki. <a href="https://2022.igem.wiki/hkust/hardware">https://2022.igem.wiki/hkust/hardware</a></p>
+            <p>Reefphyto Ltd. (n.d.). Retrieved September 14, 2026, from <a href="https://reefphyto.co.uk/a/blog/are-aquarium-test-strips-accurate-a-closer-look">https://reefphyto.co.uk/a/blog/are-aquarium-test-strips-accurate-a-closer-look</a>.</p>
+            <p>Reyes, T. M., Wagoner, M. P., Zorn, V. E., Coursen, M. M., Wilborn, B. S., Bonner, T., Brandebourg, T. D., Rodning, S. P., & Sawyer, J. T. (2022). Vacuum packaging can extend fresh color characteristics of beef steaks during simulated display conditions. <em>Foods</em>, <em>11</em>(4), 520. <a href="https://doi.org/10.3390/foods11040520">https://doi.org/10.3390/foods11040520</a></p>
+            <p>Selim, A. S., Perry, J. M., Nasr, M. A., Pimprikar, J. M., & Shih, S. C. C. (2022). A synthetic biosensor for detecting putrescine in beef samples. <em>ACS Applied Bio Materials</em>, <em>5</em>(11), 5487–5496. <a href="https://doi.org/10.1021/acsabm.2c00824">https://doi.org/10.1021/acsabm.2c00824</a></p>
+            <p>Tang, T.-C., Tham, E., Liu, X., Yehl, K., Rovner, A. J., Yuk, H., de la Fuente-Nunez, C., Isaacs, F. J., Zhao, X., & Lu, T. K. (2021). Hydrogel-based biocontainment of bacteria for continuous sensing and computation. <em>Nature Chemical Biology</em>, <em>17</em>(6), 724–731. <a href="https://doi.org/10.1038/s41589-021-00779-6">https://doi.org/10.1038/s41589-021-00779-6</a></p>
+            <p>Team: Edinburgh/Description. (2020). 2020.igem.org. <a href="https://2020.igem.org/Team:Edinburgh/Description">https://2020.igem.org/Team:Edinburgh/Description</a></p>
+            <p>Team: Paris Bettencourt/Overview. (2012). 2012.igem.org. <a href="https://2012.igem.org/Team%3AParis_Bettencourt/Overview">https://2012.igem.org/Team%3AParis_Bettencourt/Overview</a></p>
+            <p>Team: Peking/Project/Devices. (2013). 2013.igem.org. <a href="https://2013.igem.org/Team%3APeking/Project/Devices">https://2013.igem.org/Team%3APeking/Project/Devices</a></p>
+            <p>Team: TU-Eindhoven/Applied Design. (2018). 2018.igem.org. <a href="https://2018.igem.org/Team%3ATU-Eindhoven/Applied_Design">https://2018.igem.org/Team%3ATU-Eindhoven/Applied_Design</a></p>
+            <p>Team: UChile Biotec. (2017). 2017.igem.org. <a href="https://2017.igem.org/Team:UChile_Biotec">https://2017.igem.org/Team:UChile_Biotec</a></p>
+            <p><em>TriSep Flat Sheet Membrane, UF10, PES, UF, 1016 x 305mm, 1/PK</em>. (2026). Zoro. <a href="https://www.zoro.com/sterlitech-trisep-flat-sheet-membrane-uf10-pes-uf-1016-x-305mm-1pk-uf10/i/G1866631/">https://www.zoro.com/sterlitech-trisep-flat-sheet-membrane-uf10-pes-uf-1016-x-305mm-1pk-uf10/i/G1866631/</a></p>
+            <p>Tian, B., Hu, M., Yang, Y., & Wu, J. (2023). A Janus membrane doped with carbon nanotubes for wet-thermal management. <em>Nanoscale Advances</em>, <em>5</em>(17), 4579–4588. <a href="https://doi.org/10.1039/d3na00398a">https://doi.org/10.1039/d3na00398a</a></p>
+            <p>Trelles, J. A., Bentancor, L., Schoijet, A., Porro, S., Lewkowicz, E. S., Sinisterra, J. V., & Iribarren, A. M. (2004). Immobilized Escherichia coli BL21 as a catalyst for the synthesis of adenine and hypoxanthine nucleosides. <em>Chemistry & Biodiversity</em>, <em>1</em>(2), 280–288. <a href="https://doi.org/10.1002/cbdv.200490024">https://doi.org/10.1002/cbdv.200490024</a></p>
+            <p><em>TRISEP membrane filters, UF10, pes, UF, 43mm, 5/PK</em>. (2026). Sterlitech. <a href="https://www.sterlitech.com/trisep-membrane-filters-uf10-pes-uf-43mm-5-pk">https://www.sterlitech.com/trisep-membrane-filters-uf10-pes-uf-43mm-5-pk</a></p>
+            <p><em>TSCA biotechnology regulatory and policy-related resources</em> | US EPA. (2015, August 14). US EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulatory-and-policy-related">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulatory-and-policy-related</a></p>
+            <p>US EPA, O. (2015, September 23). TSCA biotechnology regulations. EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations</a></p>
+            <p><em>Welcome to Zscaler directory authentication</em>. (2026). Sigma-Aldrich. <a href="https://www.sigmaaldrich.com/US/en/product/mm/jgwp04700">https://www.sigmaaldrich.com/US/en/product/mm/jgwp04700</a></p>
+            <p>Yu, X., Heng, W., Niu, F., Zhu, Y., Min, S., Zhan, T., Qiao, P., Chen, J., & Bing, X. (2025). True “liquid diode”: Check valve@Janus membrane to achieve an extremely high reverse breakthrough pressure. <em>ACS Applied Materials & Interfaces</em>, <em>17</em>(15), 23286–23294. <a href="https://doi.org/10.1021/acsami.5c00451">https://doi.org/10.1021/acsami.5c00451</a></p>
+            <p>Zhang, R., Deng, C., Hou, X., Li, T., Lu, Y., & Liu, F. (2023). Preparation and characterization of a Janus membrane with an “integrated” structure and adjustable hydrophilic layer thickness. <em>Membranes</em>, <em>13</em>(4), 415. <a href="https://doi.org/10.3390/membranes13040415">https://doi.org/10.3390/membranes13040415</a></p>
         </section>
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-<script src="{{ url_for('static', filename='javascript/mathjax-config.js')}}"></script>
-<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
 {% endblock %}
