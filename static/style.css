@@ -3,6 +3,7 @@
 /*Scrollspy*/
 #scrollspy-nav .nav-link {
   color: #000000 !important;
+  overflow-wrap: break-word;
 }
 
 #scrollspy-nav{
@@ -12,10 +13,6 @@
 #scrollspy-nav .nav-link.active {
   color: #ffffff !important;
   background-color: #492b74 !important;
-}
-
-#scrollspy-nav{
-  top:80px;
 }
 
 section {
