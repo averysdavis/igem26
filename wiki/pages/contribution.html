@@ -4,92 +4,318 @@
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
 {% block header %}Contribution{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
-                <a class="nav-link" href="#references">References</a>
+                <a class="nav-link" href="#parts">Parts</a>
+                <a class="nav-link" href="#hardware">Hardware</a>
+                <a class="nav-link" href="#drylab">Drylab</a>
+                <a class="nav-link" href="#mol">Molecular Dynamics</a>
+                <a class="nav-link" href="#edu">Educational Material</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>Content of Section 1</p>
+        <section class="mb-5">
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                The goal of “The Cluck is Ticking” is to make scientific contributions to the development of meat
+                spoilage biosensors. This addresses a global problem resulting in both common human illness and large
+                amounts of food waste. Our work on this project has resulted in the following contributions:
+            </p>
+            <ul>
+                <li>
+                    Addition of new parts to the iGEM registry, documenting experimentation for future iGEM teams.
+                </li>
+                <li>
+                    Valuable insight on a potential leaky terminator and cell overburdening on cadC based biosensors.
+                </li>
+                <li>
+                    An open source chromoprotein expression image processing model that converts a photo to a predicted
+                    spoilage date.
+                </li>
+                <li>
+                    A documented pipeline for setting up molecular dynamics simulations of protein-ligand bindings.
+                </li>
+                <li>
+                    Educational Material free for iGEM teams and educators to use.
+                </li>
+            </ul>
+        </section>
+
+        <section id="parts" class="mb-5">
+            <h2>Parts</h2>
+            <hr />
+            <p>
+                We created two composite parts to support the creation of our cadaverine biosensor:
+            </p>
+            <ol>
+                <li>
+                    pET-28a(+)_amilCP, our chromoprotein control, containing the amilCP gene under the T7-lacO
+                    promoter.
+                </li>
+                <li>
+                    pET-28a(+)_cadC_CI_amilCP containing our entire cadaverine pathway with cadC under the T7-lacO
+                    promoter.
+                </li>
+            </ol>
+            <p>
+                Both plasmids possess the kanamycin resistance gene. Conducting an induction assay on pET-28a(+)_amilCP
+                led to the discovery of a frameshift issue within our plasmid. The induction assay on
+                pET-28a(+)_cadC_CI_amilCP resulted in a mix of white and blue colonies. We learned after discussing with
+                experts and mentors that our cadC had not been expressed due to the frameshift issue, and our T7
+                terminator was likely leaky, causing the scattered blue chromoprotein expression. In the future,
+                researchers and iGEM teams can use our design for a cadaverine biosensor while being mindful of
+                potential modifications to reduce chances of leaky terminators and reduce cellular stress.
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="hardware" class="mb-5">
+            <h2>Hardware</h2>
             <hr />
-            <p>Content of Section 2</p>
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                We designed an innovative meat package to allow our biosensor to safely test meat exudate inside a
+                package itself, aligning with FDA food safety regulations and TSCA MCAN guidelines and Association of
+                Analytical Chemists criteria. Within the packaging, the bacteria are suspended in an agarose hydrogel
+                and separated from the meat with a microfilter. On the packaging we have a transparent tab surrounded by
+                a pure white baseline that displays the colorimetric readout from our biosensor. Additionally, we have a
+                QR code leading to our app that works in conjunction with our open source chromoprotein expression image
+                processing model, allowing for real time determination of the meat’s expiration date. By designing a
+                safe packaging method for a biosensor in the food industry, our hardware gives iGEM teams a standardized
+                method to package biosensors.
             </p>
         </section>
 
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
+        <section id="drylab" class="mb-5">
+            <h2>Drylab</h2>
             <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                We developed an open source chromoprotein expression image processing model that converts a smartphone
+                photo to a predicted expiration date. The user photographs a QR code on our biosensor alongside a white
+                reference card and transparent tab with a color read out. Our software automatically locks phone
+                adjustments like ISO and shutter speed to ensure accurate measurements. The software calculates the
+                Beer-Lambert absorbance of the colorimetric readout using the white reference image as a control. The
+                parameter feeds into a 4-parameter hill equation, developed using in vitro data from wetlab to calculate
+                cadaverine concentration. Our software is available as an open source web app, python library, and
+                command line tool that other teams and researchers can use. By converting standard smartphone camera
+                sensors into portable spectrophotometers, our tool gives iGEM teams a simple, standardized way to
+                measure quantitative colorimetric readouts for other chromoprotein-based biosensors.
             </p>
         </section>
 
-        <section id="references" class="mb-5">
-            <h2>References</h2>
+        <section id="mol" class="mb-5">
+            <h2>Molecular Dynamics</h2>
             <hr />
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+                We documented a pipeline to simulate mutant proteins binding to ligands in Gromacs, an open source
+                molecular dynamics software. First, to verify the model worked, we compared predicted binding
+                efficiencies from our molecular dynamics simulation to known binding efficiencies from literature of
+                common protein-ligand interactions. Our simulation was reliably able to predict 12.5x decreases in
+                connectivity between proteins and ligands. Additionally, we documented why using AlphaFold-generated
+                mutant proteins or simulating protein-ligand interactions with electrostatic forces causes docking to
+                fail, providing guidelines as to when molecular dynamics is preferable to docking. Our documentation on
+                both a pipeline for utilizing molecular dynamics and the failures of docking provides resources for
+                future teams to set up their own molecular dynamics simulations.
             </p>
+        </section>
+
+        <section id="edu" class="mb-5">
+            <h2>Educational Material</h2>
+            <hr />
+
             <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
+                We designed our own version of Codon Bingo. This activity helps students practice converting DNA
+                sequences to RNA sequences then to proteins. The instructor reads out a DNA sequence that students then
+                search for the matching protein.
             </p>
+            <div class="accordion pb-4">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseBingo" aria-expanded="false" aria-controls="collapseBingo">
+                            Codon Bingo
+                        </button>
+                    </h3>
+                    <div id="collapseBingo" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf"
+                                aria-label="Open Codon Bingo Instructions PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Codon Bingo Instructions PDF"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">Open
+                                        the Codon Bingo Instructions PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+                We improved our design of a DNA/RNA bracelet activity from last year. We added fun trait cards that are
+                more visually engaging with students. Students pick a set of traits, convert the traits’ DNA to RNA,
+                create a bracelet from the RNA sequence, then give their bracelet to a friend to decode into traits and
+                draw the creature based on the traits.
             </p>
+            <div class="accordion pb-4">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseActivity" aria-expanded="false" aria-controls="collapseActivity">
+                            Bracelet Activity
+                        </button>
+                    </h3>
+                    <div id="collapseActivity" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf"
+                                aria-label="Open Hillview Bracelet Activity in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Hillview Bracelet Activity PDF"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">Open
+                                        the Hillview Bracelet Activity</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseCards" aria-expanded="false" aria-controls="collapseCards">
+                            Trait Cards
+                        </button>
+                    </h3>
+                    <div id="collapseCards" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf"
+                                aria-label="Open Hillview Trait Cards in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Hillview Trait Cards PDF"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">Open
+                                        the Hillview Trait Cards</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                We created our version of a cheese making activity that teaches about biological processes and
+                macromolecules. This is a fun and tasty activity for students to conceptualize such concepts.
+            </p>
+            <div class="accordion pb-4">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseCheese" aria-expanded="false" aria-controls="collapseCheese">
+                            Cheese Making Activity
+                        </button>
+                    </h3>
+                    <div id="collapseCheese" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf"
+                                aria-label="Open Cheese Making Activity PDF in this tab">Open PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Cheese Making Activity PDF"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">Open
+                                        the Cheese Making Activity PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                We created our version of an extracting DNA from Strawberries activity. We also translated our activity
+                into Gujarati and Hindi.
+            </p>
+            <div class="accordion pb-2">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseStrawberryEnglish" aria-expanded="false"
+                            aria-controls="collapseStrawberryEnglish">
+                            Strawberry DNA Extraction (English)
+                        </button>
+                    </h3>
+                    <div id="collapseStrawberryEnglish" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf"
+                                aria-label="Open Strawberry DNA Extraction PDF (English) in this tab">Open PDF in this
+                                tab</a>
+                            <object type="application/pdf" class="portrait-pdf"
+                                title="Strawberry DNA Extraction Protocol PDF (English)"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf"
+                                lang="en">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf">Open
+                                        the Strawberry DNA Extraction PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseStrawberryGujarati" aria-expanded="false"
+                            aria-controls="collapseStrawberryGujarati">
+                            Strawberry DNA Extraction (Gujarati)
+                        </button>
+                    </h3>
+                    <div id="collapseStrawberryGujarati" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf"
+                                aria-label="Open Strawberry DNA Extraction PDF (Gujarati) in this tab">Open PDF in this
+                                tab</a>
+                            <object type="application/pdf" class="portrait-pdf"
+                                title="Strawberry DNA Extraction Protocol PDF (Gujarati)"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf"
+                                lang="gu">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf">Open
+                                        the Strawberry DNA Extraction PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseStrawberryHindi" aria-expanded="false"
+                            aria-controls="collapseStrawberryHindi">
+                            Strawberry DNA Extraction (Hindi)
+                        </button>
+                    </h3>
+                    <div id="collapseStrawberryHindi" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf"
+                                aria-label="Open Strawberry DNA Extraction PDF (Hindi) in this tab">Open PDF in this
+                                tab</a>
+                            <object type="application/pdf" class="portrait-pdf"
+                                title="Strawberry DNA Extraction Protocol PDF (Hindi)"
+                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf"
+                                lang="hi">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf">Open
+                                        the Strawberry DNA Extraction PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
