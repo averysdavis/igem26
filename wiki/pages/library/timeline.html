@@ -6,6 +6,12 @@ Timeline
 
 {% block extra_css %}
 <link href="{{ url_for('static', filename='css/timeline.css') }}" rel="stylesheet" />
+<noscript>
+  <style>
+    .tl-card { scale: 1 !important; opacity: 1 !important; }
+    .tl-anim-control { display: none !important; }
+  </style>
+</noscript>
 {% endblock %}
 
 {% block page_content %}

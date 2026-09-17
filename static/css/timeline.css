@@ -135,42 +135,21 @@
   color: #ffffff;
 }
 
-/* Scroll Animation*/
+.tl-anim-toggle-btn:focus-visible {
+  outline: 3px solid #DAA248;
+  outline-offset: 2px;
+}
 
-@supports (animation-timeline: view()) {
+/* Scroll-in animation
+   timeline.js scrubs opacity/scale directly off each card's scroll position
+   every frame (mirroring animation-timeline: view()'s behavior: reversible
+   as you scroll back up, no fixed-duration transition), so it looks and
+   behaves the same in Firefox and Chromium. If JS is unavailable, the
+   <noscript> fallback in each page's <head> unhides cards immediately. */
 
-  .tl-card {
-    scale: 0;
-    opacity: 0;
-
-    animation: fade-in linear forwards;
-    animation-timeline: view();
-    animation-range: 150px 350px;
-  }
-
-  @keyframes fade-in {
-    to {
-      scale: 1;
-      opacity: 1;
-    }
-  }
-
-  body.tl-animations-disabled .tl-card {
-    animation: none;
-    scale: 1;
-    opacity: 1;
-  }
-
-  /* Animation is auto-disabled on small screens (see mobile section below);
-     the toggle has nothing to control there, so it's hidden rather than
-     left as a dead control. */
-  @media (max-width: 700px) {
-    .tl-card {
-      animation: none;
-      scale: 1;
-      opacity: 1;
-    }
-  }
+.tl-card {
+  scale: 0;
+  opacity: 0;
 }
 
 /* Mobile */
@@ -204,11 +183,18 @@
     margin-bottom: 10px;
   }
 
-  /* Animation is auto-disabled at this breakpoint (see @supports block above);
-     display: none removes the now-inert toggle from both the visual layout
-     and the accessibility tree/tab order, so it isn't focusable or announced. */
+  /* Animation is auto-disabled at this breakpoint; display: none removes the
+     now-inert toggle from both the visual layout and the accessibility
+     tree/tab order, so it isn't focusable or announced. */
   .tl-anim-control {
     display: none;
+  }
+
+  /* !important overrides the per-frame inline opacity/scale timeline.js sets;
+     that's the only way to beat inline styles from the cascade. */
+  .tl-card {
+    scale: 1 !important;
+    opacity: 1 !important;
   }
 }
 
