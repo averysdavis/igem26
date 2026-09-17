@@ -13,6 +13,13 @@ endblock %} {% block extra_css %}
   <hr />
 
   <div class="tl-container">
+    <div class="tl-anim-control">
+      <button type="button" class="tl-anim-toggle-btn" aria-pressed="false">
+        <i class="fa-solid fa-film" aria-hidden="true"></i>
+        <span class="tl-anim-toggle-label">Disable animation</span>
+      </button>
+    </div>
+
     <div class="main-timeline">
       <!-- Pitch Day -->
       <section class="timeline-item">
@@ -905,4 +912,8 @@ endblock %} {% block extra_css %}
   </div>
 </main>
 
+{% endblock %}
+
+{% block extra_js %}
+<script type="text/javascript" src="{{ url_for('static', filename='javascript/timeline.js') }}"></script>
 {% endblock %}

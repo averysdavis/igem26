@@ -12,6 +12,13 @@ Timeline
 
 <main>
   <div class="tl-container">
+    <div class="tl-anim-control">
+      <button type="button" class="tl-anim-toggle-btn" aria-pressed="false">
+        <i class="fa-solid fa-film" aria-hidden="true"></i>
+        <span class="tl-anim-toggle-label">Disable animation</span>
+      </button>
+    </div>
+
     <div class="main-timeline">
 
       <!-- Timeline Item 1 -->
@@ -173,4 +180,8 @@ Timeline
   </div>
 </main>
 
+{% endblock %}
+
+{% block extra_js %}
+<script type="text/javascript" src="{{ url_for('static', filename='javascript/timeline.js') }}"></script>
 {% endblock %}

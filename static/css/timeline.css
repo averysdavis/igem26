@@ -106,6 +106,35 @@
   padding:5%;
 }
 
+/* Animation toggle button */
+
+.tl-anim-control {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.tl-anim-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid #492B74;
+  border-radius: 20px;
+  background: #fff;
+  color: #492B74;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tl-anim-toggle-btn:hover,
+.tl-anim-toggle-btn[aria-pressed="true"] {
+  background: rebeccapurple;
+  color: #ffffff;
+}
+
 /* Scroll Animation*/
 
 @supports (animation-timeline: view()) {
@@ -121,6 +150,23 @@
 
   @keyframes fade-in {
     to {
+      scale: 1;
+      opacity: 1;
+    }
+  }
+
+  body.tl-animations-disabled .tl-card {
+    animation: none;
+    scale: 1;
+    opacity: 1;
+  }
+
+  /* Animation is auto-disabled on small screens (see mobile section below);
+     the toggle has nothing to control there, so it's hidden rather than
+     left as a dead control. */
+  @media (max-width: 700px) {
+    .tl-card {
+      animation: none;
       scale: 1;
       opacity: 1;
     }
@@ -158,9 +204,11 @@
     margin-bottom: 10px;
   }
 
-  /* Limiting scroll on small devices */
-  .tl-card {
-    animation-range: 0px 40px;
+  /* Animation is auto-disabled at this breakpoint (see @supports block above);
+     display: none removes the now-inert toggle from both the visual layout
+     and the accessibility tree/tab order, so it isn't focusable or announced. */
+  .tl-anim-control {
+    display: none;
   }
 }
 
