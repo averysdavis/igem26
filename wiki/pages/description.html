@@ -4,55 +4,83 @@
 {% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/description.avif{% endblock %}
 {% block header %}Description{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#issue">Issue</a>
+                <a class="nav-link" href="#currentsols">Current Solutions</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
+        <section id="issue" class="mb-5">
+            <h2>Issue</h2>
             <hr />
-            <p>Content of Section 1</p>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                Current meat consumption within the U.S. is at an all time high, with the U.S. Department of Agriculture
+                (USDA) projecting that the consumption of chicken alone will reach 42.2 billion pounds purchased.
+                Coincidentally, the National Chicken Council conservatively estimates that roughly 460 million pounds of
+                chicken are wasted every year. A significant portion of the waste stems from uncertainty on the
+                expiration of chicken.
+            </p>
+            <p>
+                The expiration date on a food item is not a measurement. It is a guess, made weeks before purchase, with
+                no definite information about how the package will be stored, handled, or left. There are no uniform
+                federal standards for what date labels mean. The only federally regulated date label in the US is on
+                infant formula (FDA, 2025). All other date labels, "sell by," "best if used by," and "use by," are set
+                by manufacturers as an estimate of peak quality, not safety. Most consumers are unaware, and 44% of
+                Americans mistakenly believe the federal government regulates the phrases on food date labels(ReFED,
+                2025).
+            </p>
+            <p>
+                Confusion over date labels accounts for about 20% of consumer food waste (FDA, 2025). For chicken in
+                particular, sixty-seven percent of consumers say they would throw out raw chicken based on a "sell by"
+                label regardless of how it actually looks or smells (ReFED, 2025). Such cautious consumer behavior costs
+                US households $728 per person per year in food discarded uneaten, or $2,913 for a family of four (EPA,
+                2025). Additionally, the USDA estimates 30% of the food supply is lost or wasted at the retail and
+                consumer level (USDA FSIS), and US consumers alone waste 35 million tons of food worth $261 billion
+                every year, generating 154 million metric tons of CO2 in the process (ReFED, 2025).
+            </p>
+            <p>
+                Meat sits at the expensive end of that waste. It is the most resource-intensive food to produce, and
+                globally, meat waste accounts for roughly $100 billion in lost value annually (CompassionFood). Spoiled
+                meat that does get eaten can cause illness and death. Unsafe food also costs the world $310 billion
+                annually in productivity losses and medical expenses (WHO, 2024). Even more devastatingly, an estimated
+                866 million people fall ill from contaminated food each year, and 1.52 million die, roughly ⅓ of whom
+                were contaminated by meat and poultry <a
+                    href="https://www.cdc.gov/food-safety/php/data-research/foodborne-illness-sources/index.html"
+                    >(CDC, 25)</a>. Unfortunately, children under five accounted for roughly 143,000 deaths related
+                to food poisoning in 2021 alone (WHO, 2024).
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="currentsols" class="mb-5">
+            <h2>Current Solutions</h2>
             <hr />
-            <p>Content of Section 2</p>
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                The United States government standard for assessing meat spoilage is Total Volatile Basic Nitrogen
+                (TVBN), a group of gaseous compounds, which measures protein breakdown products that accumulate as meat
+                rots. TVBN specifically tells you when meat is already spoiled, as TVBN is only produced once a meat
+                product is already unsafe to eat. The limits on acceptable TVBN levels themselves are contested, and
+                different countries set different thresholds for food safety regulations. Moreover, TVBN standards were
+                originally developed for fish and seafood rather than poultry, and the relationship between TVBN and
+                actual spoilage is inconsistent across different meats, packaging types, and storage conditions (Nychas
+                et al., 2021).
             </p>
-        </section>
-
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
-            <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                In research settings, High Performance Liquid Chromatography or “HPLC” is used to determine spoilage.
+                The total cost for a full HPLC system is also incredibly expensive, costing between 15,000 and 150,000
+                dollars. <a
+                    href="https://www.labx.com/categories-a/hplc-systems"
+                    >(https://www.labx.com/categories-a/hplc-systems)</a>
+                HPLC gives a predictive readout by quantifying specific spoilage compounds over time, but the equipment
+                to run HPLC costs hundreds of thousands of dollars and requires trained operators with results reported
+                out days after sampling. Neither the TVBN or HPLC approach help a consumer come to a fast determination
+                of whether their meat is safe for consumption.
             </p>
         </section>
 
@@ -60,36 +88,74 @@
             <h2>References</h2>
             <hr />
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+                National Chicken Council. (2024, February 6). <i>NCC highlights chicken industry's efforts to reduce
+                    food waste.</i> <a
+                    href="https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/"
+                    >https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/</a>
             </p>
             <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
+                U.S. Food and Drug Administration. (2023). <i>How to cut food waste and maintain food safety.</i> <a
+                    href="https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety"
+                    >https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety</a>
             </p>
             <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+                ReFED. (2025). <i>Consumer perceptions of food date labels: 2025 national survey policy brief.</i> <a
+                    href="https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf"
+                    >https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf</a>
+            </p>
+            <p>
+                U.S. Environmental Protection Agency. (2025, April). <i>The cost of food waste report.</i> <a
+                    href="https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf"
+                    >https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf</a>
+            </p>
+            <p>
+                U.S. Department of Agriculture Food Safety and Inspection Service. (n.d.).
+                <i>Food product dating.</i> <a
+                    href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating"
+                    >https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating</a>
+            </p>
+            <p>
+                ReFED. (2025). <i>Consumer food waste report 2025.</i> <a
+                    href="https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf"
+                    >https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf</a>
+            </p>
+            <p>
+                Compassion in Food Business. (n.d.). <i>Food loss &amp; waste.</i> <a
+                    href="https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/"
+                    >https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/</a>
+            </p>
+            <p>
+                World Health Organization. (2024, May). <i>Food safety.</i> <a
+                    href="https://www.who.int/news-room/fact-sheets/detail/food-safety"
+                    >https://www.who.int/news-room/fact-sheets/detail/food-safety</a>
+            </p>
+            <p>
+                Nychas, G. J. E., Panagou, E. Z., &amp; Mohareb, F. (2021). Novel approaches for food safety management
+                and communication. <i>Current Opinion in Food Science, 12</i>, 13–20. <a
+                    href="https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X"
+                    >https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X</a>
+            </p>
+            <p>
+                Everts, S. (2020). Forget expiration dates: Spoilage sensors could tell you when food has actually gone
+                bad. <i>Chemical &amp; Engineering News, 98</i>(19). <a
+                    href="https://cen.acs.org/analytical-chemistry/diagnostics/Forget-expiration-dates-Spoilage-sensors/98/i19"
+                    >https://cen.acs.org/analytical-chemistry/diagnostics/Forget-expiration-dates-Spoilage-sensors/98/i19</a>
+            </p>
+            <p>
+                Balamatsia, C. C., Patsias, A., Kontominas, M. G., &amp; Savvaidis, I. N. (2006). Possible role of
+                volatile amines as quality-indicating metabolites in modified atmosphere-packaged chicken fillets:
+                Correlation with microbiological and sensory attributes. <i>Food Microbiology, 23</i>(5), 423–430. <a
+                    href="https://link.springer.com/article/10.1007/s10482-005-9003-4"
+                    >https://link.springer.com/article/10.1007/s10482-005-9003-4</a>
+            </p>
+            <p>
+                Chmiel, M., Roszko, M., Szypuła, W., Florek, M., &amp; Dmytrow, I. (2022). Profile of biogenic amines in
+                chicken breast fillets packaged under various conditions. <i>Poultry Science, 101</i>(3), 101670. <a
+                    href="https://www.sciencedirect.com/science/article/pii/S0740002021001866"
+                    >https://www.sciencedirect.com/science/article/pii/S0740002021001866</a>
             </p>
         </section>
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
