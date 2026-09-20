@@ -1,79 +1,112 @@
-{% extends "layout.html" %}
+{% extends "layout.html" %} {% block title %}Appreciation{% endblock %} {% block
+header_image
+%}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock
+%} {% block header %}Appreciation{% endblock %} {% block extra_css %}
+<link href="{{ url_for('static', filename = 'css/scroll.css') }}" rel="stylesheet" />
+{% endblock %} {% block page_content %}
+<main class="row" style="font-size: larger">
+  <section class="col-lg-3 py-3">
+    <figure class="sticky-lg-top mb-0 text-center" style="top: 6rem">
+      <figcaption class="mb-3" style="font-size: x-large">
+        <b>Thank you to Baxter, the best PI in the world!</b>
+      </figcaption>
+      <img src="https://static.igem.wiki/teams/6080/wiki/team/members/baxter-smith.avif" alt="Headshot of Baxter."
+        class="img-fluid rounded shadow" />
+    </figure>
+  </section>
+  <section class="col-lg-9 py-3">
+    <p>
+      Thank you to Jenny Mae Samson, our amazing secondary PI.
+    </p>
+    <p>
+      Thank you to our wonderful mentors Ann Bogan, Wilfred Tang, Galen Davis, Shreyas Parkhie, Smruti Vidwans, and
+      Michael Yetman.
+    </p>
+    <p>
+      Thank you to our student mentors Ansh Thakkar and Meilin Hansen.
+    </p>
+    <p>
+      Thank you to Keith Nicol, Marisol Villa-Garcia, Vy Le, Shreemaya Krishnadham Hindu Temple, Verslo School,
+      Creekside School for allowing us to run workshops.
+    </p>
+    <p>
+      Thank you to the Stanford Qi Lab for collaborating with students.
+    </p>
+    <p>
+      Thank you to Christopher Emig, Ben Wang, Raven Coffer, Frank Sloan, Karen Kim, Toni Concepcion, Chris Coleman,
+      Bapi Das, Megan Goodall, Andrew Gehring, Michael Martinez, Elizabeth Doughman, Joel, and Ram Yamsaengsung for
+      giving research or stakeholder feedback.
+    </p>
+    <p>
+      Thank you to Christopher Hernandez for teaching our members effective science communication.
+    </p>
+    <p>
+      Thank you to Medhi Sif, Amlan Chakraborty, Gautam Ray, Veronica Sun, Marie Perruchet, Heidemarie Ernst, Taral Oza,
+      Sangeeta Mediratta, Yoko Inoue, Jinna Shin, Atul Wagle, Cecylia (Celina) Nowakowska, Tejpal Singh, Anna Fong,
+      Alexandro Jara, Bennyson So, Sahithi Sri Ravali Kurapati, Darani Yallapragda, Ram Yamsaengsung, Truong Chin Quoc Nguyen, Eskinder Kiros, Pavel Antonov, Yura Bruzha, and
+      Kanzah Jamil for translating material.
+    </p>
+    <p>
+      Thank you to BioCurious for providing us with a community space and equipment for labwork.
+    </p>
+    <p>
+      Thank you to all the Biocurious members who supported us and helped make this project possible, particularly Emma
+      Synder, Jay Hanson, Kurt Chang, Innokenti Toulokhonov, and Johan Sosa.
+    </p>
+    <p>
+      Thank you to Wilfred Tang, Kruti Thakkar, Snehal Thakkar, Ansh Thakkar, Taral Oza, Amlan Chakraborty, Panchali
+      Chakraborty, Vallabhi Parikh, and Subashree Rajagopal for supervising lab work.
+    </p>
+    <p>
+      Thank you to Liam Davis for helping troubleshoot wiki issues.
+    </p>
+    <p>
+      Thank you to everyone else who made this project possible!
+    </p>
+  </section>
+  <hr />
+  <section>
+    <h2 class="text-center">Thank you to all our sponsors!</h2>
+    <div class="row autoscroll-wrapper">
+      <div class="col-12 d-flex justify-content-center p-0">
+        <div class="autoscroll">
+          <div class="scroll-container">
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/anthropic.avif" alt="Anthropic logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/biocurious.webp" alt="Biocurious logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif" alt="Google logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp"
+              alt="Integrated DNA Technologies logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif" alt="Microsoft logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/new-england-biolabs.webp"
+              alt="New England Biolabs logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/snapgene.avif" alt="Snapgene logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/tenaya.avif"
+              alt="Tenaya Therapeutics logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp" alt="Twist Bioscience logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/visa.avif" alt="Visa logo." />
+            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/zymo.avif" alt="Zymo Research logo." />
 
-{% block title %}Appreciation{% endblock %}
-{% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/appreciation.avif{% endblock %}
-{% block header %}Appreciation{% endblock %}
-
-{% block extra_css %}
-<link href="{{ url_for('static', filename = 'css/scroll.css') }}" rel="stylesheet">
-{% endblock %}
-
-{% block page_content %}
-<main class="row" style="font-size:larger;">
-    <section class="col-lg">
-        <figure class="py-3 row">
-            <figcaption style="font-size:x-large"><b>Thank you to Baxter, the best PI in the world!</b>
-            </figcaption>
-            <img src="https://static.igem.wiki/teams/6080/wiki/team/members/baxter-smith.avif" alt="Headshot of Baxter."
-                class="img-fluid" />
-        </figure>
-    </section>
-    <section class="col-lg py-5">
-        <p>Thank you to </p>
-
-    </section>
-    <hr />
-    <section>
-        <h2 class="text-center">Thank you to all our sponsors!</h2>
-        <div class="row autoscroll-wrapper">
-            <div class="col-12 d-flex justify-content-center p-0">
-                <div class="autoscroll">
-                    <div class="scroll-container">
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/anthropic.avif"
-                            alt="Anthropic logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/biocurious.webp"
-                            alt="Biocurious logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif"
-                            alt="Google logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp"
-                            alt="Integrated DNA Technologies logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif"
-                            alt="Microsoft logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/new-england-biolabs.webp"
-                            alt="New England Biolabs logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/snapgene.avif"
-                            alt="Snapgene logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/tenaya.avif"
-                            alt="Tenaya Therapeutics logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp"
-                            alt="Twist Bioscience logo." />
-                        <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/visa.avif"
-                            alt="Visa logo." />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/zymo.avif"
-                            alt="Zymo Research logo." />
-
-                        <!--Duplicate-->
-                        <div aria-hidden="true">
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/anthropic.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/new-england-biolabs.webp" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/snapgene.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/tenaya.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/visa.avif" alt="" />
-                            <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/zymo.avif" alt="" />
-                        </div>
-                    </div>
-                </div>
+            <!--Duplicate-->
+            <div aria-hidden="true">
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/anthropic.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/biocurious.webp" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/google.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/idt.webp" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/microsoft.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/new-england-biolabs.webp" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/snapgene.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/tenaya.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/twist.webp" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/visa.avif" alt="" />
+              <img src="https://static.igem.wiki/teams/6080/wiki/team/sponsors/zymo.avif" alt="" />
             </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 </main>
 
-{% endblock %}
-
-{% block extra_js %}
+{% endblock %} {% block extra_js %}
 <script type="text/javascript" src="{{ url_for('static', filename = 'javascript/scroll.js') }}"></script>
 {% endblock %}
