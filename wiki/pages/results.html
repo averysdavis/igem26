@@ -4,55 +4,181 @@
 {% block header_image %}https://static.igem.wiki/teams/5761/other/headers/attributions.webp{% endblock %}
 {% block header %}Results{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#petcharacterization">pET_cadC_amilCP Characterization</a>
+                <a class="nav-link" href="#pet28acharacterization">pET_q28a(+)_amilCP Characterization</a>
+                <a class="nav-link" href="#drylab">Drylab</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav" tabindex="0">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>Content of Section 1</p>
+        <section id="summary" class="mb-5">
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                We have partially characterized pET_cadC_amilCP and discovered challenges in overburdening the cell, a
+                leaky T7 terminator, a leaky cadBA promoter, and frameshift issues. We also partially characterized
+                pET-28a(+)_amilCP and discovered a leaky T7/lacO promoter. We used molecular dynamics to model the
+                binding of mutated cadC to cadaverine, showing that stacked mutations do not significantly reduce
+                binding activity.
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="petcharacterization" class="mb-5">
+            <h2 class="pb-4">pET_cadC_amilCP Characterization</h2>
+            <h3>Verification of Transformants</h3>
             <hr />
-            <p>Content of Section 2</p>
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                We performed chemical transformation of E. coli with our plasmid pET_cadC_amilCP containing a kanamycin
+                resistance gene. We plated the bacteria onto LB/kanamycin (LB/Kan) plates to select for solely the
+                transformed bacteria.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded pb-2 d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/project/results/figure-1-transformants.avif"
+                    alt="Four plates, in 2 x 2 grid. Top plates labeled LB/Kan, bottom labeled LB. Left plates labeled pET_cadC_amilCP, right plates do not have that label. Dotted sparse white colonies (top left), clear (top right), smear (bottom left), slightly less concentrated smear (bottom right)." />
+                <figcaption>pET_cadC_amilCP on LB/Kan plate (top left), pET_cadC_amilCP on LB plate (bottom left), no
+                    plasmid on LB/Kan (top right), no plasmid on LB (bottom right)
+                    The LB/Kan plate plated with plasmid[-] controls had no colonies, while LB with plasmid[-] controls
+                    showed a smear of colonies, indicating that our kanamycin functions.
+                    For our plasmid[+] plates, the LB/Kan plate had individual colonies, indicating that our bacteria
+                    had kanamycin resistance and were successfully selected.
+                </figcaption>
+            </figure>
+            <h3 class=" pt-4">Induction Assay</h3>
+            <hr />
+            <p>
+                The pET_cadC_amilCP plasmid utilizes an IPTG-inducible T7/lacO promoter to activate the production
+                of
+                cadC. Additionally, it uses the cadBA promoter to express the production of a CI repressor, which
+                represses our chromoprotein amilCP. In the presence of cadaverine, cadC is inhibited and will fail
+                to
+                activate the cadBA promoter, stopping the production of the repressor, and allowing amilCP to be
+                activated, providing a really visible colorimetric readout.
+            </p>
+            <p>
+                We realized our cadC gene was frameshifted due to an unintentional start codon. However, we still
+                ran an
+                induction assay because we hypothesized our plasmid's T7 terminator may be leaky. For this induction
+                assay, we used IPTG to induce our transformed E. coli in the presence of no cadaverine.
+            </p>
+            <p>
+                While our noninduced bacteria showed no blue color as expected, both induced bacteria were blue,
+                indicating three discoveries.
+            </p>
+            <ol>
+                <li>We realized that our T7 terminator was leaky. Based on literature the T7 terminator allows a
+                    15-30%
+                    read through, meaning our amilCP gene was still produced despite the lack of CadC production due
+                    to
+                    the frameshift.</li>
+                <li>After sequencing the colonies, our Plasmidsaurus results revealed that there was a less than 2%
+                    chance of accidental homologous recombination that removed the section of the plasmid between
+                    the
+                    two T7 terminators. However, this was a very small portion of the bacteria, with only one out of
+                    the
+                    hundreds of reads showing the modified sequence.</li>
+                <li>When the bacteria were streaked onto plates, the blue colonies appeared to be smaller than the
+                    white
+                    colonies, indicating that our induction was putting metabolic strain on the bacteria.
+                    Additionally,
+                    the induced 1x culture appeared significantly bluer than the induced 2x culture, further
+                    suggesting
+                    metabolic strain.</li>
+            </ol>
+        </section>
+
+        <section id="pet28acharacterization" class="mb-5">
+            <h2 class="pb-4">pET 28a(+)_amilCP Characterization</h2>
+            <h3>SDM Verification of Transformation</h3>
+            <hr />
+            <p>
+                In addition to pET_cadC_amilCP, we designed a plasmid, pET-28a(+)_amilCP, that contains our amilCP gene
+                under a T7/lacO promoter. However, after ordering we found that an unintentional start codon caused a
+                frame shift before our amilCP gene. We performed site-directed mutagenesis (SDM) on pET-28a(+)_amilCP to
+                solve our frameshift issue. We transformed the SDM-corrected ('SDM') plasmids and streaked the bacteria
+                on an LB/Kan plate to select for colonies with kanamycin resistance, confirming a successful
+                transformation.
+            </p>
+            <p>
+                Our control LB plate (right) showed a smear of colonies (overgrown to be almost invisible in this
+                picture), however our LB/Kan plate (left) showed bluish-purple and white colonies. We did not induce the
+                colonies with IPTG, and therefore the bluish-purple colonies once again indicated that the T7/lacO
+                promoter was leaky.
+            </p>
+            <h3 class="pt-4">SDM Induction Assay</h3>
+            <hr />
+            <p>
+                We created cultures of two blue colonies and one white colony, and ran an induction assay on the
+                cultures. We pelleted the cultures and noted that all three turned noticeably more blue once induced.
+            </p>
+            <p>
+                In the images above, 1.1 and 1.2 were from the blue colonies, and 1.3 was the white colony. Induced is
+                on the left, not induced on the right.
+                We sequenced colonies 1.2 and 1.3, and found our SDM had been successful in colony 1.2 (blue), but not
+                in 1.3 (white).
+            </p>
+            <p>
+                Above is a section of the sequencing results in SnapGene. The sequence labeled 5Y8JZT is colony 1.2 and
+                MMJLCN is colony 1.3. In red is the location of the unintentional start codon before amilCP's actual
+                start codon. In colony 1.2, this additional start codon was successfully removed using SDM, but SDM
+                failed in 1.3.
+                Colony 1.3 was most likely white because the frameshift ruined the amilCP chromoprotein gene, though it
+                is puzzling that the culture still turned blue when induced.
             </p>
         </section>
 
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
+        <section id="drylab" class="mb-5">
+            <h2 class="pb-4">Drylab</h2>
+            <h3>Molecular Dynamics</h3>
             <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                We ran a molecular dynamics simulation of protein-ligand interactions to determine whether our point
+                mutations on CadC would reduce binding affinity. CadC has two binding sites, and our molecular dynamic
+                simulations have thus far been focused on characterizing the primary binding site in the central cavity.
+                In the future we plan on simulating the second binding site.
+            </p>
+            <p>
+                To check the effectiveness of our model, we compared the results of our molecular dynamics simulations
+                against the experimental results reported in literature. We ran a molecular dynamics simulation on
+                several point mutations of CadC:
+            </p>
+            <ol>
+                <li>E468D, D225A, D225N, and D471N - mutations reducing PH sensitivity.</li>
+                <li>F165A - a mutation causing lysine independence.</li>
+                <li>Q421A, T229A - a mutation causing lysine independence and reduced PH sensitivity.</li>
+                <li>E447Q - reduces CadC's sensitivity to cadaverine.</li>
+            </ol>
+            <p>
+                For each of these mutations, we pulled CadC's binding efficiencies to cadaverine from literature, listed
+                in Figure 1, and compared them to the predicted value from molecular dynamics. Although we knew the
+                individual mutation's binding efficiencies, we did not know the effects of stacking the mutations. We
+                ran the molecular dynamics simulation on stacked mutations to determine their binding efficiencies.
+            </p>
+            <p>
+                In our review, we saw that the ΔΔG values (a unit quantifying the change in binding free energy) of each
+                mutation from literature correlated with our molecular dynamics's 'distance from the binding site
+                value,' indicating relative accuracy of the model. In the graph below, the x-axis shows many different
+                mutations of cadC while the y-axis shows distance from the binding site, where a larger distance
+                indicates worse binding affinity.
+            </p>
+            <p>
+                To quantify how sensitive our molecular dynamics simulation is, we conducted tests with weaker and
+                weaker binding mutants of CadC from literature. We ran a Mann-Whitney U test, on every single mutant
+                against controls (wild type and any mutations with similar binding affinity to wild type). With sixteen
+                runs on each mutant against controls, we learned that our simulation could differentiate a 12.5x
+                decrease in binding affinity (P=0.00041), but not a 7x difference (P=0.485). Through this review we
+                determined that the model is capable of predicting 12.5x reductions in binding affinity.
+            </p>
+            <p>
+                The points in dark blue (to the right) are our stacked mutations, labeled F165A E468D, F165A D471N,
+                D471N E468D, and Triple, and are the mutations we expect to use in wetlab. All stacked mutations are
+                below 12.5x less binding affinity. This means that stacking the mutations does not reduce the binding
+                affinity between cadC and cadaverine by more than 12.5x.
             </p>
         </section>
 
@@ -60,36 +186,27 @@
             <h2>References</h2>
             <hr />
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+                Haneburger, Ina, Georg Fritz, Nicole Jurkschat, Larissa Tetsch, Andreas Eichinger, Arne Skerra, Ulrich
+                Gerland, and Kirsten Jung. “Deactivation of the E. coli pH Stress Sensor CadC by Cadaverine.” Journal of
+                Molecular Biology 424, no. 1-2 (2012): 15-27.
+                <a class="d-block ms-5"
+                    href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a>
             </p>
             <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
+                Mairhofer, Jürgen, Alexander Wittwer, Monika Cserjan-Puschmann, and Gerald Striedner. “Preventing T7 RNA
+                Polymerase Read-Through Transcription—A Synthetic Termination Signal Capable of Improving Bioprocess
+                Stability.” ACS Synthetic Biology 4, no. 3 (2015): 265-273.
+                <a class="d-block ms-5" href="https://doi.org/10.1021/sb5000115">https://doi.org/10.1021/sb5000115</a>
             </p>
             <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+                Tetsch, Larissa, Christiane Koller, Ina Haneburger, and Kirsten Jung. “The Membrane-Integrated
+                Transcriptional Activator CadC of Escherichia coli Senses Lysine Indirectly via the Interaction with the
+                Lysine Permease LysP.” Molecular Microbiology 67, no. 3 (2008): 570-583.
+                <a class="d-block ms-5"
+                    href="ttps://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
             </p>
         </section>
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
