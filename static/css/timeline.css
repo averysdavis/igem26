@@ -94,13 +94,6 @@
   border: none;
 }
 
-.accordion-button,
-.accordion-button.collapsed,
-.accordion-button:not(.collapsed) {
-    background: #492B74;
-    color: white;
-}
-
 .accordion-button::after {
     filter: invert(1);
 }
@@ -139,7 +132,7 @@
 }
 
 .tl-anim-toggle-btn:focus-visible {
-  outline: 3px solid #DAA248;
+  outline: 3px solid #492B74;
   outline-offset: 2px;
 }
 

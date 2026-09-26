@@ -13,5 +13,5 @@ header {
 
 header h1 {
     color: white;
-    font-size: 10vw;
+    font-size: clamp(1.5rem, 7vw, 10rem);
 }

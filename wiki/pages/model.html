@@ -7,7 +7,7 @@
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
-        <nav id="scrollspy-nav" class="bg-light p-3 sticky-top">
+        <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
                 <a class="nav-link" href="#img-proc">Image Processing and Absorbance Extraction</a>
                 <a class="nav-link" href="#verify">Verifying the Image-Processing Model</a>
@@ -24,7 +24,7 @@
             <p>
                 A key step in predicting meat spoilage is translating the chromoprotein output of our biosensor into an
                 accurate cadaverine concentration, and ultimately, a concrete shelf-life estimate. To accomplish this,
-                we built a dry-lab model divided into three main stages: image processing and absorbance extraction,
+                we built a drylab model divided into three main stages: image processing and absorbance extraction,
                 calibration of the Hill activation model, and spoilage kinetics prediction. Together, these stages
                 convert the visible color produced by our engineered bacteria into analytics on when the meat will
                 spoil.
@@ -152,7 +152,7 @@
                 the measured color intensity of our bacterial sensor into a specific cadaverine concentration. Hill
                 functions are widely used to mathematically model gene expression (Santillán, 2008). A lumped model was
                 used to represent our multistage genetic circuit due to difficulties with modeling the expression of
-                every wet-lab stage. Lumped, or phenomenological, models are commonly used to reduce complexity while
+                every wetlab stage. Lumped, or phenomenological, models are commonly used to reduce complexity while
                 preserving the overall input-output data needed for fitting the model (Kraeutler et al., 2010; Maria,
                 2009). They can reliably represent the overall shape of the dose-response curve, but can be inaccurate
                 for estimating the local slope of the curve (Altszyler et al., 2017). This limitation is less impactful
@@ -176,7 +176,7 @@
             </p>
             <p>
                 To validate the image-processing pipeline's accuracy, we generated synthetic plate images with a known
-                $EC_{50}$ value and ran the pipeline end-to-end. Because real wet-lab samples introduce biological and
+                $EC_{50}$ value and ran the pipeline end-to-end. Because real wetlab samples introduce biological and
                 pipetting variations that make it impossible to isolate software error alone, synthetic images provide
                 an exact ground truth benchmark to test our code independently.
             </p>
@@ -192,14 +192,14 @@
                 as a real plate photograph would be, with no shortcut back to the values used to build them.
             </p>
             <p>
-                Wet-lab measurements are pending, so the model currently runs on a literature placeholder of $EC_{50} =
+                Wetlab measurements are pending, so the model currently runs on a literature placeholder of $EC_{50} =
                 1 \pm 0.11\text{ mM}$, taken from the cadaverine half-inhibition of CadC, with $n = 1.8$ (Haneburger et
                 al., 2012). The 1 mM value is a placeholder as it describes only the first stage of a three-stage
                 circuit (cadaverine inhibits CadC, which activates CI, which represses amilCP), and combining stages
                 shifts the midpoint of the overall response.
             </p>
             <p>
-                While wet-lab measurements will establish the absolute absorbance bounds ($A_{\text{min}}$ and
+                While wetlab measurements will establish the absolute absorbance bounds ($A_{\text{min}}$ and
                 $A_{\text{max}}$) for amilCP expression, this synthetic test evaluates whether our image-processing
                 pipeline can accurately identify the curve’s midpoint ($EC_{50}$) from a multi-well photograph. We
                 seeded the generator at $EC_{50} = 1 mM$ to match the literature placeholder used elsewhere in the
