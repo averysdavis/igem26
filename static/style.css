@@ -32,3 +32,9 @@ section {
   aspect-ratio: 966 / 560;
   object-fit: cover;
 }
+
+/*Caption color*/
+.figure-caption{
+  color:black;
+  font-size:1rem;  
+}
