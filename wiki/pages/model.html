@@ -66,7 +66,7 @@
                 <img class="img-fluid rounded" src="https://static.igem.wiki/teams/6080/wiki/drylab/model/tube.avif"
                     alt="Eight microcentrifuge tubes arranged from left to right with progressively decreasing 
                     blue-purple color, ranging from strongly colored to nearly clear." />
-                <figcaption>
+                <figcaption class="figure-caption">
                     <strong>Figure 1. Example amilCP color gradient used for image-processing calibration.</strong> A
                     series of samples with high to low amilCP intensity was photographed under controlled conditions.
                     The decrease in blue-purple color provides a range of chromoprotein signals which are useful for
@@ -109,31 +109,38 @@
                 shelf-life threshold (e.g., “>5 days remaining”) rather than an exact numerical concentration.
             </p>
 
-            <figure class="py-3">
-                <img class="img-fluid rounded"
-                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/smartphone-vs-plate-reader.avif" alt="A 
-                    three-panel comparison of smartphone and plate-reader absorbance across a series of dilutions, 
-                    showing a linear smartphone response curve and plate-reader saturation at high concentration."
-                    aria-describedby="smartphone-platereader-long-desc" />
-                <details>
-                    <summary>Long description</summary>
-                    <p id="smartphone-platereader-long-desc">
-                        A three-panel figure comparing smartphone and plate reader absorbance. Panel 1 plots both
-                        instruments against relative concentration alongside an ideal Beer-Lambert line, with the plate
-                        reader falling below it at high concentration. Panel 2 plots smartphone absorbance against
-                        relative concentration with a linear fit through the points above the detection threshold. Panel
-                        3 plots plate reader recovery as a percentage of the value expected from the dilution factor,
-                        falling from 100% at high dilution to 15% for the undiluted sample.
-                    </p>
-                </details>
-                <figcaption>
-                    <strong>Figure 2</strong>: Validation of smartphone absorbance against a reference instrument. Panel
-                    1: both
-                    instruments measured against a known two-fold dilution series. Panel 2: smartphone linearity over
-                    its working range. Panel 3: plate reader recovery relative to the value expected from the dilution
-                    factor, showing saturation above Optical Density (OD) = 1.0.
-                </figcaption>
-            </figure>
+            <div class="row g-4 justify-content-center mb-5">
+                <div class="col-12 col-lg-6">
+                    <figure class="figure w-100 mb-0">
+                        <img src="https://static.igem.wiki/teams/6080/wiki/drylab/model/figure-2-1.avif"
+                            alt="The Panel plots both instruments against relative concentration alongside an ideal Beer-Lambert line, with the plate reader falling below it at high concentration."
+                            class="figure-img img-fluid rounded d-block mx-auto" />
+                        <figcaption class="figure-caption text-center">
+                            <strong>Figure 2.1</strong>: The plate reader and smartphone measured against a known two-fold dilution series.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <figure class="figure w-100 mb-0">
+                        <img src="https://static.igem.wiki/teams/6080/wiki/drylab/model/figure-2-2.avif"
+                            alt="The Panel plots smartphone absorbance against relative concentration with a linear fit through the points above the detection threshold."
+                            class="figure-img img-fluid rounded d-block mx-auto" />
+                        <figcaption class="figure-caption text-center">
+                            <strong>Figure 2.2</strong>: Smartphone linearity over its working range.
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <figure class="figure w-100 mb-0">
+                        <img src="https://static.igem.wiki/teams/6080/wiki/drylab/model/figure-2-3.avif"
+                            alt="The Panel plots plate reader recovery as a percentage of the value expected from the dilution factor, falling from 100% at high dilution to 15% for the undiluted sample."
+                            class="figure-img img-fluid rounded d-block mx-auto" />
+                        <figcaption class="figure-caption text-center">
+                            <strong>Figure 2.3</strong>: Plate reader recovery relative to the value expected from the dilution factor, showing saturation above Optical Density (OD) = 1.0.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
 
         </section>
 
@@ -154,13 +161,7 @@
                 dose-response curve.
             </p>
             <p>
-                We exposed our transformed bacteria to a range of known cadaverine concentrations, and measured the
-                resulting amilCP chromoprotein output for each concentration. We then compared the semi-quantitative
-                evaluation of chromoprotein expression via a smartphone camera with quantitative plate reader absorbance
-                for reference. These measurements were used to map cadaverine concentration to chromoprotein signal, and
-                this data was fit to a Hill equation. Because our construct is clear-to-blue, with color increasing as
-                cadaverine increases, we use the activation form, algebraically inverted with absorbance as the input
-                and cadaverine concentration as the output:
+                We exposed our transformed bacteria to a range of known cadaverine concentrations, and measured the resulting amilCP chromoprotein output for each concentration. We then compared the semi-quantitative evaluation of chromoprotein expression via a smartphone camera with quantitative plate reader absorbance for reference. These measurements were used to map cadaverine concentration to chromoprotein signal, and this data was fit to a Hill equation. Because our construct is clear-to-blue, with color increasing as cadaverine increases, we use the activation form, algebraically inverted with absorbance as the input and cadaverine concentration as the output:
             </p>
             <p>
                 $$\text{[Cadaverine]} = EC_{50} \left( \frac{A_{\text{amilCP}} - A_{\text{min}}}{A_{\text{max}} -
@@ -223,17 +224,14 @@
 
             <figure class="py-3">
                 <img class="img-fluid rounded"
-                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/calibration.avif" alt="A two-panel 
-                    calibration graph of a sigmoidal Hill curve on panel 1, relating cadaverine concentration to 
-                    normalized amilCP absorbance, with a literature placeholder EC50 of approximately 1 mM, while panel 
-                    2 shows an inverse relationship." />
-                <figcaption>
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/calibration.avif"
+                    alt="A two-panel calibration graph of a sigmoidal Hill curve on panel 1, relating cadaverine concentration to normalized amilCP absorbance, with a literature placeholder EC50 of approximately 1 mM, while panel 2 shows an inverse relationship." />
+                <figcaption class="figure-caption">
                     <strong>Figure 3. Colorimetric calibration of the cadaverine biosensor.</strong> Left: Forward
-                    Hill-model calibration
-                    relating cadaverine concentration to normalized amilCP absorbance using the provisional
-                    literature-derived $EC_{50}$ of 1 mM. Right: An algebraic inversion of the same model, allowing
-                    amilCP absorbance to be converted into an estimated cadaverine concentration. The current parameters
-                    are placeholders due to pending experimental calibration of the complete biosensor.
+                    Hill-model calibration relating cadaverine concentration to normalized amilCP absorbance using the
+                    provisional literature-derived $EC_{50}$ of 1 mM. Right: An algebraic inversion of the same model,
+                    allowing amilCP absorbance to be converted into an estimated cadaverine concentration. The current
+                    parameters are placeholders due to pending experimental calibration of the complete biosensor.
                 </figcaption>
             </figure>
 
@@ -272,10 +270,8 @@
 
             <figure class="py-3">
                 <img class="img-fluid rounded"
-                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/cadaverine-accumulation.avif" alt="A two-panel 
-                    graph of cadaverine accumulation in chicken. Panel 1 shows cadaverine increasing over time, with AP 
-                    cold and AP display increasing much faster than Balamatsia air. Panel 2 compares growth-rate 
-                    constants across eight storage conditions, highlighting substantial differences."
+                    src="https://static.igem.wiki/teams/6080/wiki/drylab/model/cadaverine-accumulation.avif"
+                    alt="A two-panel graph of cadaverine accumulation in chicken. Panel 1 shows cadaverine increasing over time, with AP cold and AP display increasing much faster than Balamatsia air. Panel 2 compares growth-rate constants across eight storage conditions, highlighting substantial differences."
                     aria-describedby="cad-accum-long-desc" />
                 <details>
                     <summary>Long description</summary>
@@ -284,39 +280,36 @@
                         accumulation in air-packaged chicken breast” is a chart of Cadaverine (mg/kg) on the y axis,
                         ranging from 0 to 300, and Storage time (days) on the x axis, ranging from 0.0 to 17.5. There
                         are three series plotted on the chart. AP cold 2.2C and AP display 3.5C show steep exponential
-                        curves, while Balamatsia air 4C shows a less steep exponential curve. Panel 2,
-                        titled “Growth rate by storage condition", is a chart showing the Growth rate constant k for
-                        8 different storage conditions. Hi-O2 MAP cold, VP cold, Hi-O2-MAP display, and VP display show
-                        high growth rates of around 0.7 to 0.8. AP cold 2.2C and AP display 3.5c show lower rates of
-                        0.5 to 0.6, and Balamatsia air 4C and Balamatsia MAP 4C show very low rates of 0.1-0.2.
+                        curves, while Balamatsia air 4C shows a less steep exponential curve. Panel 2, titled “Growth
+                        rate by storage condition", is a chart showing the Growth rate constant k for 8 different
+                        storage conditions. Hi-O2 MAP cold, VP cold, Hi-O2-MAP display, and VP display show high growth
+                        rates of around 0.7 to 0.8. AP cold 2.2C and AP display 3.5c show lower rates of 0.5 to 0.6, and
+                        Balamatsia air 4C and Balamatsia MAP 4C show very low rates of 0.1-0.2.
                     </p>
                 </details>
-                <figcaption>
+                <figcaption class="figure-caption">
                     <strong>Figure 4. Cadaverine accumulation kinetics under different chicken storage
-                        conditions.</strong>
-                    Panel 1: literature measurements of cadaverine concentration plotted over storage time for three
-                    air-packaged
-                    chicken datasets, each with fitted exponential models. Panel 2; Fitted exponential growth-rate
-                    constants plotted across eight packaging and storage conditions. The substantial differences in
-                    growth rates show that cadaverine accumulation depends strongly on storage conditions.
+                    conditions.</strong> Panel 1: literature measurements of cadaverine concentration plotted over
+                    storage time for three air-packaged chicken datasets, each with fitted exponential models. Panel 2;
+                    Fitted exponential growth-rate constants plotted across eight packaging and storage conditions. The
+                    substantial differences in growth rates show that cadaverine accumulation depends strongly on
+                    storage conditions.
                 </figcaption>
             </figure>
 
             <figure>
                 <img class="img-fluid rounded"
                     src="https://static.igem.wiki/teams/6080/wiki/drylab/model/selection.avif"
-                    alt="Panel 1 compares exponential, Gompertz, and logistic growth. The exponential model has a low 
-                    AICc for 7/8 conditions. Panel 2 compares cadaverine concentrations from Balamatsia et al., which 
-                    have less of an intense slope, to values from Chmiel et al, which have more of an intense slope. " />
-                <figcaption>
+                    alt="Panel 1 compares exponential, Gompertz, and logistic growth. The exponential model has a low AICc for 7/8 conditions. Panel 2 compares cadaverine concentrations from Balamatsia et al., which have less of an intense slope, to values from Chmiel et al, which have more of an intense slope." />
+                <figcaption class="figure-caption">
                     <strong>Figure 5. Model selection and cross-study validation of cadaverine models.</strong> Left
                     panel: AICc values for Gompertz, logistic, and exponential models fitted to 8 packaging/storage
                     conditions. The exponential was the best in seven out of 8 conditions, indicating that simple
                     exponential functions generally described cadaverine accumulation better than complex sigmoidal
                     alternatives. Right panel: Cross-study transfer test comparing observed Balamatsia et al. (2006)
                     data with predictions from a model fitted to Chmiel et al. (2022). The observed divergence between
-                    the datasets after five days shows that models fitted to one study do not necessarily transfer neatly
-                    to another, supporting the use of condition-specific calibration curves.
+                    the datasets after five days shows that models fitted to one study do not necessarily transfer
+                    neatly to another, supporting the use of condition-specific calibration curves.
                 </figcaption>
             </figure>
 
@@ -397,28 +390,73 @@
         <section id="references" class="mb-5">
             <h2>References</h2>
             <hr />
-            <p>Altszyler, E., Ventura, A. C., Colman-Lerner, A., & Chernomoretz, A. (2017). Ultrasensitivity in signaling cascades revisited: Linking local and global ultrasensitivity estimations. <em>PLOS ONE</em>, <em>12</em>(6), e0180083. <a href="https://doi.org/10.1371/journal.pone.0180083">https://doi.org/10.1371/journal.pone.0180083</a></p>
-            <p>Balamatsia, C. C., Patsias, A., Kontominas, M. G., & Savvaidis, I. N. (2006). Correlation between microbial flora, sensory changes and biogenic amines formation in fresh chicken meat stored aerobically or under modified atmosphere packaging at 4 °C. <em>Antonie van Leeuwenhoek</em>, <em>89</em>, 9–17. <a href="https://doi.org/10.1007/s10482-005-9003-4">https://doi.org/10.1007/s10482-005-9003-4</a></p>
-            <p>Baltimore-BioCrew iGEM team (2025). Retrieved September 13, 2026, from <a href="https://2025.igem.wiki/baltimore-biocrew/measurement">https://2025.igem.wiki/baltimore-biocrew/measurement</a>.</p>
-            <p>Bayer, B. E. (1976). <em>Color imaging array</em>. <a href="https://patents.google.com/patent/US3971065A/en">https://patents.google.com/patent/US3971065A/en</a></p>
-            <p>Burnham, K. P., & Anderson, D. R. (2002). <em>Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach</em> (2nd ed.). Springer.</p>
-            <p>Chmiel, M., Roszko, M., Hać-Szymańczuk, E., Adamczak, L., Florowski, T., Pietrzak, D., Cegiełka, A., & Bryła, M. (2022). Changes in the microbiological quality and content of biogenic amines in chicken fillets packed using various techniques and stored under different conditions. <em>Food Microbiology</em>, <em>102</em>, 103920. <a href="https://www.sciencedirect.com/science/article/pii/S0740002021001866">https://www.sciencedirect.com/science/article/pii/S0740002021001866</a></p>
-            <p>CLSB-UK iGEM Team. (2016). <em>AmilCP</em>. <a href="https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP">https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP</a></p>
-            <p>Duesseldorf iGEM team (2024). Retrieved September 13, 2026, from <a href="https://2024.igem.wiki/duesseldorf/software/">https://2024.igem.wiki/duesseldorf/software/</a>.</p>
-            <p>Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., & Jung, K. (2012). Deactivation of the E. coli pH stress sensor CadC by cadaverine. <em>Journal of Molecular Biology</em>, <em>424</em>(1–2), 15–27. <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
-            <p>Heidelberg iGEM team (2025). Retrieved September 13, 2026, from <a href="https://2025.igem.wiki/heidelberg/model">https://2025.igem.wiki/heidelberg/model</a>.</p>
-            <p>ICMSF (International Commission on Microbiological Specifications for Foods). (1986). <em>Microorganisms in Foods 2: Sampling for Microbiological Analysis: Principles and Scientific Applications</em> (2nd ed.). University of Toronto Press.</p>
-            <p>Kraeutler, M. J., Soltis, A. R., & Saucerman, J. J. (2010). Modeling cardiac β-adrenergic signaling with normalized-hill differential equations: Comparison with a biochemical model. <em>BMC Systems Biology</em>, <em>4</em>(1). <a href="https://doi.org/10.1186/1752-0509-4-157">https://doi.org/10.1186/1752-0509-4-157</a></p>
-            <p>Latou, E., Mexis, S. F., Badeka, A. V., Kontakos, S., & Kontominas, M. G. (2014). Combined effect of chitosan and modified atmosphere packaging for shelf life extension of chicken breast fillets. <em>LWT – Food Science and Technology</em>, <em>55</em>(1), 263–268. <a href="https://www.sciencedirect.com/science/article/pii/S002364381300323X">https://www.sciencedirect.com/science/article/pii/S002364381300323X</a></p>
-            <p>Muiña, A., et al. (2025). Gamma Correction and Color Space Transformations for Quantitative Analysis of Electrochemiluminescence Images Using Smartphone Cameras. <em>Chemical & Biomedical Imaging</em>. <a href="https://doi.org/10.1021/cbmi.5c00056">https://doi.org/10.1021/cbmi.5c00056</a></p>
-            <p>Ratkowsky, D. A., Olley, J., McMeekin, T. A., & Ball, A. (1982). Relationship between temperature and growth rate of bacterial cultures. <em>Journal of Bacteriology</em>, <em>149</em>(1), 1–5. <a href="https://doi.org/10.1128/jb.149.1.1-5.1982">https://doi.org/10.1128/jb.149.1.1-5.1982</a></p>
-            <p>Tarlak, F., & Pérez-Rodríguez, F. (2022). Development and validation of a one-step modelling approach for the determination of chicken meat shelf-life based on the growth kinetics of <em>Pseudomonas</em> spp. <em>Food Science and Technology International</em>. <a href="https://doi.org/10.1177/10820132211049616">https://doi.org/10.1177/10820132211049616</a></p>
-            <p>Tominaga, S., Nishi, S., & Ohtera, R. (2021). Measurement and estimation of spectral sensitivity functions for mobile phone cameras. <em>Sensors</em>, <em>21</em>(15), 4985. <a href="https://doi.org/10.3390/s21154985">https://doi.org/10.3390/s21154985</a></p>
-            <p>Santillán, M. (2008). On the use of the hill functions in mathematical models of gene regulatory networks. <em>Mathematical Modelling of Natural Phenomena</em>, <em>3</em>(2), 85–97. <a href="https://doi.org/10.1051/mmnp:2008056">https://doi.org/10.1051/mmnp:2008056</a></p>
-            <p>Uppsala iGEM team (2024). Retrieved September 13, 2026, from <a href="https://2024.igem.wiki/uppsalauniversity/measurement">https://2024.igem.wiki/uppsalauniversity/measurement</a>.</p>
-            <p>Zevallos-Aliaga, D., De Graeve, S., Obando-Chávez, P., Vaccari, N. A., Gao, Y., Peeters, T., & Guerra, D. G. (2024). Highly sensitive Whole-Cell Mercury biosensors for environmental monitoring. <em>Biosensors</em>, <em>14</em>(5), 246. <a href="https://doi.org/10.3390/bios14050246">https://doi.org/10.3390/bios14050246</a></p>
-            <p>Zwietering, M. H., Jongenburger, I., Rombouts, F. M., & van 't Riet, K. (1990). Modeling of the bacterial growth curve. <em>Applied and Environmental Microbiology</em>, <em>56</em>(6), 1875–1881.</p>
-            <p>Maria, G. (2009). Building-up lumped models for a bistable genetic regulatory circuit under whole-cell modelling framework. <em>Asia-Pacific Journal of Chemical Engineering</em>, <em>4</em>(6), 916–928. <a href="https://doi.org/10.1002/apj.297">https://doi.org/10.1002/apj.297</a></p>
+            <p>Altszyler, E., Ventura, A. C., Colman-Lerner, A., & Chernomoretz, A. (2017). Ultrasensitivity in
+                signaling cascades revisited: Linking local and global ultrasensitivity estimations. <em>PLOS ONE</em>,
+                <em>12</em>(6), e0180083.
+                <a href="https://doi.org/10.1371/journal.pone.0180083">https://doi.org/10.1371/journal.pone.0180083</a></p>
+            <p>Balamatsia, C. C., Patsias, A., Kontominas, M. G., & Savvaidis, I. N. (2006). Correlation between
+                microbial flora, sensory changes and biogenic amines formation in fresh chicken meat stored aerobically
+                or under modified atmosphere packaging at 4 °C. <em>Antonie van Leeuwenhoek</em>, <em>89</em>, 9–17.
+                <a href="https://doi.org/10.1007/s10482-005-9003-4">https://doi.org/10.1007/s10482-005-9003-4</a></p>
+            <p>Baltimore-BioCrew iGEM team (2025). Retrieved September 13, 2026, from
+                <a href="https://2025.igem.wiki/baltimore-biocrew/measurement">https://2025.igem.wiki/baltimore-biocrew/measurement</a>.</p>
+            <p>Bayer, B. E. (1976). <em>Color imaging array</em>.
+                <a href="https://patents.google.com/patent/US3971065A/en">https://patents.google.com/patent/US3971065A/en</a></p>
+            <p>Burnham, K. P., & Anderson, D. R. (2002). <em>Model Selection and Multimodel Inference: A Practical
+                Information-Theoretic Approach</em> (2nd ed.). Springer.</p>
+            <p>Chmiel, M., Roszko, M., Hać-Szymańczuk, E., Adamczak, L., Florowski, T., Pietrzak, D., Cegiełka, A., &
+                Bryła, M. (2022). Changes in the microbiological quality and content of biogenic amines in chicken
+                fillets packed using various techniques and stored under different conditions. <em>Food
+                Microbiology</em>, <em>102</em>, 103920.
+                <a href="https://www.sciencedirect.com/science/article/pii/S0740002021001866">https://www.sciencedirect.com/science/article/pii/S0740002021001866</a></p>
+            <p>CLSB-UK iGEM Team. (2016). <em>AmilCP</em>.
+                <a href="https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP">https://2016.igem.org/wiki/index.php?title=Team:CLSB-UK/Project/AmilCP</a></p>
+            <p>Duesseldorf iGEM team (2024). Retrieved September 13, 2026, from
+                <a href="https://2024.igem.wiki/duesseldorf/software/">https://2024.igem.wiki/duesseldorf/software/</a>.</p>
+            <p>Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., & Jung, K.
+                (2012). Deactivation of the E. coli pH stress sensor CadC by cadaverine. <em>Journal of Molecular
+                Biology</em>, <em>424</em>(1–2), 15–27.
+                <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
+            <p>Heidelberg iGEM team (2025). Retrieved September 13, 2026, from
+                <a href="https://2025.igem.wiki/heidelberg/model">https://2025.igem.wiki/heidelberg/model</a>.</p>
+            <p>ICMSF (International Commission on Microbiological Specifications for Foods). (1986). <em>Microorganisms
+                in Foods 2: Sampling for Microbiological Analysis: Principles and Scientific Applications</em> (2nd
+                ed.). University of Toronto Press.</p>
+            <p>Kraeutler, M. J., Soltis, A. R., & Saucerman, J. J. (2010). Modeling cardiac β-adrenergic signaling with
+                normalized-hill differential equations: Comparison with a biochemical model. <em>BMC Systems
+                Biology</em>, <em>4</em>(1).
+                <a href="https://doi.org/10.1186/1752-0509-4-157">https://doi.org/10.1186/1752-0509-4-157</a></p>
+            <p>Latou, E., Mexis, S. F., Badeka, A. V., Kontakos, S., & Kontominas, M. G. (2014). Combined effect of
+                chitosan and modified atmosphere packaging for shelf life extension of chicken breast fillets. <em>LWT –
+                Food Science and Technology</em>, <em>55</em>(1), 263–268.
+                <a href="https://www.sciencedirect.com/science/article/pii/S002364381300323X">https://www.sciencedirect.com/science/article/pii/S002364381300323X</a></p>
+            <p>Muiña, A., et al. (2025). Gamma Correction and Color Space Transformations for Quantitative Analysis of
+                Electrochemiluminescence Images Using Smartphone Cameras. <em>Chemical & Biomedical Imaging</em>.
+                <a href="https://doi.org/10.1021/cbmi.5c00056">https://doi.org/10.1021/cbmi.5c00056</a></p>
+            <p>Ratkowsky, D. A., Olley, J., McMeekin, T. A., & Ball, A. (1982). Relationship between temperature and
+                growth rate of bacterial cultures. <em>Journal of Bacteriology</em>, <em>149</em>(1), 1–5.
+                <a href="https://doi.org/10.1128/jb.149.1.1-5.1982">https://doi.org/10.1128/jb.149.1.1-5.1982</a></p>
+            <p>Tarlak, F., & Pérez-Rodríguez, F. (2022). Development and validation of a one-step modelling approach for
+                the determination of chicken meat shelf-life based on the growth kinetics of <em>Pseudomonas</em> spp.
+                <em>Food Science and Technology International</em>.
+                <a href="https://doi.org/10.1177/10820132211049616">https://doi.org/10.1177/10820132211049616</a></p>
+            <p>Tominaga, S., Nishi, S., & Ohtera, R. (2021). Measurement and estimation of spectral sensitivity
+                functions for mobile phone cameras. <em>Sensors</em>, <em>21</em>(15), 4985.
+                <a href="https://doi.org/10.3390/s21154985">https://doi.org/10.3390/s21154985</a></p>
+            <p>Santillán, M. (2008). On the use of the hill functions in mathematical models of gene regulatory
+                networks. <em>Mathematical Modelling of Natural Phenomena</em>, <em>3</em>(2), 85–97.
+                <a href="https://doi.org/10.1051/mmnp:2008056">https://doi.org/10.1051/mmnp:2008056</a></p>
+            <p>Uppsala iGEM team (2024). Retrieved September 13, 2026, from
+                <a href="https://2024.igem.wiki/uppsalauniversity/measurement">https://2024.igem.wiki/uppsalauniversity/measurement</a>.</p>
+            <p>Zevallos-Aliaga, D., De Graeve, S., Obando-Chávez, P., Vaccari, N. A., Gao, Y., Peeters, T., & Guerra, D.
+                G. (2024). Highly sensitive Whole-Cell Mercury biosensors for environmental monitoring.
+                <em>Biosensors</em>, <em>14</em>(5), 246.
+                <a href="https://doi.org/10.3390/bios14050246">https://doi.org/10.3390/bios14050246</a></p>
+            <p>Zwietering, M. H., Jongenburger, I., Rombouts, F. M., & van 't Riet, K. (1990). Modeling of the bacterial
+                growth curve. <em>Applied and Environmental Microbiology</em>, <em>56</em>(6), 1875–1881.</p>
+            <p>Maria, G. (2009). Building-up lumped models for a bistable genetic regulatory circuit under whole-cell
+                modelling framework. <em>Asia-Pacific Journal of Chemical Engineering</em>, <em>4</em>(6), 916–928.
+                <a href="https://doi.org/10.1002/apj.297">https://doi.org/10.1002/apj.297</a></p>
         </section>
     </main>
 </div>
