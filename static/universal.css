@@ -74,17 +74,19 @@ body {
   color: #ffffff;
 }
 
-/* default button color */
+/* default button color: normal #492b74, hover/focus #3b235e, pressed rebeccapurple
+   (sets Bootstrap's button variables so borders, focus and pressed states match too) */
 .btn {
-  background-color: #492b74;
-}
-
-.btn:hover {
-  background-color: #3b235e;
-}
-
-.btn:active:focus {
-  background-color: rebeccapurple;
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: #492b74;
+  --bs-btn-border-color: #492b74;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #3b235e;
+  --bs-btn-hover-border-color: #3b235e;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: rebeccapurple;
+  --bs-btn-active-border-color: rebeccapurple;
+  --bs-btn-focus-shadow-rgb: 73, 43, 116;
 }
 
 /* Skip to main */

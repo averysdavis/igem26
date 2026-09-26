@@ -25,15 +25,17 @@ function animateScroll() {
 // Start the animation
 animateScroll();
 
-// Toggle pause/resume on click
-autoscroll.addEventListener('click', () => {
+// Toggle pause/resume from the button (mouse + keyboard) or by clicking the strip
+const toggleButton = document.querySelector('.autoscroll-toggle');
+
+function togglePause() {
     isPaused = !isPaused;
-    
-    // Visual feedback
-    if (isPaused) {
-    } else {
-    }
-});
+    toggleButton.textContent = isPaused ? 'Resume scrolling' : 'Pause scrolling';
+    toggleButton.setAttribute('aria-pressed', String(isPaused));
+}
+
+toggleButton.addEventListener('click', togglePause);
+autoscroll.addEventListener('click', togglePause);
 
 // Prevent image dragging
 document.querySelectorAll('.scroll-container img').forEach(img => {

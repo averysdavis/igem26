@@ -36,3 +36,37 @@
     flex-shrink: 0;
     /* Prevent images from shrinking */
 }
+
+/* Pause button: same look as the Human Practices "Disable animation" button (timeline.css) */
+.autoscroll-control {
+    display: flex;
+    justify-content: flex-end;
+    width: 80vw;
+    margin: 0 auto;
+}
+
+.autoscroll-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 2px solid #492B74;
+    border-radius: 20px;
+    background: #fff;
+    color: #492B74;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.autoscroll-toggle:hover,
+.autoscroll-toggle[aria-pressed="true"] {
+    background: rebeccapurple;
+    color: #ffffff;
+}
+
+.autoscroll-toggle:focus-visible {
+    outline: 3px solid #DAA248;
+    outline-offset: 2px;
+}

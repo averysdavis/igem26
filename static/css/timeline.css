@@ -83,6 +83,9 @@
 /* Accordion*/
 .accordion-title {
     margin: 0;
+}
+
+.accordion-title .accordion-button {
     font-size: 1.3rem;
     font-weight: bold;
 }
