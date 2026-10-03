@@ -4,86 +4,391 @@
 {% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/experiments.avif{% endblock %}
 {% block header %}Experiments{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
-    <div class="col-12 col-md-3 col-xxl-2 mb-5">
-        <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
-            <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
-                <a class="nav-link" href="#references">References</a>
+    <main class="col-12">
+        <section id="genmolbio" class="mb-5">
+            <h2>General Molecular Biology</h2>
+            <hr />
+            <div class="accordion pb-4">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseAgaroseGel" aria-expanded="false"
+                            aria-controls="collapseAgaroseGel">
+                            Agarose Gel Electrophoresis
+                        </button>
+                    </h3>
+                    <div id="collapseAgaroseGel" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/agarose-gel-electrophoresis.pdf"
+                                aria-label="Open PDF in this tab: Agarose Gel Electrophoresis">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Agarose Gel Electrophoresis PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/agarose-gel-electrophoresis.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/agarose-gel-electrophoresis.pdf">Open
+                                        the Agarose Gel Electrophoresis PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseChemTransform" aria-expanded="false"
+                            aria-controls="collapseChemTransform">
+                            Chemical Transformation
+                        </button>
+                    </h3>
+                    <div id="collapseChemTransform" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/chemical-transformation.pdf"
+                                aria-label="Open PDF in this tab: Chemical Transformation">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="Chemical Transformation PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/chemical-transformation.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/chemical-transformation.pdf">Open
+                                        the Chemical Transformation PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseKLD" aria-expanded="false" aria-controls="collapseKLD">
+                            Kinase-Ligase-DpnI (KLD) Reaction
+                        </button>
+                    </h3>
+                    <div id="collapseKLD" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/kinase-ligase-dpni.pdf"
+                                aria-label="Open PDF in this tab: Kinase-Ligase-DpnI (KLD) Reaction">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf"
+                                title="Kinase-Ligase-DpnI (KLD) Reaction PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/kinase-ligase-dpni.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/kinase-ligase-dpni.pdf">Open
+                                        the Kinase-Ligase-DpnI (KLD) Reaction PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseLB" aria-expanded="false" aria-controls="collapseLB">
+                            LB Media
+                        </button>
+                    </h3>
+                    <div id="collapseLB" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/lb-media.pdf"
+                                aria-label="Open PDF in this tab: LB Media">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="LB Media PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/lb-media.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/lb-media.pdf">Open
+                                        the LB Media PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseMasterStockProtocols" aria-expanded="false"
+                            aria-controls="collapseMasterStockProtocols">
+                            Master Stock Protocols
+                        </button>
+                    </h3>
+                    <div id="collapseMasterStockProtocols" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/master-stock-protocols.pdf"
+                                aria-label="Open PDF in this tab: Master Stock Protocols">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="Master Stock Protocols PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/master-stock-protocols.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/master-stock-protocols.pdf">
+                                        Open the Master Stock Protocols PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapsePCR" aria-expanded="false" aria-controls="collapsePCR">
+                            PCR
+                        </button>
+                    </h3>
+                    <div id="collapsePCR" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pcr.pdf"
+                                aria-label="Open PDF in this tab: PCR">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="PCR PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pcr.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pcr.pdf">
+                                        Open the PCR PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapsePipetteCalibration" aria-expanded="false"
+                            aria-controls="collapsePipetteCalibration">
+                            Pipette Calibration
+                        </button>
+                    </h3>
+                    <div id="collapsePipetteCalibration" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pipette-calibration.pdf"
+                                aria-label="Open PDF in this tab: Pipette Calibration">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="Pipette Calibration PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pipette-calibration.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/pipette-calibration.pdf">
+                                        Open the Pipette Calibration PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapsePlasmidMiniprep" aria-expanded="false"
+                            aria-controls="collapsePlasmidMiniprep">
+                            Plasmid Miniprep
+                        </button>
+                    </h3>
+                    <div id="collapsePlasmidMiniprep" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/plasmid-miniprep.pdf"
+                                aria-label="Open PDF in this tab: Plasmid Miniprep">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="Plasmid Miniprep PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/plasmid-miniprep.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/plasmid-miniprep.pdf">
+                                        Open the Plasmid Miniprep PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseRestrictionDigest" aria-expanded="false"
+                            aria-controls="collapseRestrictionDigest">
+                            Restriction Digest
+                        </button>
+                    </h3>
+                    <div id="collapseRestrictionDigest" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/restriction-digest.pdf"
+                                aria-label="Open PDF in this tab: Restriction Digest">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="Restriction Digest PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/restriction-digest.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/restriction-digest.pdf">
+                                        Open the Restriction Digest PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSDMPCRSetup" aria-expanded="false"
+                            aria-controls="collapseSDMPCRSetup">
+                            SDM PCR Setup
+                        </button>
+                    </h3>
+                    <div id="collapseSDMPCRSetup" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm-pcr-setup.pdf"
+                                aria-label="Open PDF in this tab: SDM PCR Setup">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="SDM PCR Setup PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm-pcr-setup.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm-pcr-setup.pdf">
+                                        Open the SDM PCR Setup PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSDM" aria-expanded="false" aria-controls="collapseSDM">
+                            Site-Directed Mutagenesis (SDM)
+                        </button>
+                    </h3>
+                    <div id="collapseSDM" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm.pdf"
+                                aria-label="Open PDF in this tab: Site-Directed Mutagenesis">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="Site-Directed Mutagenesis PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/sdm.pdf">
+                                        Open the Site-Directed Mutagenesis PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseSOCMedia" aria-expanded="false" aria-controls="collapseSOCMedia">
+                            SOC Media
+                        </button>
+                    </h3>
+                    <div id="collapseSOCMedia" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/soc-media.pdf"
+                                aria-label="Open PDF in this tab: SOC Media">
+                                Open PDF in this tab
+                            </a>
+
+                            <object type="application/pdf" class="portrait-pdf" title="SOC Media PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/soc-media.pdf">
+                                <p>Your browser can't display this PDF inline.
+                                    <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/gen-mol-bio/soc-media.pdf">
+                                        Open the SOC Media PDF
+                                    </a>.
+                                </p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </nav>
-    </div>
-
-    <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
-            <hr />
-            <p>Content of Section 1</p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
-            </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="assays" class="mb-5">
+            <h2>Assays</h2>
             <hr />
-            <p>Content of Section 2</p>
-            <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-        </section>
-
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
-            <hr />
-            <p>Content of Section 3</p>
-            <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-            </p>
-        </section>
-
-        <section id="references" class="mb-5">
-            <h2>References</h2>
-            <hr />
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
-            </p>
-            <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
-            </p>
-            <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
-            </p>
+            <div class="accordion pb-4">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseCadAssay" aria-expanded="false"
+                            aria-controls="collapseCadAssay">
+                            96-Well Cadaverine Induction Assay
+                        </button>
+                    </h3>
+                    <div id="collapseCadAssay" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/96-well-cadaverine-induction-assay.pdf"
+                                aria-label="Open PDF in this tab: 96-Well Cadaverine Induction Assay">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="96-Well Cadaverine Induction Assay PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/96-well-cadaverine-induction-assay.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/96-well-cadaverine-induction-assay.pdf">Open
+                                        the 96-Well Cadaverine Induction Assay PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseIptgCadAssay" aria-expanded="false"
+                            aria-controls="collapseIptgCadAssay">
+                            IPTG + Cadaverine Induction Gradient Assay 
+                        </button>
+                    </h3>
+                    <div id="collapseIptgCadAssay" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            <a class="btn btn-primary my-4"
+                                href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/iptg-cadaverine-induction-gradient-assay.pdf"
+                                aria-label="Open PDF in this tab: IPTG + Cadaverine Induction Gradient Assay">Open
+                                PDF in this tab</a>
+                            <object type="application/pdf" class="portrait-pdf" title="IPTG + Cadaverine Induction Gradient Assay PDF"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/iptg-cadaverine-induction-gradient-assay.pdf">
+                                <p>Your browser can't display this PDF inline. <a
+                                        href="https://static.igem.wiki/teams/6080/wiki/wetlab/experiments/assays/iptg-cadaverine-induction-gradient-assay.pdf">Open
+                                        the IPTG + Cadaverine Induction Gradient Assay PDF</a>.</p>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 </div>
@@ -91,5 +396,5 @@
 {% endblock %}
 
 {% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/object-load.js') }}"></script>
 {% endblock %}
