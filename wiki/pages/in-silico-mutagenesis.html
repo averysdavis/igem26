@@ -174,7 +174,8 @@
             <ul>
                 <li>
                     NEG1 (charge-null): Removing all four of the positively-attracting negative charges produced a small
-                    penalty of just $+0.260\,\mathrm{kcal/mol}$ in AutoDock Vina, while GNINA scored it as binding better than the
+                    penalty of just $+0.260\,\mathrm{kcal/mol}$ in AutoDock Vina, while GNINA scored it as binding
+                    better than the
                     WT protein by $-0.059\,\mathrm{kcal/mol}$
                 </li>
                 <li>
@@ -192,7 +193,8 @@
                 </li>
                 <li>
                     Docking cadaverine into human serum albumin (a completely unrelated protein used as a random
-                    negative control) yielded binding scores within $0.46\,\mathrm{kcal/mol}$ of the actual CadC binding site,
+                    negative control) yielded binding scores within $0.46\,\mathrm{kcal/mol}$ of the actual CadC binding
+                    site,
                     showing the software was merely scoring how deeply a molecule fits into a pocket rather than showing
                     specific chemical binding.
                 </li>
@@ -207,13 +209,19 @@
             </p>
             <p>
                 Finally, the tests exhibited significant background noise relative to real biological signals. Docking
-                scores are reported in kilocalories per mol ($\mathrm{kcal/mol}$), a thermodynamic unit measuring binding free
+                scores are reported in kilocalories per mol ($\mathrm{kcal/mol}$), a thermodynamic unit measuring
+                binding free
                 energy (Adediwura et al., 2024). More negative scores indicate stronger, more favorable binding, while
-                positive or less negative scores indicate weaker binding. A binding change ($\Delta G$) of just $+0.5\,\mathrm{kcal/mol}$ represents a roughly 50% decrease in binding affinity (Sastry & Kim, 2025). When we docked the
+                positive or less negative scores indicate weaker binding. A binding change ($\Delta G$) of just
+                $+0.5\,\mathrm{kcal/mol}$ represents a roughly 50% decrease in binding affinity (Sastry & Kim, 2025).
+                When we docked the
                 exact same WT protein structure across seven setup variations, the software’s predictions varied by
-                roughly $1.0\,\mathrm{kcal/mol}$ due to protocol differences. Furthermore, individual runs on the same structure
-                varied by up to $2.11\,\mathrm{kcal/mol}$. This background noise due to software was more than double the size of
-                real biological variation observed with the known E468D mutation, which only changed binding by $0.42\,\mathrm{kcal/mol}$ (Haneburger et al., 2011).
+                roughly $1.0\,\mathrm{kcal/mol}$ due to protocol differences. Furthermore, individual runs on the same
+                structure
+                varied by up to $2.11\,\mathrm{kcal/mol}$. This background noise due to software was more than double
+                the size of
+                real biological variation observed with the known E468D mutation, which only changed binding by
+                $0.42\,\mathrm{kcal/mol}$ (Haneburger et al., 2011).
             </p>
             <h3>Learn</h3>
             <p>
@@ -284,9 +292,12 @@
                 calculations. Because cadaverine relies heavily on charge-charge interactions, stripping away essential
                 negative charges in the pocket should have produced a notable score penalty, but it did not. Separate
                 tests in AutoDock4, a predecessor to AutoDock Vina that does have an explicit Coulomb term and
-                charge-based desolvation (Huey et al., 2007), penalized NEG2 by $+4.79\,\mathrm{kcal/mol}$. However, van der Waals
-                forces account for almost all of this shift ($+4.13\,\mathrm{kcal/mol}$) while electrostatics accounts for a
-                nominal portion ($+0.046\,\mathrm{kcal/mol}$). The Coulomb weight is fitted on metal coordination and not on
+                charge-based desolvation (Huey et al., 2007), penalized NEG2 by $+4.79\,\mathrm{kcal/mol}$. However, van
+                der Waals
+                forces account for almost all of this shift ($+4.13\,\mathrm{kcal/mol}$) while electrostatics accounts
+                for a
+                nominal portion ($+0.046\,\mathrm{kcal/mol}$). The Coulomb weight is fitted on metal coordination and
+                not on
                 organic salt bridges (Huey et al., 2007) – which make up a noticeable share of the interactions between
                 cadaverine and the binding pocket of CadC – which is likely why even the explicit inclusion of an
                 electrostatics term failed to account for the effects of the complete ablation.
@@ -318,7 +329,8 @@
                 into experimental crystal structures placed cadaverine with high accuracy (RMSD of 1.02-1.10 Å) (Kröger
                 et al., 2021). Furthermore, AlphaFold models of the wild-type CadC pocket matched published crystal
                 structures closely (RMSD = 0.723 Å), which is within the recognized high-accuracy threshold of $\lt
-                1.0\,\mathrm{\mathring{A}}$. This indicates that the wild-type template was accurate, but that scoring limitations,
+                1.0\,\mathrm{\mathring{A}}$. This indicates that the wild-type template was accurate, but that scoring
+                limitations,
                 especially in regards to electrostatics, and AlphaFold’s insensitivity to point mutations drove the
                 observed docking failures.
             </p>
@@ -340,7 +352,8 @@
                 Molecular Mechanics Generalized Born Surface Area (MM-GBSA), which is a popular standard method that
                 estimates binding strength from simulation trajectories (Genheden & Ryde, 2015). However, our initial
                 tests revealed that MM-GBSA over-predicted binding penalties by more than 10x and exhibited run-to-run
-                variation ($4.81\,\mathrm{kcal/mol}$) more significant than real biological differences, which aligns with known
+                variation ($4.81\,\mathrm{kcal/mol}$) more significant than real biological differences, which aligns
+                with known
                 modeling limitations when calculating binding for amine ligands (Suárez & Díaz, 2019).
             </p>
             <p>
@@ -356,14 +369,18 @@
             <ul>
                 <li>
                     Primary Metric – $M_2$ (Distance from pocket center): Measures the physical displacement in ångström
-                    ($\mathrm{\mathring{A}}$) between the geometric center of cadaverine and the center of the binding pocket residues. We
-                    defined the escape gate threshold at $M_2 \geq 6.96\,\mathrm{\mathring{A}}$, which is the arithmetic mean between the
+                    ($\mathrm{\mathring{A}}$) between the geometric center of cadaverine and the center of the binding
+                    pocket residues. We
+                    defined the escape gate threshold at $M_2 \geq 6.96\,\mathrm{\mathring{A}}$, which is the arithmetic
+                    mean between the
                     average positions of all bound and unbound simulated proteins.
                 </li>
                 <li>
                     Secondary Metric – $\Delta$ (Non-Pocket Contact Shift): Measures whether cadaverine has lost contact
-                    with the pocket residues and touched non-pocket protein residues. $\Delta$ is defined as $d(\text{ligand},
-                    \text{cavity}) - d(\text{ligand}, \text{protein})$. It remains $0.0\mathrm{\mathring{A}}$ as long as cadaverine is touching any pocket
+                    with the pocket residues and touched non-pocket protein residues. $\Delta$ is defined as
+                    $d(\text{ligand},
+                    \text{cavity}) - d(\text{ligand}, \text{protein})$. It remains $0.0\mathrm{\mathring{A}}$ as long as
+                    cadaverine is touching any pocket
                     residue. We defined an empirical escape gate threshold at $\Delta \geq 1.0 \mathrm{\mathring{A}}$.
                 </li>
             </ul>
@@ -387,7 +404,8 @@
                 or shift the main carbon backbone for each mutation, we edited only the specific amino acid sidechains
                 involved. For example, to create an alanine mutation, we “trimmed” the original sidechain down to an
                 alanine without letting the rest of the protein move. In doing so, we ensured that untouched areas of
-                the protein started at identical 3D positions across all of the models (a $0.0000\mathrm{\mathring{A}}$ shift).
+                the protein started at identical 3D positions across all of the models (a $0.0000\mathrm{\mathring{A}}$
+                shift).
             </p>
             <p>
                 Before running the simulations, each 3D system underwent two standard preparation steps:
@@ -443,7 +461,8 @@
             <p>
                 Designed Ablation Controls: In all 10 out of 10 replicas for NEG1 (charge-null) and NEG2 (full
                 ablation), cadaverine broke free from the pocket. The maximum distance the ligand reached during a run
-                ($M_{2,\max}$) spiked to between $9.65\,\mathrm{\mathring{A}}$ and $23.20\,\mathrm{\mathring{A}}$, which is far past the $6.96\mathrm{\mathring{A}}$ gate
+                ($M_{2,\max}$) spiked to between $9.65\,\mathrm{\mathring{A}}$ and $23.20\,\mathrm{\mathring{A}}$, which
+                is far past the $6.96\mathrm{\mathring{A}}$ gate
                 threshold.
             </p>
             <p>
@@ -465,8 +484,10 @@
             <p>
                 Novel Mutants: We tested double and triple combinations of our target mutations (F165A, E468D, D471N).
                 Across 20 total simulation runs (3 double mutants at $n=4$ each and 1 triple mutant at $n=8$), 0 out of
-                20 escaped. $M_{2,\max}$ was 5.484 for F165A & E468D, 5.899 for F165A & D471N, 4.472 for D471N & E468D, and
-                5.571 for the triple mutant. The secondary contact shift metric ($\Delta$) stayed at $0.000\,\mathrm{\mathring{A}}$
+                20 escaped. $M_{2,\max}$ was 5.484 for F165A & E468D, 5.899 for F165A & D471N, 4.472 for D471N & E468D,
+                and
+                5.571 for the triple mutant. The secondary contact shift metric ($\Delta$) stayed at
+                $0.000\,\mathrm{\mathring{A}}$
                 throughout every run, proving that cadaverine did not lose contact with the binding pocket.
             </p>
             <p>
@@ -509,15 +530,16 @@
             </p>
             <p>
                 $M_2$ measures distance relative to the geometric center of the surrounding binding cavity residues, so
-                a perfectly bound WT ligand already sits at $M_2 \approx 4.06\,\mathrm{\mathring{A}}$ at time zero. Small variations in
+                a perfectly bound WT ligand already sits at $M_2 \approx 4.06\,\mathrm{\mathring{A}}$ at time zero.
+                Small variations in
                 baseline $M_2$ values may represent initial docking geometry rather than binding strength.
             </p>
             <p>
                 Comparing our simulation results against experimental ground truth allowed us to calibrate the
                 detector’s sensitivity threshold. Running Mann-Whitney U testing across simulation replicas confirmed
                 that our setup reliably distinguishes a $12.5\times$ or greater reduction in binding affinity
-                ($p=0.00041$) as seen in the T229A and E447Q mutants. However, it cannot distinguish a more subtle
-                $7\times$ reduction, such as in Q421A ($p=0.485$).
+                ($p=0.00041$) as seen in the T229A_E447Q mutants. However, it cannot distinguish a more subtle $7\times$
+                reduction, such as in T229A ($p=0.485$).
             </p>
             <p>
                 Based on our MD results, we can conclude that combining mutations F165A (sensitivity), E468D (pH
@@ -532,73 +554,99 @@
             <hr />
             <p>Adediwura, V. A., Koirala, K., Do, H. N., Wang, J., & Miao, Y. (2024). Understanding the impact of
                 binding free energy and kinetics calculations in modern drug discovery. <em>Expert Opinion on Drug
-                Discovery</em>, 19(6), 671–682. PubMed Central.
-                <a href="https://doi.org/10.1080/17460441.2024.2349149">https://doi.org/10.1080/17460441.2024.2349149</a></p>
+                    Discovery</em>, 19(6), 671–682. PubMed Central.
+                <a
+                    href="https://doi.org/10.1080/17460441.2024.2349149">https://doi.org/10.1080/17460441.2024.2349149</a>
+            </p>
             <p>Eichinger, A., Haneburger, I., Koller, C., Jung, K., & Skerra, A. (2011). Crystal structure of the
-                sensory domain of escherichia coli CadC, a member of the ToxR‐like protein family. <em>Protein Science</em>,
+                sensory domain of escherichia coli CadC, a member of the ToxR‐like protein family. <em>Protein
+                    Science</em>,
                 20(4), 656–669.
-                <a href="https://doi.org/10.1002/pro.594">https://doi.org/10.1002/pro.594</a></p>
+                <a href="https://doi.org/10.1002/pro.594">https://doi.org/10.1002/pro.594</a>
+            </p>
             <p>EMBL-EBI. (n.d.). <em>Strengths and limitations of AlphaFold2 | AlphaFold</em>. EMBL-EBI. Retrieved
                 September 27, 2026, from
-                <a href="https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/">https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/</a></p>
+                <a
+                    href="https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/">https://www.ebi.ac.uk/training/online/courses/alphafold/an-introductory-guide-to-its-strengths-and-limitations/strengths-and-limitations-of-alphafold/</a>
+            </p>
             <p>Genheden, S., & Ryde, U. (2015). The MM/PBSA and MM/GBSA methods to estimate ligand-binding affinities.
                 <em>Expert Opinion on Drug Discovery</em>, 10(5), 449–461.
-                <a href="https://doi.org/10.1517/17460441.2015.1032936">https://doi.org/10.1517/17460441.2015.1032936</a></p>
+                <a
+                    href="https://doi.org/10.1517/17460441.2015.1032936">https://doi.org/10.1517/17460441.2015.1032936</a>
+            </p>
             <p>Glosli, J. N., Graziani, F. R., More, R. M., Murillo, M. S., Streitz, F. H., Surh, M. P., Benedict, L.
                 X., Hau-Riege, S., Langdon, A. B., & London, R. A. (2008). Molecular dynamics simulations of temperature
                 equilibration in dense hydrogen. <em>Physical Review E</em>, 78(2).
-                <a href="https://doi.org/10.1103/physreve.78.025401">https://doi.org/10.1103/physreve.78.025401</a></p>
+                <a href="https://doi.org/10.1103/physreve.78.025401">https://doi.org/10.1103/physreve.78.025401</a>
+            </p>
             <p>Guo, H.-B., Perminov, A., Bekele, S., Kedziora, G., Farajollahi, S., Varaljay, V., Hinkle, K., Molinero,
-                V., Meister, K., Hung, C., Dennis, P., Kelley-Loughnane, N., & Berry, R. (2022). AlphaFold2 models indicate
+                V., Meister, K., Hung, C., Dennis, P., Kelley-Loughnane, N., & Berry, R. (2022). AlphaFold2 models
+                indicate
                 that protein sequence determines both structure and dynamics. <em>Scientific Reports</em>, 12(1),
                 10696.
-                <a href="https://doi.org/10.1038/s41598-022-14382-9">https://doi.org/10.1038/s41598-022-14382-9</a></p>
+                <a href="https://doi.org/10.1038/s41598-022-14382-9">https://doi.org/10.1038/s41598-022-14382-9</a>
+            </p>
             <p>Haneburger, I., Eichinger, A., Skerra, A., & Jung, K. (2011). New insights into the signaling mechanism
-                of the pH-responsive, membrane-integrated transcriptional activator CadC of escherichia coli. <em>Journal of
-                Biological Chemistry</em>, 286(12), 10681–10689.
-                <a href="https://doi.org/10.1074/jbc.m110.196923">https://doi.org/10.1074/jbc.m110.196923</a></p>
+                of the pH-responsive, membrane-integrated transcriptional activator CadC of escherichia coli.
+                <em>Journal of
+                    Biological Chemistry</em>, 286(12), 10681–10689.
+                <a href="https://doi.org/10.1074/jbc.m110.196923">https://doi.org/10.1074/jbc.m110.196923</a>
+            </p>
             <p>Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., & Jung, K.
                 (2012). Deactivation of the E. coli pH stress sensor CadC by Cadaverine. <em>Journal of Molecular
-                Biology</em>, 424(1–2), 15–27.
-                <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
+                    Biology</em>, 424(1–2), 15–27.
+                <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a>
+            </p>
             <p>Kröger, P., Shanmugaratnam, S., Ferruz, N., Schweimer, K., & Höcker, B. (2021). A comprehensive binding
                 study illustrates ligand recognition in the periplasmic binding protein PotF. <em>Structure</em>,
                 29(5), 433–443.e4.
-                <a href="https://doi.org/10.1016/j.str.2020.12.005">https://doi.org/10.1016/j.str.2020.12.005</a></p>
+                <a href="https://doi.org/10.1016/j.str.2020.12.005">https://doi.org/10.1016/j.str.2020.12.005</a>
+            </p>
             <p>Mackay, D. H. J., Cross, A. J., & Hagler, A. T. (1989). The role of energy minimization in simulation
                 strategies of biomolecular systems. <em>Prediction of Protein Structure and the Principles of Protein
-                Conformation</em>, 317–358.
-                <a href="https://doi.org/10.1007/978-1-4613-1571-1_7">https://doi.org/10.1007/978-1-4613-1571-1_7</a></p>
+                    Conformation</em>, 317–358.
+                <a href="https://doi.org/10.1007/978-1-4613-1571-1_7">https://doi.org/10.1007/978-1-4613-1571-1_7</a>
+            </p>
             <p>McNutt, A. T., Francoeur, P., Aggarwal, R., Masuda, T., Meli, R., Ragoza, M., Sunseri, J., & Koes, D. R.
                 (2021). GNINA 1.0: Molecular docking with deep learning. <em>Journal of Cheminformatics</em>,
                 13(1).
-                <a href="https://doi.org/10.1186/s13321-021-00522-2">https://doi.org/10.1186/s13321-021-00522-2</a></p>
+                <a href="https://doi.org/10.1186/s13321-021-00522-2">https://doi.org/10.1186/s13321-021-00522-2</a>
+            </p>
             <p>Passaro, S., Corso, G., Wohlwend, J., Reveiz, M., Thaler, S., Ram Somnath, V., Getz, N., Portnoi, T.,
                 Roy, J., Stark, H., Kwabi-Addo, D., Beaini, D., Jaakkola, T., & Barzilay, R. (2025). Boltz-2: Towards
                 accurate and efficient binding affinity prediction. <em>bioRxiv</em>.
-                <a href="https://doi.org/10.1101/2025.06.14.659707">https://doi.org/10.1101/2025.06.14.659707</a></p>
+                <a href="https://doi.org/10.1101/2025.06.14.659707">https://doi.org/10.1101/2025.06.14.659707</a>
+            </p>
             <p>Ravindranath, P. A., Forli, S., Goodsell, D. S., Olson, A. J., & Sanner, M. F. (2015). AutoDockFR:
                 Advances in protein-ligand docking with explicitly specified binding site flexibility. <em>PLOS
-                Computational Biology</em>, 11(12), e1004586.
-                <a href="https://doi.org/10.1371/journal.pcbi.1004586">https://doi.org/10.1371/journal.pcbi.1004586</a></p>
+                    Computational Biology</em>, 11(12), e1004586.
+                <a href="https://doi.org/10.1371/journal.pcbi.1004586">https://doi.org/10.1371/journal.pcbi.1004586</a>
+            </p>
             <p>Sastry, S., & Kim, M. T. (2025). Investigating errors in alchemical free energy predictions using random
                 forest models and GaMD. <em>J. Chem. Inf. Model.</em>, 65(16), 8754–8767.
-                <a href="https://doi.org/10.1021/acs.jcim.5c01135">https://doi.org/10.1021/acs.jcim.5c01135</a></p>
+                <a href="https://doi.org/10.1021/acs.jcim.5c01135">https://doi.org/10.1021/acs.jcim.5c01135</a>
+            </p>
             <p>Suárez, D., & Díaz, N. (2019). Affinity calculations of cyclodextrin host-guest complexes: Assessment of
                 strengths and weaknesses of end-point free energy methods. <em>Journal of Chemical Information and
-                Modeling</em>, 59(1), 421–440. PubMed.
-                <a href="https://doi.org/10.1021/acs.jcim.8b00805">https://doi.org/10.1021/acs.jcim.8b00805</a></p>
+                    Modeling</em>, 59(1), 421–440. PubMed.
+                <a href="https://doi.org/10.1021/acs.jcim.8b00805">https://doi.org/10.1021/acs.jcim.8b00805</a>
+            </p>
             <p>Tetsch, L., Koller, C., Haneburger, I., & Jung, K. (2007). The membrane‐integrated transcriptional
                 activator CadC of escherichia coli senses lysine indirectly via the interaction with the lysine permease
                 LysP. <em>Molecular Microbiology</em>, 67(3), 570–583.
-                <a href="https://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a></p>
+                <a
+                    href="https://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
+            </p>
             <p>Trott, O., & Olson, A. J. (2009). AutoDock Vina: Improving the speed and accuracy of docking with a new
-                scoring function, efficient optimization, and multithreading. <em>Journal of Computational Chemistry</em>,
+                scoring function, efficient optimization, and multithreading. <em>Journal of Computational
+                    Chemistry</em>,
                 31(2).
-                <a href="https://doi.org/10.1002/jcc.21334">https://doi.org/10.1002/jcc.21334</a></p>
+                <a href="https://doi.org/10.1002/jcc.21334">https://doi.org/10.1002/jcc.21334</a>
+            </p>
             <p>Yu, Y., Cai, C., Wang, J., Bo, Z., Zhu, Z., & Zheng, H. (2023). Uni-dock: GPU-Accelerated docking enables
                 ultralarge virtual screening. <em>J. Chem. Theory Comput.</em>, 19(11), 3336–3345.
-                <a href="https://doi.org/10.1021/acs.jctc.2c01145">https://doi.org/10.1021/acs.jctc.2c01145</a></p>
+                <a href="https://doi.org/10.1021/acs.jctc.2c01145">https://doi.org/10.1021/acs.jctc.2c01145</a>
+            </p>
         </section>
     </main>
 </div>
