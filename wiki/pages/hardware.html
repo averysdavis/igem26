@@ -10,9 +10,10 @@
         <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
                 <a class="nav-link" href="#design">Biosensor Design</a>
+                <a class="nav-link" href="#manufacturing">Manufacturing and Costs</a>
                 <a class="nav-link" href="#safety">Safety and Regulations</a>
                 <a class="nav-link" href="#future">Future Work</a>
-                <a class="nav-link" href="#references">Sources Consulted</a>
+                <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
@@ -21,31 +22,30 @@
         <section class="mb-5">
             <p>
                 To drive meaningful change in the real world, we looked for ways to embed the biosensor in the meat
-                supply chain. The expert outreach we conducted in our Human Practices efforts really grounded the
-                hardware team in this effort. Meeting with stakeholders at the food pantry, West Valley Community
-                Services, guided our thinking. We learned that there just isn’t a reliable way to judge chicken spoilage
+                supply chain. The expert outreach, including meeting with stakeholders West Valley Community Services and
+                retail food outlets, that we conducted in our Human Practices efforts really grounded the hardware team
+                in this effort. We learned that there just isn’t a reliable way to judge chicken spoilage
                 beyond smell and sight. Consequently, the workers at the food pantry dispose of more meat than they
                 distribute. Discussion with grocery stores and restaurants also made it clear that solutions catered
                 towards food banks would also be appropriate for grocery stores and restaurants.
             </p>
             <p>
-                With this understanding, the hardware team began brainstorming biosensor implementations. We considered
-                whether or not to incorporate the sensors into meat packaging, leading us to consider a gauze pad design
-                absorbing meat exudate, a test strip-like device, and a lateral-flow assay. These ideas were ultimately
-                rejected because they all simplified to a more efficient design that we chose to implement within the
-                meat packaging to maximize the benefits and usefulness of our hardware design. By placing our biosensor
-                within the packaging, we can deliver a more reliable and accurate readout while allowing for easier
-                checking of spoiled meat in packages.
+                With this understanding, the hardware team began brainstorming biosensor implementations. We explored
+                whether to incorporate the sensors into meat packaging. This led us to consider a gauze pad designed to
+                absorb meat exudate, a test strip-like device, and a lateral-flow assay. These ideas were ultimately
+                rejected because they all simplified to a more efficient design. We chose to implement the sensor within
+                the meat packaging to maximize benefits and usefulness. Placing our biosensor within the packaging will
+                deliver a more reliable and accurate readout while allowing easier checking of spoiled meat without the
+                need to open the packaging itself.
             </p>
             <p>
                 A typical meat package consists of a Styrofoam or plastic tray with a PVC wrap on top. The wrap allows
                 oxygen to flow inside, which then binds to myoglobin in red meat that gives it its red color. Meat
-                vendors and sellers capitalize on this and often try to enhance the red color of meat to increase sales.
-                However, increased oxygen flow leads to a rise in bacterial growth, which further accelerates meat
+                vendors and sellers capitalize on this and often try to enhance the red color of meat to increase sales
+                (Reyes et al., 2022). However, increased oxygen flow leads to a rise in bacterial growth, which further accelerates meat
                 spoilage. Even though chicken doesn’t experience such dramatic color change, PVC wrap is still used by
                 the industry to package chicken. Current meat packages also feature an absorbent pad that sits right
-                below the meat product to help manage moisture. This pad has three main layers: an outer cloth layer on
-                the top, a desiccant pad in the middle, and a leak-proof layer on the bottom to absorb the exudate.
+                below the meat product to help manage moisture.
             </p>
         </section>
 
@@ -62,8 +62,8 @@
             </figure>
 
             <p>
-                For our proposed meat package design, we plan to replace the entire bottom of the Styrofoam tray and all
-                layers of the absorbent pad with our biosensor containing our modified <em>E. coli</em> bacteria. Our
+                For our proposed meat package design, we plan to replace all layers of the absorbent pad at the bottom
+                of the Styrofoam tray with our biosensor containing our modified <em>E. coli</em> bacteria. Our
                 biosensor will act as the desiccant pad by pulling in exudate from the meat to produce a colorimetric
                 readout while managing moisture at the same time. The sensor also consists of a specific membrane that
                 separates
@@ -92,7 +92,7 @@
                 The membrane in our biosensor takes inspiration from a Janus membrane. This membrane features a
                 hydrophilic outer layer that attracts fluids (e.g., meat exudate). The opposite side of the membrane is
                 porous and hydrophobic. The porosity allows the exudate to flow via capillary action. The hydrophobic
-                side of the membrane keeps the exudate in the membrane. This membrane overall creates an effective
+                side of the membrane keeps the exudate in the membrane (Yu et al., 2025). This membrane overall creates an effective
                 containment mechanism that can withstand tough shipping or handling conditions (e.g., when the meat
                 package is upside down or shaken).
             </p>
@@ -101,7 +101,7 @@
                 <em>E. coli</em> into a single area for improved visibility of amilCP. We chose agarose over alginate as
                 our
                 hydrogel matrix primarily because agarose gels harden through thermal gelation instead of calcium ionic
-                crosslinking. Alginate is inadequate because chelators (i.e., phosphate and citrate) that are present in
+                crosslinking (Tang et al., 2021). Alginate is inadequate because chelators (i.e., phosphate and citrate) that are present in
                 meat exudate can strip calcium crosslinks and degrade alginate beads and hydrogels within hours. Agarose
                 gels, however, have a trade-off in that pore size decreases as agarose concentration increases.
                 Nonetheless, most pore sizes in agarose sit close to or above an <em>E. coli</em> cell width (~0.5–1
@@ -110,12 +110,13 @@
                 of bacteria the way a purpose-built tough shell can. While one could raise agarose concentration to
                 tighten exclusion, this would actively suppress bacterial growth, as <em>E. coli</em> grow best in
                 softer, more
-                hydrated gels. With this in mind, we chose to prioritize the growth of our bacteria, because even if the
+                hydrated gels (Dsouza et al., 2026). With this in mind, we chose to prioritize the growth of our bacteria, because even if the
                 bacteria can escape the hydrogel, they cannot pass through the Janus membrane. To preserve the bacteria
                 placed in the agarose gel, we plan to use agar with a congealing temperature at 26-30&#8451;, far below the
                 temperatures that would strain or kill our bacteria, allowing us to safely incorporate our bacteria into
-                the hydrogel as it cools. The gel will also contain M9 minimal media for nutrients and IPTG to sustain
-                plasmid expression. Since our bacteria will be stored under 4&#8451;, their metabolism will be slowed enough
+                the hydrogel as it cools. This is necessary because the bacteria must be incorporated before congealing.
+                Once the agarose is congealed, it would be infeasible to include the bacteria. The gel will also contain M9 minimal media for nutrients and IPTG to sustain
+                plasmid expression as well as kanamycin to prevent any other bacterial microorganisms from growing. Since our bacteria will be stored under 4&#8451;, their metabolism will be slowed enough
                 for the minimal media to be sufficient.
             </p>
 
@@ -134,15 +135,122 @@
             </p>
         </section>
 
+        <section id="manufacturing" class="mb-5">
+            <h2>Manufacturing and Costs</h2>
+            <hr />
+            <p>
+                To make sure that our materials are appropriate enough for packaging, we would have to confirm that
+                these materials are food safe or FDA approved for food handling. On top of this, certain materials would
+                need enough durability to withstand shipping and be cheap enough to replace standard meat packaging.
+            </p>
+            <p>
+                With this in mind, we chose to use Non-recycled High-Density Polyethylene (HDPE) for our plastic casing.
+                HDPE is not only FDA approved, but also has a yield tensile strength of 21.9 MPa (K-Mac Plastics, 2020).
+                We plan to use a casing of HDPE with a thickness of about 1/8th of an inch to give enough space for the
+                hydrogel and provide sufficient durability. The transparent tab in our modified meat packaging would be
+                a PET film as they are shatter and sharp resistant while additionally being cheap. Lastly, we plan to
+                incorporate our QR code into manufacturing utilizing pre-printed to place onto our transparent tab.
+            </p>
+            <p>
+                For our Janus membrane, we plan to use a combination of PVP (Polyvinylpyrrolidone) and PES
+                (Polyethersulfone) for our hydrophilic and hydrophobic filaments respectively. Both materials are FDA
+                approved for handling food products. In order to synthesize a Janus membrane, we plan to dissolve both
+                of these materials into a casting solution using a food safe solvent such as DMSO. Due to the immiscible
+                properties of both filaments, they will naturally separate into 2 distinct layers once it is cast and
+                the solvent has fully evaporated. This method of casting is not only cheaper, but gives us much more
+                consistent porosity within the membrane (Yang et al., 2016).
+            </p>
+            <p>
+                As for our hydrogel, we plan to use a concentration of about 2% agarose as any further would impede
+                bacterial growth (Dsouza et al., 2026). The costs of all necessary materials are detailed in the table
+                below.
+            </p>
+
+            <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Substance</th>
+                        <th scope="col">Cost</th>
+                        <th scope="col">Provider</th>
+                        <th scope="col">US Food Safety Regulations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Non-recycled HDPE</td>
+                        <td>Roughly $20-21 per kg</td>
+                        <td><a href="https://www.onlinemetals.com/en/buy/1-8-inch-hdpe-black-plastic-sheet/pid/mp-00065237">OnlineMetals.com</a></td>
+                        <td>21 CFR &#167; 177.1520</td>
+                    </tr>
+                    <tr>
+                        <td>PET film</td>
+                        <td>~$1 per 500kg</td>
+                        <td><a href="https://www.alibaba.com/product-detail/PET-Sheet-Supplier-Clear-100-150_1601205210814.html">Changzhou Huisu Qinye Import And Export Co., Ltd</a></td>
+                        <td>21 CFR &#167; 177.1630</td>
+                    </tr>
+                    <tr>
+                        <td>QR-code stickers</td>
+                        <td>$0.04 per sticker</td>
+                        <td><a href="https://www.uprinting.com/qr-code-stickers.html">Uprinting</a></td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>PES</td>
+                        <td>$0.15/kg</td>
+                        <td><a href="https://www.alibaba.com/product-detail/Horan-Advanced-High-Hydrophobicity-Modified-PESU_1601785661083.html">Shandong Horan Super Engineering Plastics Co., Ltd.</a></td>
+                        <td>21 CFR &#167; 177.2440</td>
+                    </tr>
+                    <tr>
+                        <td>PVP</td>
+                        <td>$25/kg</td>
+                        <td><a href="https://www.alibaba.com/product-detail/Food-Grade-Polyvinylpyrrolidone-K30-Powder-CAS_1601639157863.html">Shaanxi Weiyijie Botanical Development Co., Ltd.</a></td>
+                        <td>21 CFR &#167; 175.300</td>
+                    </tr>
+                    <tr>
+                        <td>DMSO</td>
+                        <td>$0.50 per metric ton</td>
+                        <td><a href="https://sdaivk.en.made-in-china.com/product/wnsrNEIjhpYU/China-CAS-67-68-5-99-9-High-Solubility-Chemical-Solvent-DMSO-Dimethyl-Sulfoxide-with-Factory-Price.html">Shandong Aivk Chemical Co., Ltd</a></td>
+                        <td>Considered a class 3 solvent by the FDA (Q3C - Tables and List Guidance for Industry, n.d.)</td>
+                    </tr>
+                    <tr>
+                        <td>Low Temperature gelling Agarose</td>
+                        <td>$0.19 per mL of hydrogel</td>
+                        <td><a href="https://bioscience.lonza.com/lonza_bs/US/en/Electrophoresis/p/000000000000182196/SeaPlaque-Agarose">SeaPlaque&reg;</a></td>
+                        <td>21 CFR &#167; 184.1115</td>
+                    </tr>
+                    <tr>
+                        <td>IPTG</td>
+                        <td>$6.5/g</td>
+                        <td><a href="https://www.melford.co.uk/products/biochemicals/enzyme-substrates/iptg-1-kg.html">Melford.co</a></td>
+                        <td>Doesn’t interact with food products</td>
+                    </tr>
+                    <tr>
+                        <td>Kanamycin</td>
+                        <td>$2.13/g</td>
+                        <td><a href="https://www.e-lspi.com/kanamycin-sulfate-1-kilogram">LifeScienceProducts</a></td>
+                        <td>Doesn’t interact with food products</td>
+                    </tr>
+                    <tr>
+                        <td>M9 minimal media</td>
+                        <td>5X concentration at $0.23/g</td>
+                        <td><a href="https://www.teknova.com/en/products/product-page.html/m1902-5x-m9-minimal-media-salts-1kg.html">teknova</a></td>
+                        <td>Doesn’t interact with food products</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
         <section id="safety" class="mb-5">
             <h2>Safety and Regulations</h2>
             <hr />
             <p>
                 We considered numerous safety constraints, including US federal requirements for actual implementation.
                 The table below notes important criteria by the US Environmental Protection Agency (EPA) Toxic
-                Substances Control Act (TSCA) and US Microbial Commercial Activity Notice (MCAN) that are integral for
-                bringing our biosensor design to life. The table below also indicates design features that already
-                satisfy the EPA TSCA and MCAN requirements and future implementations that would do the same.
+                Substances Control Act (TSCA) that are integral for bringing our biosensor design to life. The table below
+                also indicates design features that already satisfy the EPA TSCA Tier-1 exemption requirements (eCFR :: 40
+                CFR Part 725 Subpart G – General Exemptions for New Microorganisms, 2026) and future implementations that would do the same.
             </p>
 
             <div class="table-responsive">
@@ -157,7 +265,7 @@
                 <tbody>
                     <!--row 1-->
                     <tr>
-                        <td>&#167; 725.420</td>
+                        <td>&#167; <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420">725.420</a></td>
                         <td>
                             <p>
                                 Host strain used in device must be a recipient microorganism on EPA’s approved list for
@@ -176,7 +284,7 @@
                     </tr>
                     <!--row 2-->
                     <tr>
-                        <td>&#167; 725.421</td>
+                        <td>&#167; <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421">725.421</a></td>
                         <td>
                             Any introduced genetic material must be limited to sequences necessary for the intended
                             effect of the product, and must not encode toxins.
@@ -194,7 +302,7 @@
                     </tr>
                     <!--row 3-->
                     <tr>
-                        <td>&#167; 725.422</td>
+                        <td>&#167; <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422">725.422</a></td>
                         <td>
                             Any microorganisms and their byproducts must be contained in the device.
                         </td>
@@ -206,7 +314,7 @@
                     </tr>
                     <!--row 4-->
                     <tr>
-                        <td>&#167; 725.424</td>
+                        <td>&#167; <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.424">725.424</a></td>
                         <td>
                             Tier I exemption is granted only when all of the above criteria are met.
                         </td>
@@ -225,10 +333,12 @@
             <p>
                 For the sake of characterizing our plasmid, we only ran our assays at room temperature. In the future,
                 we plan to design and test the bacterial biosensor to work efficiently in cold environments. Safe meat
-                handling requires that meat be continuously stored at a maximum of 4&#8451;. Low temperatures benefit the
+                handling requires that meat be continuously stored at a maximum of 4&#8451; (Food
+                Safety and Inspection Service [FSIS], 2003). Low temperatures benefit the
                 biosensor as the metabolic strain and energy consumption of <em>E. coli</em> decrease dramatically.
                 However, the
-                <em>E. coli</em> ribosomes produce 40% less protein at 4&#8451;. This could impact the speed at which our
+                <em>E. coli</em> ribosomes produce 40% less protein at 4&#8451; (Perrot et al.,
+                2000). This could impact the speed at which our
                 bacteria
                 respond to the cadaverine biomarker. Real-world testing is necessary to determine the effectiveness at
                 different temperatures. We expect that testing will result in iterative redesigns and tweaks.
@@ -236,14 +346,18 @@
         </section>
 
         <section id="references" class="mb-5">
-            <h2>Sources Consulted</h2>
+            <h2>References</h2>
             <hr />
-            <p>Note: While not cited, these sources were used to inform decisions in designing hardware.</p>
             <p>2021 Team Presentations. (2021, October 31). <em>ZJUT-China: CRISPR/Cas9-based cell-free biosensors for RNA biomarkers (2021) - team presentation [English]</em>. iGEM Video Universe. <a href="https://video.igem.org/w/gjYWZNNTYZxEQ45PccytKF">https://video.igem.org/w/gjYWZNNTYZxEQ45PccytKF</a></p>
-            <p><em>40 CFR 725.420 -- recipient microorganisms</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420</a></p>
-            <p><em>40 CFR 725.421 -- introduced genetic material</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421</a></p>
-            <p><em>40 CFR 725.422 -- physical containment and control technologies</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422</a></p>
-            <p>Andersen, K. B., & von Meyenburg, K. (1980). Are growth rates of Escherichia coli in batch cultures limited by respiration? <em>Journal of Bacteriology</em>, <em>144</em>(1), 114–123. <a href="https://doi.org/10.1128/jb.144.1.114-123.1980">https://doi.org/10.1128/jb.144.1.114-123.1980</a></p>
+            <p><em>21 CFR 177.1520 – Olefin polymers</em>. (2025). eCFR. <a href="https://www.ecfr.gov/current/title-21/section-177.1520">https://www.ecfr.gov/current/title-21/section-177.1520</a></p>
+            <p><em>21 CFR 177.1630 – Polyethylene phthalate polymers</em>. (2015). eCFR. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/subpart-B/section-177.1630">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/subpart-B/section-177.1630</a></p>
+            <p><em>21 CFR 177.2440 – Polyethersulfone resins</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/subpart-C/section-177.2440">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/subpart-C/section-177.2440</a></p>
+            <p><em>21 CFR 175.300 – Resinous and polymeric coatings</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-175/subpart-C/section-175.300">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-175/subpart-C/section-175.300</a></p>
+            <p><em>40 CFR 725.420 – recipient microorganisms</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.420</a></p>
+            <p><em>40 CFR 725.421 – introduced genetic material</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.421</a></p>
+            <p><em>40 CFR 725.422 – physical containment and control technologies</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G/section-725.422</a></p>
+            <p><em>eCFR :: 40 CFR Part 725 Subpart G – General Exemptions for New Microorganisms</em>. (2026). eCFR. <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G?toc=1">https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-725/subpart-G?toc=1</a></p>
+            <p>Andersen, K. B., & von Meyenburg, K. (1980). Are growth rates of <em>Escherichia coli</em> in batch cultures limited by respiration? <em>Journal of Bacteriology</em>, <em>144</em>(1), 114–123. <a href="https://doi.org/10.1128/jb.144.1.114-123.1980">https://doi.org/10.1128/jb.144.1.114-123.1980</a></p>
             <p>Cognito. (2019, December 31). <em>GCSE biology - how do pregnancy tests work?</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=umRe7GBJ5GE">https://www.youtube.com/watch?v=umRe7GBJ5GE</a></p>
             <p><em>DNA and RNA Molecular Weights and Conversions - US</em>. (n.d.). Thermo Fisher Scientific. Retrieved September 14, 2026, from <a href="https://www.thermofisher.com/us/en/home/references/ambion-tech-support/rna-tools-and-calculators/dna-and-rna-molecular-weights-and-conversions.html">https://www.thermofisher.com/us/en/home/references/ambion-tech-support/rna-tools-and-calculators/dna-and-rna-molecular-weights-and-conversions.html</a></p>
             <p>Dsouza, A., Taylor, D., Parmenter, C., Hand, R. A., Brettschneider, J., Unnikrishnan, M., Constantinidou, C., & Charmet, J. (2026). Dynamic bacterial growth modulation in structurally distinct and functionally tuneable agarose hydrogels. <em>Communications Materials</em>, <em>7</em>(1). <a href="https://doi.org/10.1038/s43246-025-01067-9">https://doi.org/10.1038/s43246-025-01067-9</a></p>
@@ -252,17 +366,21 @@
             <p>FDA. (2018, March 29). <em>Federal Food, drug, and cosmetic act (FD&C act)</em>. U.S. Food and Drug Administration. <a href="https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act">https://www.fda.gov/regulatory-information/laws-enforced-fda/federal-food-drug-and-cosmetic-act-fdc-act</a></p>
             <p><em>Filing a biotechnology submission under TSCA</em> | US EPA. (2015, August 14). US EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/filing-biotechnology-submission-under-tsca">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/filing-biotechnology-submission-under-tsca</a></p>
             <p>Fraser, S. (2022, February 28). How do rapid antigen tests work? <em>Clinicallab</em>. <a href="https://www.clinicallab.com/how-do-rapid-antigen-tests-work-26279">https://www.clinicallab.com/how-do-rapid-antigen-tests-work-26279</a></p>
+            <p><em>FSIS Safety and Security Guidelines for the Transportation and Distribution of Meat, Poultry, and Egg Products</em>. (2003). United States Department of Agriculture Food Safety and Inspection Service. Retrieved September 26, 2026, from <a href="https://www.ams.usda.gov/sites/default/files/media/FSIS%20Safety%20and%20Security%20Guidelines%20for%20the%20Transportation%20and%20Distribution%20of%20Meat%2C%20Poultry%2C%20and%20Egg%20Products.pdf">https://www.ams.usda.gov/sites/default/files/media/FSIS%20Safety%20and%20Security%20Guidelines%20for%20the%20Transportation%20and%20Distribution%20of%20Meat%2C%20Poultry%2C%20and%20Egg%20Products.pdf</a></p>
             <p>Gao, X., Li, C., & Shen, C. (2025). Biomimetic Janus membranes fabricated via single-step electrospinning: Bead-on-string architecture for enhanced atmospheric fog harvesting. <em>ACS Omega</em>, <em>10</em>(22), 23421–23426. <a href="https://doi.org/10.1021/acsomega.5c01849">https://doi.org/10.1021/acsomega.5c01849</a></p>
             <p>Guo, X., Chen, X., & Hu, W. (2009). Studies on cleaning the polyvinyl chloride ultrafiltration membrane fouled by sodium alginate. <em>Environmental Technology</em>, <em>30</em>(5), 431–435. <a href="https://doi.org/10.1080/09593330902757454">https://doi.org/10.1080/09593330902757454</a></p>
             <p><em>Hardware</em> | AshesiGhana - iGEM 2022. (2022). iGEM Wiki. <a href="https://2022.igem.wiki/ashesighana/hardware">https://2022.igem.wiki/ashesighana/hardware</a></p>
+            <p>K-Mac Plastics. (2020). <em>HDPE (High Density Polyethylene) Typical Properties Physical, Mechanical, Thermal Properties, Hardness, Tensile Strength, Elongation, Flexural Modulus, Melting Point</em>. K-Mac-Plastics.com. <a href="http://k-mac-plastics.com/data-sheets/hdpe.htm">http://k-mac-plastics.com/data-sheets/hdpe.htm</a></p>
             <p>Li, P., Müller, M., Chang, M. W., Frettlöh, M., & Schönherr, H. (2017). Encapsulation of autoinducer sensing reporter bacteria in reinforced alginate-based microbeads. <em>ACS Applied Materials & Interfaces</em>, <em>9</em>(27), 22321–22331. <a href="https://doi.org/10.1021/acsami.7b07166">https://doi.org/10.1021/acsami.7b07166</a></p>
             <p>Li, Y., Zhang, H., Qi, Y., & You, C. (2023). Recent studies and applications of hydrogel-based biosensors in food safety. <em>Foods (Basel, Switzerland)</em>, <em>12</em>(24), 4405. <a href="https://doi.org/10.3390/foods12244405">https://doi.org/10.3390/foods12244405</a></p>
-            <p>Liu, Q., Li, Y., Zhao, X., Yang, X., Liu, Q., & Kong, Q. (2015). Construction of an Escherichia coli mutant with decreased endotoxic activity by modifying lipid A structure. <em>Marine Drugs</em>, <em>13</em>(6), 3388–3406. <a href="https://doi.org/10.3390/md13063388">https://doi.org/10.3390/md13063388</a></p>
+            <p>Liu, Q., Li, Y., Zhao, X., Yang, X., Liu, Q., & Kong, Q. (2015). Construction of an <em>Escherichia coli</em> mutant with decreased endotoxic activity by modifying lipid A structure. <em>Marine Drugs</em>, <em>13</em>(6), 3388–3406. <a href="https://doi.org/10.3390/md13063388">https://doi.org/10.3390/md13063388</a></p>
             <p>Moya-Ramírez, I., Kotidis, P., Marbiah, M., Kim, J., Kontoravdi, C., & Polizzi, K. (2022). Polymer encapsulation of bacterial biosensors enables coculture with mammalian cells. <em>ACS Synthetic Biology</em>, <em>11</em>(3), 1303–1312. <a href="https://doi.org/10.1021/acssynbio.1c00577">https://doi.org/10.1021/acssynbio.1c00577</a></p>
             <p><em>Nitrocellulose membranes, 0.2 μm</em>. (2026). Thermo Fisher Scientific. <a href="https://www.thermofisher.com/order/catalog/product/88024">https://www.thermofisher.com/order/catalog/product/88024</a></p>
             <p>Office of Pollution Prevention and Toxics. (1997). <em>Points to consider in the preparation of TSCA biotechnology submissions for microorganisms I. Purpose II. Overview of the final biotechnology rule under Section 5 of TSCA III. Administrative details for microorganism submissions IV. Points to consider for microorganism submissions</em>. <a href="https://www.epa.gov/sites/default/files/2015-08/documents/biotech_points_to_consider.pdf">https://www.epa.gov/sites/default/files/2015-08/documents/biotech_points_to_consider.pdf</a></p>
             <p><em>Penn State</em> - iGEM 2024. (2024). iGEM Wiki. <a href="https://2024.igem.wiki/pennstate/">https://2024.igem.wiki/pennstate/</a></p>
+            <p>Perrot, F., Hébraud, M., Junter, G. A., & Jouenne, T. (2000). Protein synthesis in <em>Escherichia coli</em> at 4 degrees C. <em>Electrophoresis</em>, <em>21</em>(8), 1625–1629. <a href="https://pubmed.ncbi.nlm.nih.gov/10832897/">https://pubmed.ncbi.nlm.nih.gov/10832897/</a></p>
             <p><em>Prototype</em> | HKUST - iGEM 2022. (2022). iGEM Wiki. <a href="https://2022.igem.wiki/hkust/hardware">https://2022.igem.wiki/hkust/hardware</a></p>
+            <p><em>Q3C - Tables and List Guidance for Industry</em>. (n.d.). U.S. Food and Drug Administration. Retrieved October 4, 2026, from <a href="https://www.fda.gov/media/71737/download">https://www.fda.gov/media/71737/download</a></p>
             <p>Reefphyto Ltd. (n.d.). Retrieved September 14, 2026, from <a href="https://reefphyto.co.uk/a/blog/are-aquarium-test-strips-accurate-a-closer-look">https://reefphyto.co.uk/a/blog/are-aquarium-test-strips-accurate-a-closer-look</a>.</p>
             <p>Reyes, T. M., Wagoner, M. P., Zorn, V. E., Coursen, M. M., Wilborn, B. S., Bonner, T., Brandebourg, T. D., Rodning, S. P., & Sawyer, J. T. (2022). Vacuum packaging can extend fresh color characteristics of beef steaks during simulated display conditions. <em>Foods</em>, <em>11</em>(4), 520. <a href="https://doi.org/10.3390/foods11040520">https://doi.org/10.3390/foods11040520</a></p>
             <p>Selim, A. S., Perry, J. M., Nasr, M. A., Pimprikar, J. M., & Shih, S. C. C. (2022). A synthetic biosensor for detecting putrescine in beef samples. <em>ACS Applied Bio Materials</em>, <em>5</em>(11), 5487–5496. <a href="https://doi.org/10.1021/acsabm.2c00824">https://doi.org/10.1021/acsabm.2c00824</a></p>
@@ -274,11 +392,12 @@
             <p>Team: UChile Biotec. (2017). 2017.igem.org. <a href="https://2017.igem.org/Team:UChile_Biotec">https://2017.igem.org/Team:UChile_Biotec</a></p>
             <p><em>TriSep Flat Sheet Membrane, UF10, PES, UF, 1016 x 305mm, 1/PK</em>. (2026). Zoro. <a href="https://www.zoro.com/sterlitech-trisep-flat-sheet-membrane-uf10-pes-uf-1016-x-305mm-1pk-uf10/i/G1866631/">https://www.zoro.com/sterlitech-trisep-flat-sheet-membrane-uf10-pes-uf-1016-x-305mm-1pk-uf10/i/G1866631/</a></p>
             <p>Tian, B., Hu, M., Yang, Y., & Wu, J. (2023). A Janus membrane doped with carbon nanotubes for wet-thermal management. <em>Nanoscale Advances</em>, <em>5</em>(17), 4579–4588. <a href="https://doi.org/10.1039/d3na00398a">https://doi.org/10.1039/d3na00398a</a></p>
-            <p>Trelles, J. A., Bentancor, L., Schoijet, A., Porro, S., Lewkowicz, E. S., Sinisterra, J. V., & Iribarren, A. M. (2004). Immobilized Escherichia coli BL21 as a catalyst for the synthesis of adenine and hypoxanthine nucleosides. <em>Chemistry & Biodiversity</em>, <em>1</em>(2), 280–288. <a href="https://doi.org/10.1002/cbdv.200490024">https://doi.org/10.1002/cbdv.200490024</a></p>
+            <p>Trelles, J. A., Bentancor, L., Schoijet, A., Porro, S., Lewkowicz, E. S., Sinisterra, J. V., & Iribarren, A. M. (2004). Immobilized <em>Escherichia coli</em> BL21 as a catalyst for the synthesis of adenine and hypoxanthine nucleosides. <em>Chemistry & Biodiversity</em>, <em>1</em>(2), 280–288. <a href="https://doi.org/10.1002/cbdv.200490024">https://doi.org/10.1002/cbdv.200490024</a></p>
             <p><em>TRISEP membrane filters, UF10, pes, UF, 43mm, 5/PK</em>. (2026). Sterlitech. <a href="https://www.sterlitech.com/trisep-membrane-filters-uf10-pes-uf-43mm-5-pk">https://www.sterlitech.com/trisep-membrane-filters-uf10-pes-uf-43mm-5-pk</a></p>
             <p><em>TSCA biotechnology regulatory and policy-related resources</em> | US EPA. (2015, August 14). US EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulatory-and-policy-related">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulatory-and-policy-related</a></p>
             <p>US EPA, O. (2015, September 23). TSCA biotechnology regulations. EPA. <a href="https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations">https://www.epa.gov/regulation-biotechnology-under-tsca-and-fifra/tsca-biotechnology-regulations</a></p>
             <p><em>Welcome to Zscaler directory authentication</em>. (2026). Sigma-Aldrich. <a href="https://www.sigmaaldrich.com/US/en/product/mm/jgwp04700">https://www.sigmaaldrich.com/US/en/product/mm/jgwp04700</a></p>
+            <p>Yang, H., Hou, J., Chen, V., & Xu, Z. (2016). Janus membranes: Exploring duality for advanced separation. <em>Angewandte Chemie International Edition</em>, <em>55</em>(43), 13398–13407. <a href="https://doi.org/10.1002/anie.201601589">https://doi.org/10.1002/anie.201601589</a></p>
             <p>Yu, X., Heng, W., Niu, F., Zhu, Y., Min, S., Zhan, T., Qiao, P., Chen, J., & Bing, X. (2025). True “liquid diode”: Check valve@Janus membrane to achieve an extremely high reverse breakthrough pressure. <em>ACS Applied Materials & Interfaces</em>, <em>17</em>(15), 23286–23294. <a href="https://doi.org/10.1021/acsami.5c00451">https://doi.org/10.1021/acsami.5c00451</a></p>
             <p>Zhang, R., Deng, C., Hou, X., Li, T., Lu, Y., & Liu, F. (2023). Preparation and characterization of a Janus membrane with an “integrated” structure and adjustable hydrophilic layer thickness. <em>Membranes</em>, <em>13</em>(4), 415. <a href="https://doi.org/10.3390/membranes13040415">https://doi.org/10.3390/membranes13040415</a></p>
         </section>
