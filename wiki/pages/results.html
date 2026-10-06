@@ -9,8 +9,9 @@
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#petcharacterization">pET_cadC_amilCP Characterization</a>
-                <a class="nav-link" href="#pet28acharacterization">pET_28a(+)_amilCP Characterization</a>
+                <a class="nav-link" href="#petcharacterization">pET_<wbr>cadC_<wbr>amilCP Characterization</a>
+                <a class="nav-link" href="#pet28acharacterization">pET_<wbr>28a(+)_<wbr>amilCP Characterization</a>
+                <a class="nav-link" href="#cadbap">pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP Characterization</a>
                 <a class="nav-link" href="#drylab">Drylab: Molecular Dynamics</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
@@ -18,13 +19,9 @@
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav">
-        <section id="summary" class="mb-5">
+        <section class="mb-5">
             <p>
-                We have partially characterized pET_cadC_amilCP and discovered challenges in overburdening the cell, a
-                leaky T7 terminator, a leaky cadBA promoter, and frameshift issues. We also partially characterized
-                pET-28a(+)_amilCP and discovered a leaky T7/lacO promoter. We used molecular dynamics to model the
-                binding of mutated cadC to cadaverine, showing that stacked mutations do not significantly reduce
-                binding activity.
+                We have partially characterized pET_cadC_amilCP and discovered challenges in overburdening the cell, a leaky T7 terminator, a leaky cadBA promoter, and frameshift issues. We also partially characterized pET_28a(+)_amilCP and discovered a leaky T7/lacO promoter. Additionally, we characterized pET_cadC_cadBAp_amilCP, verifying that cadaverine inhibited cadC, revealing the necessity of CadC sensitivity mutations, and showing that our construct may already be pH independent. We used molecular dynamics to model the binding of mutated cadC to cadaverine, showing that stacked mutations do not significantly reduce binding activity. Finally, we evaluated the accuracy of our chromoprotein image processing model, validating its capability to accurately calculate absorbance from images despite camera noise, JPEG compression, and lens vignetting.
             </p>
         </section>
 
@@ -33,7 +30,7 @@
             <hr />
             <h3>Verification of Transformants</h3>
             <p>
-                We performed chemical transformation of E. coli with our plasmid pET_cadC_amilCP containing a kanamycin
+                We performed chemical transformation of <em>E. coli</em> with our plasmid pET_cadC_amilCP containing a kanamycin
                 resistance gene. We plated the bacteria onto LB/kanamycin (LB/Kan) plates to select for solely the
                 transformed bacteria.
             </p>
@@ -49,12 +46,12 @@
                     had kanamycin resistance and were successfully selected.
                 </figcaption>
             </figure>
-            <h3 class=" pt-4">Induction Assay</h3>
+            <h3 class="mt-4">Induction Assay</h3>
             <p>
                 The pET_cadC_amilCP plasmid utilizes an IPTG-inducible T7/lacO promoter to activate the production
                 of
-                cadC. Additionally, it uses the CadBA promoter to express the production of a CI repressor, which
-                represses our chromoprotein amilCP. In the presence of cadaverine, CadC is inhibited and will fail
+                cadC. Additionally, it uses the cadBA promoter to express the production of a CI repressor, which
+                represses our chromoprotein amilCP. In the presence of cadaverine, cadC is inhibited and will fail
                 to
                 activate the cadBA promoter, stopping the production of the repressor, and allowing amilCP to be
                 activated, providing a really visible colorimetric readout.
@@ -63,26 +60,23 @@
                 We realized our cadC gene was frameshifted due to an unintentional start codon. However, we still
                 ran an
                 induction assay because we hypothesized our plasmid's T7 terminator may be leaky. For this induction
-                assay, we used IPTG to induce our transformed E. coli in the presence of no cadaverine.
+                assay, we used IPTG to induce our transformed <em>E. coli</em> in the presence of no cadaverine.
             </p>
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto"
                     src="https://static.igem.wiki/teams/6080/wiki/project/results/figure2-pelletedinduced.avif"
-                    alt=" Three microcentrifuge tubes each containing a pellet and media in the tube. The pellet in the leftmost tube is white, the pellet in the middle of the tube is blue, and the rightmost pellet is fainter than the middle tube, but still slightly blue in color." />
+                    alt="Three microcentrifuge tubes each containing a pellet and media in the tube. The pellet in the leftmost tube is white, the pellet in the middle of the tube is blue, and the rightmost pellet is fainter than the middle tube, but still slightly blue in color." />
                 <figcaption class="figure-caption text-center mt-2 px-md-5">
                     On the left is our noninduced bacteria, the middle is induced 1x, and right is induced 2x.
                 </figcaption>
             </figure>
             <p>
-                While our noninduced bacteria showed no blue color as expected, both induced bacteria were blue,
-                indicating three discoveries.
+                While our noninduced bacteria showed no blue color as expected, both induced bacteria were blue, indicating three discoveries.
             </p>
             <ol>
-                <li>We realized that our T7 terminator was leaky. Based on literature the T7 terminator allows a
-                    15-30%
-                    read through, meaning our amilCP gene was still produced despite the lack of CadC production due
-                    to
-                    the frameshift.</li>
+                <li>
+                    We realized that our T7 terminator was leaky. Based on literature the T7 terminator allows a 15-30% read through, meaning our amilCP gene was still produced despite the lack of CadC production due to the frameshift (Mairhofer et al., 2015).
+                </li>
                 <li>After sequencing the colonies, our Plasmidsaurus results revealed that there was a less than 2%
                     chance of accidental homologous recombination that removed the section of the plasmid between
                     the
@@ -100,13 +94,13 @@
         </section>
 
         <section id="pet28acharacterization" class="mb-5">
-            <h2 class="pb-4">pET 28a(+)_amilCP Characterization</h2>
+            <h2 class="pb-4">pET_28a(+)_amilCP Characterization</h2>
             <hr />
             <h3>SDM Verification of Transformation</h3>
             <p>
-                In addition to pET_cadC_amilCP, we designed a plasmid, pET-28a(+)_amilCP, that contains our amilCP gene
+                In addition to pET_cadC_amilCP, we designed a plasmid, pET_28a(+)_amilCP, that contains our amilCP gene
                 under a T7/lacO promoter. However, after ordering we found that an unintentional start codon caused a
-                frame shift before our amilCP gene. We performed site-directed mutagenesis (SDM) on pET-28a(+)_amilCP to
+                frame shift before our amilCP gene. We performed site-directed mutagenesis (SDM) on pET_28a(+)_amilCP to
                 solve our frameshift issue. We transformed the SDM-corrected ('SDM') plasmids and streaked the bacteria
                 on an LB/Kan plate to select for colonies with kanamycin resistance, confirming a successful
                 transformation.
@@ -114,13 +108,13 @@
             <div class="d-flex justify-content-center align-items-start gap-4 flex-wrap py-3">
                 <figure class="figure mb-0">
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure3-scarypurplecolonies.avif"
-                        alt="Single plate labeled LB/Kan, pET28a(+)_amilCP KLD cleanup, large circular purple colonies, and a few yellowish white colonies."
+                        alt="Single plate labeled LB/Kan, pET_28a(+)_amilCP KLD cleanup, large circular purple colonies, and a few yellowish white colonies."
                         class="figure-img rounded d-block mx-auto" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
                     <figcaption class="figure-caption text-center">LB/Kan plate</figcaption>
                 </figure>
                 <figure class="figure mb-0">
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure4-aclearplate.avif"
-                        alt="A gloved hand holding a single plate labeled LB, pET28a(+)_amilCP KLD cleanup, plate looks almost clear, however, when zoomed in a layer of yellowish-whiteness is visible on the plate."
+                        alt="A gloved hand holding a single plate labeled LB, pET_28a(+)_amilCP KLD cleanup, plate looks almost clear, however, when zoomed in a layer of yellowish-whiteness is visible on the plate."
                         class="figure-img rounded d-block mx-auto" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
                     <figcaption class="figure-caption text-center">LB plate</figcaption>
                 </figure>
@@ -133,7 +127,7 @@
                 colonies with IPTG, and therefore the bluish-purple colonies once again indicated that the T7/lacO
                 promoter was leaky.
             </p>
-            <h3 class="pt-4">SDM Induction Assay</h3>
+            <h3 class="mt-4">SDM Induction Assay</h3>
             <p>
                 We created cultures of two blue colonies and one white colony, and ran an induction assay on the
                 cultures. We pelleted the cultures and noted that all three turned noticeably more blue once induced.
@@ -141,7 +135,7 @@
             <figure class="py-3">
                 <div class="d-flex justify-content-center align-items-start gap-4 flex-wrap mb-3">
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure5-1-3pellets1.avif"
-                        alt=" Two 1.5 ml tubes, green capped, with pellets at the bottom. Both pellets are light blue, left pellet is slightly darker. Image labeled 1.3."
+                        alt="Two 1.5 ml tubes, green capped, with pellets at the bottom. Both pellets are light blue, left pellet is slightly darker. Image labeled 1.3."
                         class="rounded" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure6-1-2pellets1.avif"
                         alt="Two 1.5 ml tubes, green capped, with pellets at the bottom. Both pellets are dark blue, in almost equal intensities. Image labeled 1.2."
@@ -162,7 +156,7 @@
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto w-100"
                     src="https://static.igem.wiki/teams/6080/wiki/project/results/figure8-highres-snapgene-lightv.avif"
-                    alt="A black screen with a double stranded DNA sequence at the top, and three single stranded DNA sequences at the bottom. The middle DNA sequence at the bottom has a red rectangle with three dashed lines." />
+                    alt="A white background with a double stranded DNA sequence at the top, and three single stranded DNA sequences at the bottom. The middle DNA sequence at the bottom has a red rectangle with three dashed lines." />
                 <figcaption class="figure-caption text-center mt-2 px-md-5">
                     Above is a section of the sequencing results in SnapGene. The sequence labeled 5Y8JZT is colony 1.2
                     and MMJLCN is colony 1.3. In red is the location of the unintentional start codon before amilCP's
@@ -173,6 +167,112 @@
             <p>
                 Colony 1.3 was most likely white because the frameshift ruined the amilCP chromoprotein gene, though it
                 is puzzling that the culture still turned blue when induced.
+            </p>
+        </section>
+
+        <section id="cadbap" class="mb-5">
+            <h2 class="pb-5">pET_cadC_cadBAp_amilCP Characterization</h2>
+            <hr />
+            <h3>Verification of Transformants</h3>
+            <p>
+                To fix the leaky promoter and terminator issues in our pET_cadC_amilCP construct, we designed pET_cadC_cadBAp_amilCP. The plasmid had three major changes:
+            </p>
+            <ol>
+                <li>
+                    We changed the T7 lac promoter to SLP2018-2-1208, a weaker promoter, and paired it with a strong RBS, in hopes of facilitating medium cadC expression, while preventing readthrough of amilCP (Hossain et al. 2020).
+                </li>
+                <li>
+                    We added the H-NS silencer regions to the CadBA promoter, ensuring there is no chromoprotein expression without CadC present.
+                </li>
+                <li>
+                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator with 91% to 98% termination efficiency (Calvopiña-Chavez et al., 2022).
+                </li>
+            </ol>
+            <p>
+                We transformed pET_cadC_cadBA_amilCP into <em>E. coli</em>.
+            </p>
+            <figure class="pb-2">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-1transformation.avif" alt="Two gloved hands, holding two plates. Left plate is labeled LB/Kan and has sparse white colonies. Right plate is labeled LB and has a smear of colonies." class="img-fluid rounded d-block mx-auto">
+            </figure>
+            <p>
+                The plate without kanamycin shows a smear of colonies, while the LB/Kan plate has distinct, sparse colonies, indicating we had successfully selected for the bacteria with our plasmid.
+            </p>
+            <h3 class="mt-4">Induction Assay</h3>
+            <p>
+                To verify that our transformed bacteria produced amilCP under IPTG induction, we ran an induction assay with a two-fold serial dilution of IPTG, starting at 1 mM and going to approximately 0.002 mM. We induced our transformed bacteria in LB/Kan broth.
+            </p>
+            <figure>
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-2inductionassay.avif" alt="10 tubes with liquids. Liquids are in a color gradient, left-most is dark purple, and liquid lightens out to yellow." class="img-fluid rounded d-block mx-auto">
+            </figure>
+            <p>
+                A clear color gradient from dark purple to light yellow was visible in the serial dilutions. The darkest purple was under the presence of 1 mM of IPTG, which indicated an increased production of amilCP in the presence of IPTG. This meant our construct had worked as expected with amilCP expression increasing with increased cadC activity.
+            </p>
+            <h3 class="mt-4">Cadaverine Assay</h3>
+            <p>
+                In order to verify that the presence of cadaverine inhibited cadC, we ran a cadaverine assay, checking the results at 6 hours and 24 hours. We added 0mM, 4mM, and 40mM of cadaverine into uninduced LB/Kan broth with our transformed bacteria, centrifuged and washed the pellets in PBS, and measured absorbance in a plate reader.
+            </p>
+            <p>
+                Through this assay we learned the following:
+            </p>
+            <ol>
+                <li>
+                    Cadaverine successfully inhibits cadC at high concentrations.
+                </li>
+                <li>
+                    The need for increased sensitivity in cadC and cadaverine binding within our construct.
+                </li>
+                <li>
+                    Our construct may already be pH independent without any additional mutations due to the quantity of cadC produced.
+                </li>
+            </ol>
+            <p>
+                The following images show the pelleted cultures in LB vs PBS six hours after induction.
+            </p>
+            <figure class="py-3">
+                <div class="d-flex justify-content-center align-items-start gap-4 flex-wrap mb-3">
+                    <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-3yellowandbluepellets.avif"
+                        alt="Three microcentrifuge tubes with green caps. A yellow liquid fills each tube about a fourth of the way through. Bluish pellets at the bottom of each tube, the blue color gets lighter from left to right."
+                        class="rounded" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
+                    <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-4clearandbluepellets.avif"
+                        alt="Three microcentrifuge tubes with green caps. A clear liquid fills each tube about a fourth of the way through. Bluish pellets at the bottom of each tube, the blue color gets lighter from left to right."
+                        class="rounded" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
+                </div>
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    From left to right (for both images): 0mM, 4mM, 40mM cadaverine.
+                </figcaption>
+            </figure>
+            <p>
+                Visually, the 0 mM cadaverine sample readings produce blue chromoprotein, whereas the 4 mM and 40 mM cadaverine produce little blue. Thus, six hours after induction, cadaverine inhibited cadC such that there was almost no visible chromoprotein expression.
+            </p>
+            <p>
+                At six hours and twenty-four hours after induction, we measured the absorbance of our PBS washed pellets, using a plate reader, and obtained both an endpoint/kinetic read at 588nm (the wavelength of maximum absorbance for amilCP) and a spectra read from 400nm-700nm with 10nm steps. All readings were blanked to PBS. 
+            </p>
+            <figure class="py-3">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-5sixhourgraph.avif" alt="A graph labeled ‘after 6 hours’ showing wavelengths from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue line has a slight bump before the 600 nm mark." class="img-fluid rounded d-block mx-auto">
+                <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
+                    <strong>Wavelength vs. Absorbance Graph after 6 hours</strong>. For this graph, we shifted the three spectra reads so that they share the same absorbance at 400 nm, with the 0 mM cadaverine sample as the reference. Background bacterial interference results in a sloped line across all three reads. 
+                </figcaption>
+            </figure>
+            <figure class="py-3">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-6twentyfourhourgraph.avif" alt="A graph labeled ‘after 24 hours’ showing wavelength from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue and red lines have noticeable bumps before the 600 nm mark, while the yellow line remains linear." class="img-fluid rounded d-block mx-auto">
+                <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
+                    <strong>Wavelength vs. Absorbance Graph after 24 hours</strong>. We shifted three spectra reads so that they share the same absorbance at 400 nm, with the 4 mM cadaverine sample as the reference. Background bacterial interference results in a sloped line across all three reads.
+                </figcaption>
+            </figure>
+            <p>
+                In both graphs, there was a clear bump at 588 nm for the 0mM cadaverine sample. The 4 mM cadaverine samples were flat in the 6 hours graph but had a visible bump at 24 hours. In contrast, the 40mM cadaverine samples were flat around the 588nm wavelength in both graphs, indicating that there was no significant chromoprotein expression at the time the reading was taken. In other words, a 0 mM cadaverine concentration did not inhibit cadC, a 4 mM cadaverine concentration only inhibited cadC up till six hours, but failed to do so after twenty-four hours, whereas the 40mM cadaverine concentration always inhibited cadC.
+            </p>
+            <p>
+                Spoiled meat releases around 2 mM of cadaverine, a concentration that would likely fail to inhibit the cadC produced by our construct. These results revealed that our construct would need sensitivity improvements to fully inhibit cadC and turn off chromoprotein expression in the presence of spoiled meat.
+            </p>
+            <p>
+                Additionally, we learned that our construct’s function did not depend on pH. In wild-type <em>E. Coli</em>, cadC requires a pH of 5.8 for full induction or 6.6 to activate, remaining dormant at a pH of 7.0, the pH of our LB/Kan broth (Haneburger et al., 2011). We verified the pH of our LB/Kan broth using pH strips, as shown in the following image.
+            </p>
+            <figure class="py-3">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-7phstrips.avif" alt="Two pH strips above a pH color chart. The pH color chart goes from bright red (7.7) to light orange (6.0). Both pH strips are bright red, matching color of around 7.7 to 7.3 on the pH chart." class="img-fluid rounded d-block mx-auto">
+            </figure>
+            <p>
+                Given the pH of 7.0, cadC should not have produced amilCP in our assay. However, Ude (2013)’s dissertation found that in the presence of large quantities of cadC, the cadBA promoter is activated in spite of a pH above 7.0. We used the steady-state kinetic relation and the read-through percentage of our construct’s terminators to calculate the quantity of cadC produced by our uninduced construct. Our approximation found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in native <em>E. Coli</em> (Ude, 2013). The high concentration of CadC likely gave our plasmid pH independence, but increased the quantity of cadaverine necessary to inhibit the cadC.
             </p>
         </section>
 
@@ -188,19 +288,19 @@
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto w-100"
                     src="https://static.igem.wiki/teams/6080/wiki/project/results/figure9-high-res-cadc-domain-architecture.avif"
-                    alt="A diagram depicts a grey, squiggly DNA binding domain attached to a blue, squiggly protein structure. A series of red spheres sits in the center of the blue protein, labeled cadaverine." />
+                    alt="A diagram depicts a grey, squiggly DNA binding domain attached to a blue, squiggly protein structure. A series of orange spheres sits in the center of the blue protein, labeled cadaverine." />
             </figure>
             <p>
                 To check the effectiveness of our model, we compared the results of our molecular dynamics simulations
                 against the experimental results reported in literature. We ran a molecular dynamics simulation on
                 several point mutations of CadC:
             </p>
-            <ol>
-                <li>E468D, D225A, D225N, and D471N - mutations reducing PH sensitivity.</li>
-                <li>F165A - a mutation causing lysine independence.</li>
-                <li>Q421A, T229A - a mutation causing lysine independence and reduced PH sensitivity.</li>
+            <ul>
+                <li>E468D, D225A, D225N, and D471N - mutations reducing pH sensitivity.</li>
+                <li>F165A - a mutation causing lysine independence (Tetsch, 2008).</li>
+                <li>Q421A, T229A - a mutation causing lysine independence and reduced pH sensitivity.</li>
                 <li>E447Q - reduces CadC's sensitivity to cadaverine.</li>
-            </ol>
+            </ul>
             <p>
                 For each of these mutations, we pulled CadC's binding efficiencies to cadaverine from literature, listed
                 in Figure 1, and compared them to the predicted value from molecular dynamics. Although we knew the
@@ -211,7 +311,7 @@
                 In our review, we saw that the ΔΔG values (a unit quantifying the change in binding free energy) of each
                 mutation from literature correlated with our molecular dynamics's 'distance from the binding site
                 value,' indicating relative accuracy of the model. In the graph below, the x-axis shows many different
-                mutations of CadC while the y-axis shows distance from the binding site, where a larger distance
+                mutations of cadC while the y-axis shows distance from the binding site, where a larger distance
                 indicates worse binding affinity.
             </p>
             <figure class="py-3">
@@ -231,7 +331,7 @@
                 The points in dark blue (to the right) are our stacked mutations, labeled F165A E468D, F165A D471N,
                 D471N E468D, and Triple, and are the mutations we expect to use in wetlab. All stacked mutations are
                 below 12.5x less binding affinity. This means that stacking the mutations does not reduce the binding
-                affinity between CadC and cadaverine by more than 12.5x.
+                affinity between cadC and cadaverine by more than 12.5x.
             </p>
         </section>
 
@@ -239,24 +339,40 @@
             <h2>References</h2>
             <hr />
             <p>
-                Haneburger, Ina, Georg Fritz, Nicole Jurkschat, Larissa Tetsch, Andreas Eichinger, Arne Skerra, Ulrich
-                Gerland, and Kirsten Jung. “Deactivation of the E. coli pH Stress Sensor CadC by Cadaverine.” Journal of
-                Molecular Biology 424, no. 1-2 (2012): 15-27.
-                <a class="d-block ms-5"
-                    href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a>
+                Calvopiña-Chavez, D. G., Gardner, M. A., &amp; Griffitts, J. S. (2022). Engineering efficient
+                termination of bacteriophage T7 RNA polymerase transcription. <em>G3: Genes, Genomes, Genetics,
+                12</em>(6), Article jkac070.
+                <a class="d-block ms-5" href="https://doi.org/10.1093/g3journal/jkac070">https://doi.org/10.1093/g3journal/jkac070</a>
             </p>
             <p>
-                Mairhofer, Jürgen, Alexander Wittwer, Monika Cserjan-Puschmann, and Gerald Striedner. “Preventing T7 RNA
-                Polymerase Read-Through Transcription—A Synthetic Termination Signal Capable of Improving Bioprocess
-                Stability.” ACS Synthetic Biology 4, no. 3 (2015): 265-273.
+                Haneburger, I., Eichinger, A., Skerra, A., &amp; Jung, K. (2011). New insights into the signaling
+                mechanism of the pH-responsive, membrane-integrated transcriptional activator CadC of <em>Escherichia
+                coli. Journal of Biological Chemistry, 286</em>(12), 10681–10689.
+                <a class="d-block ms-5" href="https://doi.org/10.1074/jbc.M110.196923">https://doi.org/10.1074/jbc.M110.196923</a>
+            </p>
+            <p>
+                Hossain, A., Lopez, E., Halper, S. M., Cetnar, D. P., Reis, A. C., Strickland, D., Klavins, E., &amp;
+                Salis, H. M. (2020). Automated design of thousands of nonrepetitive parts for engineering stable genetic
+                systems. <em>Nature Biotechnology, 38</em>(12), 1466–1475.
+                <a class="d-block ms-5" href="https://doi.org/10.1038/s41587-020-0584-2">https://doi.org/10.1038/s41587-020-0584-2</a>
+            </p>
+            <p>
+                Mairhofer, J., Wittwer, A., Cserjan-Puschmann, M., &amp; Striedner, G. (2015). Preventing T7 RNA
+                polymerase read-through transcription—A synthetic termination signal capable of improving bioprocess
+                stability. <em>ACS Synthetic Biology, 4</em>(3), 265–273.
                 <a class="d-block ms-5" href="https://doi.org/10.1021/sb5000115">https://doi.org/10.1021/sb5000115</a>
             </p>
             <p>
-                Tetsch, Larissa, Christiane Koller, Ina Haneburger, and Kirsten Jung. “The Membrane-Integrated
-                Transcriptional Activator CadC of Escherichia coli Senses Lysine Indirectly via the Interaction with the
-                Lysine Permease LysP.” Molecular Microbiology 67, no. 3 (2008): 570-583.
-                <a class="d-block ms-5"
-                    href="ttps://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
+                Tetsch, L., Koller, C., Haneburger, I., &amp; Jung, K. (2008). The membrane-integrated transcriptional
+                activator CadC of <em>Escherichia coli</em> senses lysine indirectly via the interaction with the lysine
+                permease LysP. <em>Molecular Microbiology, 67</em>(3), 570–583.
+                <a class="d-block ms-5" href="https://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
+            </p>
+            <p>
+                Ude, S. C. M. (2013). <em>The role of elongation factor EF-P in translation and in copy number control
+                of the transcriptional regulator CadC in Escherichia coli</em> [Doctoral dissertation,
+                Ludwig-Maximilians-Universität München]. Electronic Theses and Dissertations of LMU Munich.
+                <a class="d-block ms-5" href="https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf">https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf</a>
             </p>
         </section>
     </main>
