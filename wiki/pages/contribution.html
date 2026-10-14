@@ -30,7 +30,8 @@
                     Addition of new parts to the iGEM registry, documenting experimentation for future iGEM teams.
                 </li>
                 <li>
-                    Valuable insight on a potential leaky terminator and cell overburdening on cadC based biosensors.
+                    A basis for a cadaverine biosensor with advice on methods to increase sensitivity for future iGEM
+                    teams and researchers.
                 </li>
                 <li>
                     An open source chromoprotein expression image processing model that converts a photo to a predicted
@@ -49,26 +50,51 @@
             <h2>Parts</h2>
             <hr />
             <p>
-                We created two composite parts to support the creation of our cadaverine biosensor:
+                We designed and characterized two composite parts, and we designed three additional composite parts to
+                support the creation of our cadaverine biosensor:
             </p>
             <ol>
                 <li>
-                    pET-28a(+)_amilCP, our chromoprotein control, containing the amilCP gene under the T7-lacO
-                    promoter.
+                    pET-28a(+)_amilCP SDM: a chromoprotein control, containing the amilCP gene under the T7-lacO
+                    promoter. After an induction assay failed to produce any visible chromoprotein, we discovered our
+                    original design had a frameshift, which we fixed using site-directed mutagenesis.
                 </li>
                 <li>
-                    pET-28a(+)_cadC_CI_amilCP containing our entire cadaverine pathway with cadC under the T7-lacO
-                    promoter.
+                    pET_cadC_cadBAp_amilCP: a part containing cadC under a SLP2018-2-1208 promoter, amilCP under a cadBA
+                    promoter with HNS silencer regions, and a T7hyb1 terminator, a T7 terminator optimized to prevent
+                    readthrough.
+                </li>
+                <li>
+                    pET_cadBAp_CI_mRFP_cadC_CIp_amilCP: a part similar to pET_cadC_cadBAp_amilCP, but with the CI
+                    repressor and an mRFP chromoprotein under the same promoter. Unlike pET-28a(+)_cadC_CI_amilCP, the
+                    CI repressor is before the cadC to avoid accidental readthrough.
+                </li>
+                <li>
+                    A dual-part system with pET_cadBAp_CI_mRFP_Kan and pTwist_cadC_CIp_amilCP_Amp. These parts split
+                    pET_cadBAp_CI_mRFP_cadC_CIp_amilCP into two plasmids with different backbones.
                 </li>
             </ol>
             <p>
-                Both plasmids possess the kanamycin resistance gene. Conducting an induction assay on pET-28a(+)_amilCP
-                led to the discovery of a frameshift issue within our plasmid. The induction assay on
-                pET-28a(+)_cadC_CI_amilCP resulted in a mix of white and blue colonies. We learned after discussing with
-                experts and mentors that our cadC had not been expressed due to the frameshift issue, and our T7
-                terminator was likely leaky, causing the scattered blue chromoprotein expression. In the future,
-                researchers and iGEM teams can use our design for a cadaverine biosensor while being mindful of
-                potential modifications to reduce chances of leaky terminators and reduce cellular stress.
+                We successfully transformed the first two plasmids in E. coli BL21(DE3), confirmed through colony
+                sequencing. We ran an induction assay on pET-28a(+)_amilCP to ensure our plasmid expressed the
+                chromoprotein under IPTG induction and to verify that the chromoprotein was visible to the naked eye.
+                Our construct can be used by other teams as a control for any experiment or biosensor with an amilCP
+                chromoprotein readout.
+            </p>
+            <p>
+                We also designed and characterized pET_cadC_cadBAp_amilCP. We ran an induction assay with a two-fold
+                serial dilution of IPTG, resulting in a clear chromoprotein gradient that verified our plasmid had
+                successfully expressed cadC and in turn expressed amilCP under IPTG induction. We also conducted a
+                cadaverine concentration assay, and found lower amilCP expression at higher concentrations of
+                cadaverine, verifying that the quantity of cadC expressed was fully inhibited by a 40 mM cadaverine
+                concentration. In the future, researchers and iGEM teams can build upon our cadaverine biosensor design
+                and improve it by increasing sensitivity through cadC mutations (increasing cadC’s binding affinity to
+                cadaverine) or through synthetic promoters (increasing amilCP production).
+            </p>
+            <p>
+                We also designed pET_cadBAp_CI_mRFP_cadC_CIp_amilCP and a dual-part system that splits the
+                aforementioned plasmid in two. While we did not have the time to characterize these plasmids, teams can
+                utilize these plasmids as a basis for future experimentation.
             </p>
         </section>
 
