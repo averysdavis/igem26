@@ -12,7 +12,7 @@
                 <a class="nav-link" href="#petcharacterization">pET_<wbr>cadC_<wbr>amilCP Characterization</a>
                 <a class="nav-link" href="#pet28acharacterization">pET_<wbr>28a(+)_<wbr>amilCP Characterization</a>
                 <a class="nav-link" href="#cadbap">pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP Characterization</a>
-                <a class="nav-link" href="#drylab">Drylab: Molecular Dynamics</a>
+                <a class="nav-link" href="#drylab">Drylab</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
@@ -21,16 +21,25 @@
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav">
         <section class="mb-5">
             <p>
-                We have partially characterized pET_cadC_amilCP and discovered challenges in overburdening the cell, a leaky T7 terminator, a leaky cadBA promoter, and frameshift issues. We also partially characterized pET_28a(+)_amilCP and discovered a leaky T7/lacO promoter. Additionally, we characterized pET_cadC_cadBAp_amilCP, verifying that cadaverine inhibited cadC, revealing the necessity of CadC sensitivity mutations, and showing that our construct may already be pH independent. We used molecular dynamics to model the binding of mutated cadC to cadaverine, showing that stacked mutations do not significantly reduce binding activity. Finally, we evaluated the accuracy of our chromoprotein image processing model, validating its capability to accurately calculate absorbance from images despite camera noise, JPEG compression, and lens vignetting.
+                We have partially characterized pET_cadC_amilCP and discovered challenges in overburdening the cell, a
+                leaky T7 terminator, a leaky cadBA promoter, and frameshift issues. We also partially characterized
+                pET_28a(+)_amilCP and discovered a leaky T7/lacO promoter. Additionally, we characterized
+                pET_cadC_cadBAp_amilCP, verifying that cadaverine inhibited cadC, revealing the necessity of CadC
+                sensitivity mutations, and showing that our construct may already be pH independent. We used molecular
+                dynamics to model the binding of mutated cadC to cadaverine, showing that stacked mutations do not
+                significantly reduce binding activity. Finally, we evaluated the accuracy of our chromoprotein image
+                processing model, validating its capability to accurately calculate absorbance from images despite
+                camera noise, JPEG compression, and lens vignetting.
             </p>
         </section>
 
         <section id="petcharacterization" class="mb-5">
-            <h2 class="pb-4">pET_cadC_amilCP Characterization</h2>
+            <h2>pET_cadC_amilCP Characterization</h2>
             <hr />
             <h3>Verification of Transformants</h3>
             <p>
-                We performed chemical transformation of <em>E. coli</em> with our plasmid pET_cadC_amilCP containing a kanamycin
+                We performed chemical transformation of <em>E. coli</em> with our plasmid pET_cadC_amilCP containing a
+                kanamycin
                 resistance gene. We plated the bacteria onto LB/kanamycin (LB/Kan) plates to select for solely the
                 transformed bacteria.
             </p>
@@ -38,7 +47,8 @@
                 <img class="img-fluid rounded d-block mx-auto"
                     src="https://static.igem.wiki/teams/6080/wiki/project/results/figure-1-transformants.avif"
                     alt="Four plates, in 2 x 2 grid. Top plates labeled LB/Kan, bottom labeled LB. Left plates labeled pET_cadC_amilCP, right plates do not have that label. Dotted sparse white colonies (top left), clear (top right), smear (bottom left), slightly less concentrated smear (bottom right)." />
-                <figcaption class="figure-caption text-center mt-2 px-md-5">pET_cadC_amilCP on LB/Kan plate (top left), pET_cadC_amilCP on LB plate (bottom left), no
+                <figcaption class="figure-caption text-center mt-2 px-md-5">pET_cadC_amilCP on LB/Kan plate (top left),
+                    pET_cadC_amilCP on LB plate (bottom left), no
                     plasmid on LB/Kan (top right), no plasmid on LB (bottom right)
                     The LB/Kan plate plated with plasmid[-] controls had no colonies, while LB with plasmid[-] controls
                     showed a smear of colonies, indicating that our kanamycin functions.
@@ -71,11 +81,14 @@
                 </figcaption>
             </figure>
             <p>
-                While our noninduced bacteria showed no blue color as expected, both induced bacteria were blue, indicating three discoveries.
+                While our noninduced bacteria showed no blue color as expected, both induced bacteria were blue,
+                indicating three discoveries.
             </p>
             <ol>
                 <li>
-                    We realized that our T7 terminator was leaky. Based on literature the T7 terminator allows a 15-30% read through, meaning our amilCP gene was still produced despite the lack of CadC production due to the frameshift (Mairhofer et al., 2015).
+                    We realized that our T7 terminator was leaky. Based on literature the T7 terminator allows a 15-30%
+                    read through, meaning our amilCP gene was still produced despite the lack of CadC production due to
+                    the frameshift (Mairhofer et al., 2015).
                 </li>
                 <li>After sequencing the colonies, our Plasmidsaurus results revealed that there was a less than 2%
                     chance of accidental homologous recombination that removed the section of the plasmid between
@@ -94,7 +107,7 @@
         </section>
 
         <section id="pet28acharacterization" class="mb-5">
-            <h2 class="pb-4">pET_28a(+)_amilCP Characterization</h2>
+            <h2>pET_28a(+)_amilCP Characterization</h2>
             <hr />
             <h3>SDM Verification of Transformation</h3>
             <p>
@@ -109,13 +122,15 @@
                 <figure class="figure mb-0">
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure3-scarypurplecolonies.avif"
                         alt="Single plate labeled LB/Kan, pET_28a(+)_amilCP KLD cleanup, large circular purple colonies, and a few yellowish white colonies."
-                        class="figure-img rounded d-block mx-auto" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
+                        class="figure-img rounded d-block mx-auto"
+                        style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
                     <figcaption class="figure-caption text-center">LB/Kan plate</figcaption>
                 </figure>
                 <figure class="figure mb-0">
                     <img src="https://static.igem.wiki/teams/6080/wiki/project/results/figure4-aclearplate.avif"
                         alt="A gloved hand holding a single plate labeled LB, pET_28a(+)_amilCP KLD cleanup, plate looks almost clear, however, when zoomed in a layer of yellowish-whiteness is visible on the plate."
-                        class="figure-img rounded d-block mx-auto" style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
+                        class="figure-img rounded d-block mx-auto"
+                        style="height: 350px; width: auto; max-width: 100%; object-fit: contain" />
                     <figcaption class="figure-caption text-center">LB plate</figcaption>
                 </figure>
             </div>
@@ -171,45 +186,63 @@
         </section>
 
         <section id="cadbap" class="mb-5">
-            <h2 class="pb-5">pET_cadC_cadBAp_amilCP Characterization</h2>
+            <h2>pET_cadC_cadBAp_amilCP Characterization</h2>
             <hr />
             <h3>Verification of Transformants</h3>
             <p>
-                To fix the leaky promoter and terminator issues in our pET_cadC_amilCP construct, we designed pET_cadC_cadBAp_amilCP. The plasmid had three major changes:
+                To fix the leaky promoter and terminator issues in our pET_cadC_amilCP construct, we designed
+                pET_cadC_cadBAp_amilCP. The plasmid had three major changes:
             </p>
             <ol>
                 <li>
-                    We changed the T7 lac promoter to SLP2018-2-1208, a weaker promoter, and paired it with a strong RBS, in hopes of facilitating medium cadC expression, while preventing readthrough of amilCP (Hossain et al. 2020).
+                    We changed the T7 lac promoter to SLP2018-2-1208, a weaker promoter, and paired it with a strong
+                    RBS, in hopes of facilitating medium cadC expression, while preventing readthrough of amilCP
+                    (Hossain et al. 2022).
                 </li>
                 <li>
-                    We added the H-NS silencer regions to the CadBA promoter, ensuring there is no chromoprotein expression without CadC present.
+                    We added the H-NS silencer regions to the CadBA promoter, ensuring there is no chromoprotein
+                    expression without CadC present.
                 </li>
                 <li>
-                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator with 91% to 98% termination efficiency (Calvopiña-Chavez et al., 2022).
+                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator with 91% to 98%
+                    termination efficiency (Calvopiña-Chavez et al., 2022).
                 </li>
             </ol>
             <p>
                 We transformed pET_cadC_cadBA_amilCP into <em>E. coli</em>.
             </p>
             <figure class="pb-2">
-                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-1transformation.avif" alt="Two gloved hands, holding two plates. Left plate is labeled LB/Kan and has sparse white colonies. Right plate is labeled LB and has a smear of colonies." class="img-fluid rounded d-block mx-auto">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-1transformation.avif"
+                    alt="Two gloved hands, holding two plates. Left plate is labeled LB/Kan and has sparse white colonies. Right plate is labeled LB and has a smear of colonies."
+                    class="img-fluid rounded d-block mx-auto">
             </figure>
             <p>
-                The plate without kanamycin shows a smear of colonies, while the LB/Kan plate has distinct, sparse colonies, indicating we had successfully selected for the bacteria with our plasmid.
+                The plate without kanamycin shows a smear of colonies, while the LB/Kan plate has distinct, sparse
+                colonies, indicating we had successfully selected for the bacteria with our plasmid.
             </p>
             <h3 class="mt-4">Induction Assay</h3>
             <p>
-                To verify that our transformed bacteria produced amilCP under IPTG induction, we ran an induction assay with a two-fold serial dilution of IPTG, starting at 1 mM and going to approximately 0.002 mM. We induced our transformed bacteria in LB/Kan broth.
+                To verify that our transformed bacteria produced amilCP under IPTG induction, we ran an induction assay
+                with a two-fold serial dilution of IPTG, starting at 1 mM and going to approximately 0.002 mM. We
+                induced our transformed bacteria in LB/Kan broth.
             </p>
             <figure>
-                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-2inductionassay.avif" alt="10 tubes with liquids. Liquids are in a color gradient, left-most is dark purple, and liquid lightens out to yellow." class="img-fluid rounded d-block mx-auto">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-2inductionassay.avif"
+                    alt="10 tubes with liquids. Liquids are in a color gradient, left-most is dark purple, and liquid lightens out to yellow."
+                    class="img-fluid rounded d-block mx-auto">
             </figure>
             <p>
-                A clear color gradient from dark purple to light yellow was visible in the serial dilutions. The darkest purple was under the presence of 1 mM of IPTG, which indicated an increased production of amilCP in the presence of IPTG. This meant our construct had worked as expected with amilCP expression increasing with increased cadC activity.
+                A clear color gradient from dark purple to light yellow was visible in the serial dilutions. The darkest
+                purple was under the presence of 1 mM of IPTG, which indicated an increased production of amilCP in the
+                presence of IPTG. This meant our construct had worked as expected with amilCP expression increasing with
+                increased cadC activity.
             </p>
             <h3 class="mt-4">Cadaverine Assay</h3>
             <p>
-                In order to verify that the presence of cadaverine inhibited cadC, we ran a cadaverine assay, checking the results at 6 hours and 24 hours. We added 0mM, 4mM, and 40mM of cadaverine into uninduced LB/Kan broth with our transformed bacteria, centrifuged and washed the pellets in PBS, and measured absorbance in a plate reader.
+                In order to verify that the presence of cadaverine inhibited cadC, we ran a cadaverine assay, checking
+                the results at 6 hours and 24 hours. We added 0mM, 4mM, and 40mM of cadaverine into uninduced LB/Kan
+                broth with our transformed bacteria, centrifuged and washed the pellets in PBS, and measured absorbance
+                in a plate reader.
             </p>
             <p>
                 Through this assay we learned the following:
@@ -222,7 +255,8 @@
                     The need for increased sensitivity in cadC and cadaverine binding within our construct.
                 </li>
                 <li>
-                    Our construct may already be pH independent without any additional mutations due to the quantity of cadC produced.
+                    Our construct may already be pH independent without any additional mutations due to the quantity of
+                    cadC produced.
                 </li>
             </ol>
             <p>
@@ -242,43 +276,77 @@
                 </figcaption>
             </figure>
             <p>
-                Visually, the 0 mM cadaverine sample readings produce blue chromoprotein, whereas the 4 mM and 40 mM cadaverine produce little blue. Thus, six hours after induction, cadaverine inhibited cadC such that there was almost no visible chromoprotein expression.
+                Visually, the 0 mM cadaverine sample readings produce blue chromoprotein, whereas the 4 mM and 40 mM
+                cadaverine produce little blue. Thus, six hours after induction, cadaverine inhibited cadC such that
+                there was almost no visible chromoprotein expression.
             </p>
             <p>
-                At six hours and twenty-four hours after induction, we measured the absorbance of our PBS washed pellets, using a plate reader, and obtained both an endpoint/kinetic read at 588nm (the wavelength of maximum absorbance for amilCP) and a spectra read from 400nm-700nm with 10nm steps. All readings were blanked to PBS. 
+                At six hours and twenty-four hours after induction, we measured the absorbance of our PBS washed
+                pellets, using a plate reader, and obtained both an endpoint/kinetic read at 588nm (the wavelength of
+                maximum absorbance for amilCP) and a spectra read from 400nm-700nm with 10nm steps. All readings were
+                blanked to PBS.
             </p>
             <figure class="py-3">
-                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-5sixhourgraph.avif" alt="A graph labeled ‘after 6 hours’ showing wavelengths from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue line has a slight bump before the 600 nm mark." class="img-fluid rounded d-block mx-auto">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-5sixhourgraph.avif"
+                    alt="A graph labeled ‘after 6 hours’ showing wavelengths from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue line has a slight bump before the 600 nm mark."
+                    class="img-fluid rounded d-block mx-auto">
                 <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
-                    <strong>Wavelength vs. Absorbance Graph after 6 hours</strong>. For this graph, we shifted the three spectra reads so that they share the same absorbance at 400 nm, with the 0 mM cadaverine sample as the reference. Background bacterial interference results in a sloped line across all three reads. 
+                    <strong>Wavelength vs. Absorbance Graph after 6 hours</strong>. For this graph, we shifted the three
+                    spectra reads so that they share the same absorbance at 400 nm, with the 0 mM cadaverine sample as
+                    the reference. Background bacterial interference results in a sloped line across all three reads.
                 </figcaption>
             </figure>
             <figure class="py-3">
-                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-6twentyfourhourgraph.avif" alt="A graph labeled ‘after 24 hours’ showing wavelength from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue and red lines have noticeable bumps before the 600 nm mark, while the yellow line remains linear." class="img-fluid rounded d-block mx-auto">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-6twentyfourhourgraph.avif"
+                    alt="A graph labeled 'after 24 hours' showing wavelength from 400-700nm on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, are sloped downward. The blue and red lines have noticeable bumps before the 600 nm mark, while the yellow line remains linear."
+                    class="img-fluid rounded d-block mx-auto">
                 <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
-                    <strong>Wavelength vs. Absorbance Graph after 24 hours</strong>. We shifted three spectra reads so that they share the same absorbance at 400 nm, with the 4 mM cadaverine sample as the reference. Background bacterial interference results in a sloped line across all three reads.
+                    <strong>Wavelength vs. Absorbance Graph after 24 hours</strong>. We shifted three spectra reads so
+                    that they share the same absorbance at 400 nm, with the 4 mM cadaverine sample as the reference.
+                    Background bacterial interference results in a sloped line across all three reads.
                 </figcaption>
             </figure>
             <p>
-                In both graphs, there was a clear bump at 588 nm for the 0mM cadaverine sample. The 4 mM cadaverine samples were flat in the 6 hours graph but had a visible bump at 24 hours. In contrast, the 40mM cadaverine samples were flat around the 588nm wavelength in both graphs, indicating that there was no significant chromoprotein expression at the time the reading was taken. In other words, a 0 mM cadaverine concentration did not inhibit cadC, a 4 mM cadaverine concentration only inhibited cadC up till six hours, but failed to do so after twenty-four hours, whereas the 40mM cadaverine concentration always inhibited cadC.
+                In both graphs, there was a clear bump at 588 nm for the 0mM cadaverine sample. The 4 mM cadaverine
+                samples were flat in the 6 hours graph but had a visible bump at 24 hours. In contrast, the 40mM
+                cadaverine samples were flat around the 588nm wavelength in both graphs, indicating that there was no
+                significant chromoprotein expression at the time the reading was taken. In other words, a 0 mM
+                cadaverine concentration did not inhibit cadC, a 4 mM cadaverine concentration only inhibited cadC up
+                till six hours, but failed to do so after twenty-four hours, whereas the 40mM cadaverine concentration
+                always inhibited cadC.
             </p>
             <p>
-                Spoiled meat releases around 2 mM of cadaverine, a concentration that would likely fail to inhibit the cadC produced by our construct. These results revealed that our construct would need sensitivity improvements to fully inhibit cadC and turn off chromoprotein expression in the presence of spoiled meat.
+                Spoiled meat releases around 2 mM of cadaverine, a concentration that would likely fail to inhibit the
+                cadC produced by our construct. These results revealed that our construct would need sensitivity
+                improvements to fully inhibit cadC and turn off chromoprotein expression in the presence of spoiled
+                meat.
             </p>
             <p>
-                Additionally, we learned that our construct’s function did not depend on pH. In wild-type <em>E. Coli</em>, cadC requires a pH of 5.8 for full induction or 6.6 to activate, remaining dormant at a pH of 7.0, the pH of our LB/Kan broth (Haneburger et al., 2011). We verified the pH of our LB/Kan broth using pH strips, as shown in the following image.
+                Additionally, we learned that our construct’s function did not depend on pH. In wild-type <em>E.
+                    Coli</em>, cadC requires a pH of 5.8 for full induction or 6.6 to activate, remaining dormant at a
+                pH of 7.0, the pH of our LB/Kan broth (Haneburger et al., 2011). We verified the pH of our LB/Kan broth
+                using pH strips, as shown in the following image.
             </p>
             <figure class="py-3">
-                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-7phstrips.avif" alt="Two pH strips above a pH color chart. The pH color chart goes from bright red (7.7) to light orange (6.0). Both pH strips are bright red, matching color of around 7.7 to 7.3 on the pH chart." class="img-fluid rounded d-block mx-auto">
+                <img src="https://static.igem.wiki/teams/6080/wiki/project/results/cadbap/figure2-7phstrips.avif"
+                    alt="Two pH strips above a pH color chart. The pH color chart goes from bright red (7.7) to light orange (6.0). Both pH strips are bright red, matching color of around 7.7 to 7.3 on the pH chart."
+                    class="img-fluid rounded d-block mx-auto">
             </figure>
             <p>
-                Given the pH of 7.0, cadC should not have produced amilCP in our assay. However, Ude (2013)’s dissertation found that in the presence of large quantities of cadC, the cadBA promoter is activated in spite of a pH above 7.0. We used the steady-state kinetic relation and the read-through percentage of our construct’s terminators to calculate the quantity of cadC produced by our uninduced construct. Our approximation found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in native <em>E. Coli</em> (Ude, 2013). The high concentration of CadC likely gave our plasmid pH independence, but increased the quantity of cadaverine necessary to inhibit the cadC.
+                Given the pH of 7.0, cadC should not have produced amilCP in our assay. However, Ude (2013)’s
+                dissertation found that in the presence of large quantities of cadC, the cadBA promoter is activated in
+                spite of a pH above 7.0. We used the steady-state kinetic relation and the read-through percentage of
+                our construct’s terminators to calculate the quantity of cadC produced by our uninduced construct. Our
+                approximation found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in
+                native <em>E. Coli</em> (Ude, 2013). The high concentration of CadC likely gave our plasmid pH
+                independence, but increased the quantity of cadaverine necessary to inhibit the cadC.
             </p>
         </section>
 
         <section id="drylab" class="mb-5">
-            <h2 class="pb-4">Drylab: Molecular Dynamics</h2>
+            <h2>Drylab</h2>
             <hr />
+            <h3>Molecular Dynamics</h3>
             <p>
                 We ran a molecular dynamics simulation of protein-ligand interactions to determine whether our point
                 mutations on CadC would reduce binding affinity. CadC has two binding sites, and our molecular dynamic
@@ -286,14 +354,14 @@
                 In the future we plan on simulating the second binding site.
             </p>
             <figure class="py-3">
-                <img class="img-fluid rounded d-block mx-auto w-100"
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
                     src="https://static.igem.wiki/teams/6080/wiki/project/results/figure9-high-res-cadc-domain-architecture.avif"
                     alt="A diagram depicts a grey, squiggly DNA binding domain attached to a blue, squiggly protein structure. A series of orange spheres sits in the center of the blue protein, labeled cadaverine." />
             </figure>
             <p>
                 To check the effectiveness of our model, we compared the results of our molecular dynamics simulations
                 against the experimental results reported in literature. We ran a molecular dynamics simulation on
-                several point mutations of CadC:
+                several point mutations of CadC (Haneburger et al. 2012, Tetsch, 2008):
             </p>
             <ul>
                 <li>E468D, D225A, D225N, and D471N - mutations reducing pH sensitivity.</li>
@@ -333,26 +401,142 @@
                 below 12.5x less binding affinity. This means that stacking the mutations does not reduce the binding
                 affinity between cadC and cadaverine by more than 12.5x.
             </p>
+            <h3>Chromoprotein Image Processing Model</h3>
+            <p>
+                We built an open source chromoprotein image processing model that converts a smartphone photo of a
+                colorimetric readout into a predicted expiration date. The software calculates the Beer-Lambert
+                absorbance of amilCP using the colorimetric readout and a white reference image as a control, and feeds
+                the value into a four-parameter Hill equation to determine cadaverine concentration.
+            </p>
+            <p>
+                We evaluated the accuracy of our model through two tests. (1) We compared the smartphone, plate reader,
+                and Beer-Lambert ideal absorbance values to test the accuracy of the smartphone's image processing
+                model. (2) We ran the model on synthetic plate images to test the model’s capacity to deal with camera
+                noise, vignetting, and JPEG compression.
+            </p>
+            <h4>Smartphone, Plate Reader, Beer-Lambert Ideal Comparison</h4>
+            <p>
+                To evaluate the accuracy of the smartphone’s image processing model, we created a two-fold series
+                dilution of amilCP by inducing our pET-28a(+)_amilCP SDM bacteria. We measured the absorbance of amilCP
+                on a plate reader.
+            </p>
+            <p>
+                We also took a picture of the dilutions using a smartphone, isolated the green channel, and gamma
+                linearized the data to make the pixel values directly proportional to physical light intensity. From the
+                physical light intensity we inferred the Beer-Lambert absorbance of amilCP.
+            </p>
+            <p>
+                We compared the absorbance measured by the plate reader, the absorbance calculated using the smartphone
+                image processing model, and ideal Beer-Lambert absorbance based on dilution factors.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto w-100"
+                    src="https://static.igem.wiki/teams/6080/wiki/project/results/chromoproteinimageprocessing/figure3-1colorgradient.avif"
+                    alt="Eight microcentrifuge tubes arranged from left to right with progressively decreasing blue-purple color, ranging from strongly colored to nearly clear." />
+                <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
+                    <strong>Example amilCP color gradient used for image-processing calibration</strong>. A series of
+                    samples with high to low amilCP intensity was photographed under controlled conditions.
+                </figcaption>
+            </figure>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/project/results/chromoproteinimageprocessing/figure3-2hillequationgraph.avif"
+                    alt="The panel plots both instruments against relative concentration alongside an ideal Beer-Lambert line. The plate reader's line is far above the ideal Beer-Lambert line. The smartphone line nearly coincides with the Beer-Lambert line at high relative concentrations, but falls below at low relative concentrations." />
+                <figcaption class="figure-caption text-center mt-2 px-md-5 mx-lg-5">
+                    <strong>The plate reader and smartphone measured against a known two-fold dilution series.</strong>
+                </figcaption>
+            </figure>
+            <p>
+                Since we know the dilution factors, we compared how far each instrument departed from the Beer-Lambert
+                ideal. The phone was very accurate at high concentrations of amilCP, while the plate reader had
+                considerably worse accuracy (as expected due to the high absorbance). At low concentrations, the phone
+                failed to take accurate absorbance readings. Normalizing both series to the undiluted sample, the
+                smartphone deviated from the Beer-Lambert ideal by a mean of 9.6% of full signal while the plate reader
+                deviated by 22.6%.
+            </p>
+            <p>
+                Plate reader readings are unreliable at absorbances above 1, so although we compared smartphone and
+                plate reader values, and saw that they correlated at $r = 0.949$ across all 7 samples, rising to
+                $r=0.986$ across the four samples within the smartphone's working range, this was a weak test, as many
+                samples reached an absorbance above 2.
+            </p>
+            <p>
+                At higher concentrations the smartphone measurements gave consecutive ratios close to 2, like 1.88 and
+                1.85, while the plate reader did not, giving values like 1.21 and 1.26. As the samples were a known
+                two-fold series, the absorbance at each step should have halved, so the consecutive ratios indicated the
+                smartphone readings were more accurate than the plate reader.
+            </p>
+            <p>
+                Samples beyond roughly eight-fold dilution fell beneath the smartphone method’s detection threshold.
+                However, this lower detection limit does not compromise real world utility, as low cadaverine
+                concentrations simply correspond to extremely fresh meat. Our software would label samples below this
+                threshold with a maximum shelf-life threshold (e.g., “>5 days remaining”) rather than an exact numerical
+                concentration.
+            </p>
+            <h4>Synthetic Plate Images</h4>
+            <p>
+                Because real wet-lab samples introduce biological and pipetting variations that make it impossible to
+                isolate software error alone, we validated our image-processing pipeline's ability to deal with camera
+                noise, vignetting, and JPEG compression, by generating synthetic images. To generate the images we used
+                our cadaverine concentration Hill equation model with a literature placeholder for $EC_{50} = 1 \pm
+                0.11\text{ mM}$, taken from the cadaverine’s half-inhibition of CadC, with $n = 1.8$ (Haneburger et al.,
+                2012).
+            <p>$$\text{[Cadaverine]} = EC_{50} \left( \frac{A_{\text{amilCP}} - A_{\text{min}}}{A_{\text{max}} -
+                A_{\text{amilCP}}} \right)^{\frac{1}{n}}$$</p>
+            <p>
+                We ran our Hill equation on several concentrations of cadaverine to predict amilCP absorbance, converted
+                the absorbance into transmitted light, rendered the result onto a circular well on a microplate
+                background, and added camera noise, vignetting and JPEG compression, mimicking a real photograph. This
+                test was intended to see how the photographic artifacts added by the camera noise, vignetting, and JPEG
+                compression affected our results. The resulting images were handled exactly as a real photograph would
+                be, with no shortcut back to the values used to build them.
+            </p>
+            <p>
+                We used our smartphone image processing pipeline to calculate amilCP absorbance from the synthetic
+                images, and plugged the values into the Hill equation. While in our normal pipeline we would have
+                determined cadaverine concentration, we instead evaluated whether our image-processing pipeline could
+                accurately identify the curve's midpoint ($EC_{50}$) from a multi-well photograph, given the cadaverine
+                concentration.
+            </p>
+            <p>
+                With a seed of $EC_{50} = 1 mM$, the model returned an $EC_{50}$ of 0.9746 mM, a 2.5% error, with $R^2 =
+                0.9997$. In a noise-free control test without added photographic artifacts, the pipeline would return
+                the seeded value exactly. The 2.5% residual error therefore directly quantifies the information loss
+                caused purely by camera noise, lens vignetting, and JPEG compression.
+            </p>
+            <p>
+                The synthetic image testing shows that our smartphone image processing model can account for camera
+                noise, lens vignetting, and JPEG compression when it converts pixel colors to amilCP absorbance.
+            </p>
         </section>
-
         <section id="references" class="mb-5">
             <h2>References</h2>
             <hr />
             <p>
                 Calvopiña-Chavez, D. G., Gardner, M. A., &amp; Griffitts, J. S. (2022). Engineering efficient
                 termination of bacteriophage T7 RNA polymerase transcription. <em>G3: Genes, Genomes, Genetics,
-                12</em>(6), Article jkac070.
+                    12</em>(6), Article jkac070.
                 <a href="https://doi.org/10.1093/g3journal/jkac070">https://doi.org/10.1093/g3journal/jkac070</a>
             </p>
             <p>
                 Haneburger, I., Eichinger, A., Skerra, A., &amp; Jung, K. (2011). New insights into the signaling
-                mechanism of the pH-responsive, membrane-integrated transcriptional activator CadC of <em>Escherichia
-                coli. Journal of Biological Chemistry, 286</em>(12), 10681–10689.
+                mechanism of the pH-responsive, membrane-integrated transcriptional activator CadC of
+                <em>Escherichia
+                    coli. Journal of Biological Chemistry, 286</em>(12), 10681–10689.
                 <a href="https://doi.org/10.1074/jbc.M110.196923">https://doi.org/10.1074/jbc.M110.196923</a>
             </p>
             <p>
-                Hossain, A., Lopez, E., Halper, S. M., Cetnar, D. P., Reis, A. C., Strickland, D., Klavins, E., &amp;
-                Salis, H. M. (2020). Automated design of thousands of nonrepetitive parts for engineering stable genetic
+                Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., &amp;
+                Jung, K. (2012).
+                Deactivation of the <em>E. coli</em> pH stress sensor CadC by cadaverine.
+                <em>Journal of Molecular Biology, 424</em>(1–2), 15–27.
+                <a href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a>
+            </p>
+            <p>
+                Hossain, A., Lopez, E., Halper, S. M., Cetnar, D. P., Reis, A. C., Strickland, D., Klavins, E.,
+                &amp;
+                Salis, H. M. (2020). Automated design of thousands of nonrepetitive parts for engineering stable
+                genetic
                 systems. <em>Nature Biotechnology, 38</em>(12), 1466–1475.
                 <a href="https://doi.org/10.1038/s41587-020-0584-2">https://doi.org/10.1038/s41587-020-0584-2</a>
             </p>
@@ -363,18 +547,27 @@
                 <a href="https://doi.org/10.1021/sb5000115">https://doi.org/10.1021/sb5000115</a>
             </p>
             <p>
-                Tetsch, L., Koller, C., Haneburger, I., &amp; Jung, K. (2008). The membrane-integrated transcriptional
-                activator CadC of <em>Escherichia coli</em> senses lysine indirectly via the interaction with the lysine
+                Tetsch, L., Koller, C., Haneburger, I., &amp; Jung, K. (2008). The membrane-integrated
+                transcriptional
+                activator CadC of <em>Escherichia coli</em> senses lysine indirectly via the interaction with the
+                lysine
                 permease LysP. <em>Molecular Microbiology, 67</em>(3), 570–583.
-                <a href="https://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
+                <a
+                    href="https://doi.org/10.1111/j.1365-2958.2007.06070.x">https://doi.org/10.1111/j.1365-2958.2007.06070.x</a>
             </p>
             <p>
-                Ude, S. C. M. (2013). <em>The role of elongation factor EF-P in translation and in copy number control
-                of the transcriptional regulator CadC in Escherichia coli</em> [Doctoral dissertation,
-                Ludwig-Maximilians-Universität München]. Electronic Theses and Dissertations of LMU Munich. <a href="https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf">https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf</a>
+                Ude, S. C. M. (2013). <em>The role of elongation factor EF-P in translation and in copy number
+                    control
+                    of the transcriptional regulator CadC in Escherichia coli</em> [Doctoral dissertation,
+                Ludwig-Maximilians-Universität München]. Electronic Theses and Dissertations of LMU Munich. <a
+                    href="https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf">https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf</a>
             </p>
         </section>
     </main>
 </div>
 
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='javascript/mathjax-config.js')}}"></script>
+<script src="{{ url_for('static', filename='javascript/mathjax.js') }}"></script>
 {% endblock %}
