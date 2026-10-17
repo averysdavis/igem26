@@ -17,7 +17,7 @@
                 <a class="nav-link" href="#consider">Initial Considerations</a>
                 <a class="nav-link" href="#cycle1">Cycle 1: pET-28a(+) plasmids</a>
                 <a class="nav-link" href="#cycle2">Cycle 2: pET plasmid</a>
-                <a class="nav-link" href="#references">References</a>
+                <a class="nav-link" href="#cycle3">Cycle 3: Site-Directed Mutagenesis</a>
             </div>
         </nav>
     </div>
@@ -279,23 +279,145 @@
             </p>
         </section>
 
-        <section id="references" class="mb-5">
-            <h2>References</h2>
+        <section id="cycle3" class="mb-5">
+            <h2>Cycle 3: Site-directed Mutagenesis</h2>
             <hr />
+            <p><strong>Design:</strong></p>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor ac orci. Donec egestas convallis neque placerat imperdiet.
+                We used site-directed mutagenesis to fix the frameshift mutations in our plasmid. We designed primers
+                for site-directed mutagenesis to remove the premature start codon.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-design-amilcp-sdm-primers.avif"
+                    alt="A D N A sequence, grey annotations marking the R B S and amilC P gene. A red annotation marks the early start codon. Two purple boxes show how the designed primers anneal to the D N A for site-directed mutagenesis.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    The purple boxes show our primers designed to remove the early start codon in our pET-28a(+)_amilCP
+                    DNA construct.
+                </figcaption>
+            </figure>
+
+            <p><strong>Build:</strong></p>
+            <p>Site-directed mutagenesis (SDM) involves two steps:</p>
+            <ol>
+                <li>Utilizing PCR to synthesize the corrected linear DNA construct from the template DNA </li>
+                <li>Performing kinase + ligase + Dpn1 (KLD) treatment to circularize the DNA construct into a plasmid
+                    and to remove the template DNA</li>
+            </ol>
+            <p>
+                Dpn1 is a restriction enzyme that cuts methylated DNA. We obtain methylated template DNA by extracting
+                plasmid DNA from transformed bacterial cultures, as E. coli naturally contains methyltransferases.
             </p>
             <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat, in volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet,
-                tincidunt ex. Fusce et dictum ex. Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+                We utilized NEB’s site-directed mutagenesis kit, along with our designed primers, to remove the early
+                start codon from pET-28a(+)_amilCP. Our initial attempts failed, so we added checkpoints to confirm that
+                each individual step worked, including gel electrophoresis to check the length of our products and DNA
+                cleanup to remove buffers for higher transformation efficiency. We were then able to successfully remove
+                the early start codon from our plasmid. We successfully transformed our E. coli to contain the
+                pET-28a(+)_amilCP SDM plasmid, as shown below.
+            </p>
+            
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <div class="ratio ratio-1x1">
+                        <img class="img-fluid rounded w-100 h-100 object-fit-cover"
+                            src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-build-1.avif"
+                            alt="One LB/kan agar plate with blue-purple colonies.">
+                    </div>
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        pET-28a(+)_amilCP SDM successful transformants on LB/kan agar plate.
+                    </figcaption>
+                </figure>
+
+                <figure class="col-12 col-md-6 mb-0">
+                    <div class="ratio ratio-1x1">
+                        <img class="img-fluid rounded w-100 h-100 object-fit-cover"
+                            src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-build-2.avif"
+                            alt="An LB agar plate containing a film of yellow-white bacteria.">
+                    </div>
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        pET-28a(+)_amilCP SDM on an LB agar plate.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p>
+                These plates were imaged ~48 hours after the initial streaking. While not clear in the second image, the
+                plate with pET-28a(+)_amilCP SDM bacteria streaked on a LB agar plate contains a smear of bacteria. As
+                the LB/kan plate with pET-28a(+)_amilCP SDM bacteria instead shows distinct colonies, it is clear that
+                our E. coli were successfully transformed with a plasmid that has kanamycin resistance. Some of the
+                colonies on the LB/kan plate were blue, indicative of the leaky T7-lacO promoter in the plasmid backbone
+                resulting in amilCP expression even in the absence of IPTG.
+            </p>
+            <p>
+                We cultured both the blue and white colonies, and sequenced them. Culture 1.2 was grown up from a blue
+                colony, whereas culture 1.3 was grown up from a white colony. Our sequencing showed that colony 1.2
+                (blue) contained a plasmid with successful site-directed mutagenesis, while colony 1.3 (white) did not.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-build-3-snapgene-plasmidsaurus-results.avif"
+                    alt="A white background with a double stranded DNA sequence at the top, and three single stranded DNA sequences at the bottom. The middle DNA sequence at the bottom has a red rectangle with three dashed lines.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Sequencing results shown using SnapGene, where 5Y8JZT corresponds to colony 1.2 and MMJLCN
+                    corresponds to colony 1.3. Indicated in red is the unintentional start codon that site-directed
+                    mutagenesis was designed to remove.
+                </figcaption>
+            </figure>
+
+            <p><strong>Test:</strong></p>
+            <p>
+                We ran an induction assay with our pET-28a(+)_amilCP SDM cultures, where pET-28a(+)_amilCP SDM cultures
+                #1.2 and #.13 were treated with no IPTG (uninduced) and 1 mM IPTG (induced).
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-test-1-pet-28a-amilcp-sdm-induction-assay.avif"
+                    alt="Four centrifuge tubes containing bacterial pellets and L B broth, imaged against a white background. The first tube has a faintly blue bacterial pellet, the second tube contains a vivid blue bacterial pellet, and the other tubes contain white/beige bacterial pellets. ">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Left to right, pelleted cultures: #1.2 uninduced, #1.2 induced, #1.3 uninduced, #1.3 induced
+                </figcaption>
+            </figure>
+            <p>
+                Both of the pellets from the #1.3 cultures are white/beige, corroborating with our sequencing results
+                showing that culture pET-28a(+)_amilCP SDM #1.3 still contains the frameshifted plasmid with the early
+                start codon. Our uninduced #1.2 culture pellet is faintly blue, whereas our induced #1.2 culture is
+                vividly blue. This agrees with our sequencing results claiming that culture pET-28a(+)_amilCP SDM #1.3
+                contains the correctly SDM’d plasmid, and it matches with our hypothesized results. In other words, our
+                induction assay shows that the successful removal of the early start codon resulted in strong expression
+                of our chromoprotein amilCP.
+            </p>
+            <p>
+                We were able to use the pET-28a(+)_amilCP SDM #1.3 culture to perform a chromoprotein gradient, a
+                reference for our dry-lab team to utilize while building the mathematical model. We prepared induced
+                (1mM) and uninduced cultures of culture #1.3, and created a 1:2 serial dilution series to build a
+                chromoprotein gradient and its corresponding control. This allowed us to measure absorbance of varying
+                chromoprotein levels while accounting for bacterial interference with our uninduced control.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-test-2-chromoprotein-gradient.avif"
+                    alt="Fourteen tubes arranged into two rows, each tube placed next to a white reference label. The top row shows a gradient from vivid blue to completely clear, whereas the bottom row shows a gradient from beige to completely clear.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    1:2 serial dilutions of induced (top) and uninduced (bottom) cultures of E. coli containing
+                    pET-28a(+)_amilCP SDM. Concentration decreases going left to right. Each tube is photographed next
+                    to a white label to account for lighting differences when calculating absorbance.
+                </figcaption>
+            </figure>
+
+            <p><strong>Learn:</strong></p>
+            <p>
+                While our team encountered many unexpected challenges while performing site-directed mutagenesis, we
+                were ultimately able to successfully perform site-directed mutagenesis on pET-28a(+)_amilCP. This
+                demonstrates that we can utilize site-directed mutagenesis for future experiments, such as altering the
+                cadC gene to contain pH-independent, lysine-independent, or sensitivity mutations.
+            </p>
+            <p>
+                Additionally, we were able to use this culture to build a chromoprotein gradient. This allowed for our
+                dry-lab team to calibrate their mathematical model and compare predicted absorbance from images against
+                spectrophotometer readings.
             </p>
         </section>
-    </main>
 
 </div>
 
