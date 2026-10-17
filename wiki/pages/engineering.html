@@ -14,45 +14,268 @@
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
-                <a class="nav-link" href="#section1">Section 1</a>
-                <a class="nav-link" href="#section2">Section 2</a>
-                <a class="nav-link" href="#section3">Section 3</a>
+                <a class="nav-link" href="#consider">Initial Considerations</a>
+                <a class="nav-link" href="#cycle1">Cycle 1: pET-28a(+) plasmids</a>
+                <a class="nav-link" href="#cycle2">Cycle 2: pET plasmid</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav">
-        <section id="section1" class="mb-5">
-            <h2>Title of Section 1</h2>
+        <section id="consider" class="mb-5">
+            <h2>Initial Considerations</h2>
             <hr />
-            <p>Content of Section 1</p>
             <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-                nostrud exercitation ullamco laboris.
+                Our goal was to engineer an <em>E. coli</em> biosensor to produce blue chromoprotein in response to
+                cadaverine, a
+                metabolic byproduct of bacteria that accumulates in meat as it spoils. In other words, we want our
+                bioengineered <em>E. coli</em> to produce a stronger blue color as the concentration of cadaverine in
+                its
+                environment increases. To get this response, we based our pathway on cadC, a membrane protein and a
+                transcriptional regulator. Under low pH, high lysine concentrations, and low cadaverine concentrations,
+                it dimerizes and transcribes the cadBA operon.
+            </p>
+            <p>
+                Cadaverine inhibits cadC, so a pathway that placed a chromoprotein gene directly under the cadBA
+                promoter would produce less chromoprotein as cadaverine increased. As this is the opposite of our
+                desired response, we placed the CI repressor in between the two proteins in our pathway and inverted
+                this response. In our pathway, cadC activates production of the CI repressor, which in turn represses
+                the production of our chromoprotein. We chose amilCP as our colorimetric marker as it is a chromoprotein
+                with naturally strong expression that develops in under 24 hours. As cadaverine inhibits cadC, less CI
+                is produced, and expression of amilCP increases.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/initial-considerations-cadc-ci-amilcp-pathway.avif"
+                    alt="A diagram of our synthetic pathway, depicting how cadaverine controls chromoprotein expression. A promoter + lac regulator controls cad C production, activating the cad B A promoter when there is no cadaverine. The cad B A promoter drives production of the C I repressor, which inhibits the C I-repressible promoter. The C I-repressible promoter drives  amil C P expression (blue chromoprotein).">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    A diagram of our synthetic cadaverine pathway, designed such that increased concentrations of
+                    cadaverine
+                    should result in increased production of amilCP (blue chromoprotein).
+                </figcaption>
+            </figure>
+        </section>
+
+        <section id="cycle1" class="mb-5">
+            <h2>Cycle 1: pET-28a(+) plasmids</h2>
+            <hr />
+
+            <p><strong>Design:</strong></p>
+            <p>
+                We designed two plasmids with the pET-28a(+) backbone, a common Twist backbone with the kanamycin
+                resistance gene. Our first plasmid, pET-28a(+)_amilCP, was designed as a chromoprotein control to
+                confirm strong visible amilCP expression. It contains the amilCP gene under the T7-lacO promoter.
+            </p>
+            <p>
+                Our second plasmid, pET-28a(+)_cadC_CI_amilCP, contained the first design of our full cadaverine
+                pathway. This plasmid contains:
+            </p>
+            <ol>
+                <li>cadC under a T7 promoter and the lac operon</li>
+                <li>A CI repressor and LVA tag under the cadBA promoter</li>
+                <li>amilCP under a CI-repressible promoter</li>
+            </ol>
+            <p>
+                All three of these have T7 terminators at the end and the same RBS (sequence provided by our mentor,
+                Jenny Mae). Spacers between genes were arbitrarily created.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-design-1-pet-28a-amilcp.avif"
+                    alt="D N A sequence map of the chromoprotein control construct, annotations labeling promoters, ribosome binding sites, terminators, genes, and restriction enzyme site. One long burgundy stretch marks the gene amil C P.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    A map of the expression cassette for pET-28a(+)_amilCP.
+                </figcaption>
+            </figure>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-design-2-pet-28a-cadc-ci-amilcp.avif"
+                    alt="D N A sequence map of the full cadaverine pathway construct, annotations labeling promoters, ribosome binding sites, terminators, genes, and restriction enzyme site. Three long stretches mark the genes cad C, C I repressor, and amil C P.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    A map of the expression cassette for pET-28a(+)_cadC_CI_amilCP, depicting the whole cadaverine
+                    pathway
+                    with cadC, the CI repressor, and amilCP.
+                </figcaption>
+            </figure>
+
+            <p><strong>Build:</strong></p>
+            <p>
+                We ordered both plasmids from Twist. Both plasmid constructs were successfully transformed into our NEB
+                T7 express competent E. coli. The following image shows the transformation results of pET-28a(+)_amilCP.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-build-transformation-results.avif"
+                    alt="Four agar plates on a brown background, arranged in a 2 by 2 grid. Top plates are labeled L B, both with smears of bacteria, and bottom plates are labeled L B/kan. Leftmost plates are labeled plasmid, while the rightmost plates are labeled no plasmid. The bottom left plate has distinct colonies of bacteria, whereas the bottom right plate is clear of bacterial growth.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Top left: pET-28a(+)_amilCP transformants on LB plate. Top right: negative control bacteria
+                    (untransformed) on LB plate. Bottom left: pET-28a(+)_amilCP transformants on LB/kan plate. Bottom
+                    right:
+                    negative control bacteria (untransformed) on LB/kan plate.
+                </figcaption>
+            </figure>
+            <p>
+                Our LB/kan plate with negative control bacteria is clear, in comparison to the smear found on our LB
+                plate with negative control bacteria, indicating that our antibiotic kanamycin works beautifully.
+                Additionally, the LB/kan plate with pET-28a(+)_amilCP transformants contains distinct colonies,
+                indicating that our bacteria had kanamycin resistance and were successfully transformed.
+            </p>
+            <p>
+                In a similar manner, we transformed our bacteria with pET_cadC_CI_amilCP, using controls as confirmation
+                as successful transformation.
+            </p>
+
+            <p><strong>Test:</strong></p>
+            <P>
+                We induced both our pET-28a(+)_amilCP cultures and our pET-28a(+)_cadC_CI_amilCP cultures with 1mM of
+                IPTG. Given that our T7/lac promoter is notoriously strong, our induced pET-28a(+)_amilCP cultures were
+                expected to show a strong blue color. Additionally, given that our LB was not adjusted to pH 5.5, our
+                induced pET-28a(+)_cadC_CI_amilCP cultures were also expected to be blue, as cadC would not activate the
+                CI repressor gene. However, both of our induced cultures were distinctly non-blue, as evidenced by the
+                images below. To resolve this issue, we sequenced our cultures.
+            </P>
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-test-1-induced-colonies-1-v2.avif"
+                        alt="A hand holding three culture tubes, each one containing visibly cloudy, tan cultures.">
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        Results of 1mM induction of three replicate cultures with pET-28a(+)_amilCP.
+                    </figcaption>
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-test-2-induced-colonies-2-v2.avif"
+                        alt="A hand holding three culture tubes, each one containing visibly cloudy, tan cultures.">
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        Results of 1mM induction of three replicate cultures with pET-28a(+)_cadC_CI_amilCP.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <p><strong>Learn:</strong></p>
+            <p>
+                After sequencing our cultures, we discovered that our plasmid had been unintentionally designed with a
+                frameshift as a result of the insertion site and plasmid backbone that we used. As such, the gene
+                immediately after the insertion site would not be transcribed and expressed correctly.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-1-learn-pet-28a-amilcp-v1-subection.avif"
+                    alt="A subsection of our plasmid construct containing part of our R B S and chromoprotein gene, highlighting the early start codon in red. ">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Part of our plasmid construct containing portions of the RBS and amilCP gene, showing the NcoI
+                    insertion
+                    site (CCATGG) and the unintentional early start codon in red.
+                </figcaption>
+            </figure>
+            <p>
+                In our case, this meant that the amilCP gene in pET-28a(+)_amilCP and the cadC gene in the
+                pET-28a(+)_cadC_CI_amilCP would not produce the intended proteins. This explained why we saw no blue
+                cultures after inducing the pET-28a(+)_amilCP culture.
+            </p>
+            <p>
+                Since the cadC gene of pET-28a(+)_cadC_CI_amilCP was frameshifted, it meant that IPTG induction should
+                not have triggered the production of CI repressor, thus causing expression of amilCP. However, our
+                results show that there is no amilCP expression. A Claude review of our sequences revealed two possible
+                reasons: a leaky promoter and a leaky terminator. To answer this question, we built another plasmid,
+                which we then characterized in the DBTL cycle 2.
             </p>
         </section>
 
-        <section id="section2" class="mb-5">
-            <h2>Title of Section 2</h2>
+        <section id="cycle2" class="mb-5">
+            <h2>Cycle 2: pET plasmid</h2>
             <hr />
-            <p>Content of Section 2</p>
+            <p><strong>Design:</strong></p>
             <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                culpa qui officia deserunt mollit anim id est laborum.
+                For our second design cycle, we switched from the pET-28a(+) backbone to Twist’s pET_blank_Kan backbone,
+                which also contained the kanamycin resistance gene. This backbone is simpler and has an insertion site
+                without potential early start codons, which we hoped would let us avoid the frameshift that affected our
+                first plasmids.
             </p>
-        </section>
-
-        <section id="section3" class="mb-5">
-            <h2>Title of Section 3</h2>
-            <hr />
-            <p>Content of Section 3</p>
             <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                As unintended excessive production of the CI repressor seemed to be the issue afflicting our cycle 1
+                plasmids (pET-28a(+)_amilCP and pET-28a(+)_cadC_CI_amilCP), we designed a simpler version of the
+                cadaverine pathway without the CI repressor. In other words, increased cadaverine concentration would
+                result in decreased chromoprotein expression, the opposite of our intended goal but far simpler and
+                easier to troubleshoot. This plasmid, pET_cadC_amilCP, contained the following components:
+            </p>
+            <ol>
+                <li>cadC under a T7 promoter and the lac operon</li>
+                <li>amilCP under the cadBA promoter</li>
+            </ol>
+            <p>Both of these genes have T7 terminators at the end and the same RBS (sequence provided by our mentor,
+                Jenny Mae). Spacers between genes were arbitrarily created.</p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-2-design-pet-cadc-amilcp-map.avif"
+                    alt="D N A sequence map of the new construct, annotations labeling promoters, ribosome binding sites, terminators, genes, and restriction enzyme site. Two long stretches mark out cad C and amil C P.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    A map of the expression cassette for pET_cadC_amilCP.
+                </figcaption>
+            </figure>
+
+            <p><strong>Build:</strong></p>
+            <p>
+                We successfully transformed our plasmid into bacteria, as demonstrated by our controls in the image
+                below. The LB/kan plate with our negative control is completely clear, whereas the LB plate with our
+                negative control contains a field of bacteria, demonstrating that our kanamycin works. Additionally, the
+                LB/kan plate with our transformants contains distinct colonies, indicating that these colonies had
+                kanamycin resistance and were successfully transformed.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-2-build-pet-cadc-amilcp-transformants.avif"
+                    alt="Four agar plates on a black background, arranged in a 2 by 2 grid. Top plates are labeled L B/kan,  bottom plates are labeled L B and contain smears of bacteria. Leftmost plates are labeled plasmid, while the rightmost plates are labeled no plasmid. The top left plate has distinct colonies of bacteria, whereas the top right plate is clear.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Top left: pET_cadC_amilCP transformants on LB/kan plate. Top right: negative control bacteria
+                    (untransformed) on LB/kan plate. Bottom left: pET_cadC_amilCP transformants on LB plate. Bottom
+                    right: negative control bacteria (untransformed) on LB plate.
+                </figcaption>
+            </figure>
+
+            <p><strong>Test:</strong></p>
+            <p>
+                We then induced our pET_cadC_amilCP cultures with 0mM IPTG and 1mM IPTG and incubated them at 37C
+                overnight. The next day, we saw that our cultures were turbid, but not blue. However, when we
+                centrifuged our cultures, we saw a blue pellet in our induced cultures and a normal pellet in our
+                uninduced cultures. Additionally, we sent our cultures off to Plasmidsaurus to sequence.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-test-pet-cadc-amilcp-induced-uninduced.avif"
+                    alt="Two microcentrifuge tubes each containing a pellet and media. The pellet in the left tube is blue, and the pellet in the right tube is white.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Two pelleted pET_cadC_amilCP cultures, the left one induced with 1mM IPTG and the right one
+                    uninduced.
+                </figcaption>
+            </figure>
+
+            <p><strong>Learn:</strong></p>
+            <p>
+                As a result of our sequencing, we discovered that our construct had been unintentionally frameshifted in
+                a different way. This time, the insertion site ended with an AT and the first letter of our insertion
+                sequence was a G, resulting in an early start codon. As it was at the first and last bit of our plasmid
+                construct, we did not catch this error earlier. Due to this early start codon, we knew that our cadC was
+                not being expressed properly.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-learn-atg-start-codons.avif"
+                    alt="A DNA sequence with annotations marking the ribosome binding site and the gene cadC, two blue boxes circling the ATG start codons.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    The two blue boxes mark the ATG start codons, the left one showing the unintended early start codon
+                    and the right box showing the intended start codon.
+                </figcaption>
+            </figure>
+            <p>
+                Knowing our cadC is not being expressed, the fact that our pET_cadC_amilCP cultures only turned blue
+                when induced tells us that the amilCP expression could not be the result of native cadC. Additionally,
+                as the pelleted bacteria show small amounts of blue in comparison to the vivid color amilCP is notorious
+                for, indicating that there is readthrough occurring as a result of a leaky T7 terminator or a leaky
+                cadBA promoter. In cycle 3, we use site-directed mutagenesis to fix our frameshifted plasmids, and in
+                cycle 4 we build and characterize new plasmids that fix our leaky readthrough issues.
             </p>
         </section>
 
@@ -64,32 +287,21 @@
                 Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
                 eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
                 tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
+                lacus sapien, viverra sit amet pulvinar ut, tempor ac orci. Donec egestas convallis neque placerat imperdiet.
             </p>
             <p>
                 Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
-            </p>
-            <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
+                erat. Nam orci ipsum, facilisis nec erat, in volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet,
+                tincidunt ex. Fusce et dictum ex. Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
             </p>
         </section>
     </main>
+
 </div>
 
 {% endblock %}
 
 {% block extra_js %}
-{#<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
+{#
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}
