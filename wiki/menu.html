@@ -10,7 +10,7 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav ml-auto left-aligned">
+            <ul class="navbar-nav left-aligned">
                 <!-- HOME -->
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url_for('home') }}">Home</a>
@@ -23,7 +23,7 @@
                         Team
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbar-team">
-                        <li><a class="dropdown-item" href="{{ url_for('pages', page='members') }}">Members</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('pages', page='team') }}">Team</a></li>
                         <li><a class="dropdown-item" href="{{ url_for('pages', page='appreciation') }}">Appreciation</a>
                         </li>
                     </ul>

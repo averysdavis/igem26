@@ -4,11 +4,6 @@
 {% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/engineering.avif{% endblock %}
 {% block header %}Engineering{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
@@ -418,12 +413,7 @@
                 spectrophotometer readings.
             </p>
         </section>
-
+    </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#
-<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}

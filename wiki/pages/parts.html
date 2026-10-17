@@ -4,11 +4,6 @@
 {% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/parts.avif{% endblock %}
 {% block header %}Parts{% endblock %}
 
-{% block extra_css %}
-{#
-<link href="{{ url_for('static', filename = 'css/page.css') }}" rel="stylesheet">#}
-{% endblock %}
-
 {% block page_content %}
 <div class="row">
     <main class="col-12 col-md-12">
@@ -24,7 +19,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><a href="https://registry.igem.org/parts/bba-25uqffq8">BBa_25UQFFQ8</a></th>
+                        <td><a href="https://registry.igem.org/parts/bba-25uqffq8">BBa_25UQFFQ8</a></td>
                         <td>Basic part. N-terminal region of csgA, derived from Birnbaum, Daniel P et al., 2021.</td>
                     </tr>
                 </tbody>
@@ -63,9 +58,4 @@
     </main>
 </div>
 
-{% endblock %}
-
-{% block extra_js %}
-{#
-<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/page.js') }}"></script>#}
 {% endblock %}

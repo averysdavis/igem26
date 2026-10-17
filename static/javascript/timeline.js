@@ -72,6 +72,28 @@
       }
     }
 
+    // Keyboard focus can land in a card that hasn't been scrolled far enough to
+    // fade in yet, leaving the focused control invisible. Nudge the page just
+    // far enough for the normal scroll reveal to show the card fully.
+    document.addEventListener("focusin", function (event) {
+      if (disabled) return;
+      var card = event.target.closest && event.target.closest(".tl-card");
+      if (!card || progressFor(card) >= 1) return;
+      // Only keyboard focus: a mouse click shouldn't move the page.
+      try {
+        if (!event.target.matches(":focus-visible")) return;
+      } catch (e) {}
+      var viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      // Measure at full size (no paint happens before the scale is restored).
+      var currentScale = card.style.scale;
+      card.style.scale = "1";
+      var top = card.getBoundingClientRect().top;
+      card.style.scale = currentScale;
+      // A few px past the threshold absorbs sub-pixel rounding.
+      window.scrollBy({ top: top - (viewportHeight - RANGE_END) + 4, behavior: "instant" });
+      paint();
+    });
+
     applyState(reduceMotion);
 
     toggleButtons.forEach(function (btn) {
