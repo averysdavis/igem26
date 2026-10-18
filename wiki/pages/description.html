@@ -26,12 +26,12 @@
                 waste is due to reliance on static expiration dates, which can predict meat spoilage either too early or
                 too late. Moreover, in the U.S., expiration dates for poultry are not federally regulated. According to
                 ReFED, 67% of consumers throw out chicken solely based on the expiration date, regardless of whether
-                it's actually spoiled. And food waste is only one side of the problem-consuming spoiled or contaminated
+                it's actually spoiled. And food waste is only one side of the problem–consuming spoiled or contaminated
                 meat can make people sick. Nearly a third of the 1.52 million annual deaths from contaminated food stem
                 directly from meat and poultry.
             </p>
             <p>
-                To address the limitations of static expiration dates, we engineered an E. coli-based biosensor to
+                To address the limitations of static expiration dates, we engineered an <i>E. coli</i>-based biosensor to
                 detect cadaverine, a compound produced by bacteria as meat spoils, and convert its concentration into a
                 blue color signal. Because cadaverine accumulates in chicken before noticeable signs of spoilage appear,
                 our biosensor has the potential to provide a more accurate assessment of meat's freshness. We would
@@ -46,7 +46,7 @@
             <hr />
             <p>
                 Current meat consumption in the U.S. is at an all-time high, with the USDA projecting that 42.2 billion
-                points of chicken will be purchased in 2026 (Yahoo Finance, 2026). The National Chicken Council
+                pounds of chicken will be purchased in 2026 (Yahoo Finance, 2026). The National Chicken Council
                 conservatively estimates that roughly 460 million pounds of chicken are wasted every year (National
                 Chicken Council, 2024). A significant portion of this waste comes from uncertainty as to when chicken
                 will expire.
@@ -74,9 +74,29 @@
                 866 million people fall ill from contaminated food each year, and 1.52 million die. Roughly ⅓ of these
                 illnesses are caused by contaminated meat and poultry (WHO, 2024).
             </p>
-            <p>
 
-            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/project/description/food-illnesses-deaths.avif"
+                    alt="A bar chart comparing food categories by contributions to foodborne illnesses vs deaths, with meat and poultry causing 22% of illnesses but 29% of deaths."
+                    aria-describedby="food-ill-long-desc" />
+                <details>
+                    <summary>Long description</summary>
+                    <p id="food-ill-long-desc">
+                        A horizontal bar chart that shows the difference between food categories and their correlation
+                        to food poisoning and death in the United States from 1998 to 2008. The chart has two sides, one
+                        that shows each food category’s contribution to illness, and the other showing its contribution
+                        to overall deaths. Produce causes 46% of illness but 23% of deaths. Meat and poultry cause 22%
+                        of illnesses but 29% of deaths. Dairy and eggs cause 20% of illnesses and 15% of deaths.
+                        Finally, fish and shellfish cause 6.1% of illnesses and 6.4% of deaths.
+                    </p>
+                </details>
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Figure 1: Contribution of each food category to foodborne illnesses and deaths in the United
+                    States, 1998–2008 (Painter et al., 2013).
+                </figcaption>
+            </figure>
+
             <p>
                 Overall, the static expiration dates we currently use to predict meat spoilage are limited. Because they
                 are not based on the current condition of a piece of meat, consumers can either waste money by
@@ -88,30 +108,35 @@
             <h2>Our Solution</h2>
             <hr />
             <p>
-                We are engineering an E. coli-based biosensor to detect cadaverine in meat exudate. Cadaverine metabolic
+                We are engineering an <i>E. coli</i>-based biosensor to detect cadaverine in meat exudate. Cadaverine is a metabolic
                 byproduct produced by bacteria as they break down the amino acids in meat. It appears before any sensory
                 signals of spoilage and increases linearly over storage time (Balamatsia et al., 2006). The
                 concentration of cadaverine correlates (r=0.96) with bacterial count, which is often used to determine
                 meat spoilage (Wojnowski et al., 2018).
             </p>
             <p>
-                To detect cadaverine, our biosensor uses CadC, a membrane-bound transcriptional regulator native to E.
-                coli. Under low PH, high lysine concentrations, and low cadaverine concentrations, it dimerizes and
+                To detect cadaverine, our biosensor uses CadC, a membrane-bound transcriptional regulator native to
+                <i>E. coli</i>. Under low pH, high lysine concentrations, and low cadaverine concentrations, it dimerizes and
                 transcribes the cadBA operon. In our pathway, we use CadC to regulate expression of the blue
-                chromoprotein amilCP. Because cadaverine inhibits cadC, we incorporated a CI repressor into our pathway
-                to create an inverse relationship between cadC activity and amilCP expression, so increased
+                chromoprotein amilCP. Because cadaverine inhibits CadC, we incorporated a CI repressor into our pathway
+                to create an inverse relationship between CadC activity and amilCP expression, so increased
                 concentrations of cadaverine cause a stronger expression of color. When cadaverine is absent, CadC
                 activates expression of the CI repressor, which represses amilCP expression. As cadaverine
-                concentrations increase, cadC is increasingly inhibited, reducing expression of CI. Any remaining CI is
+                concentrations increase, CadC is increasingly inhibited, reducing expression of CI. Any remaining CI is
                 degraded due to the CI repressor's LVA degradation tag. This allows amilCP to be expressed, turning the
-                E. coli blue.
+                <i>E. coli</i> blue.
             </p>
-            <p>
-
-            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/project/description/cadc-ci-amilcp-pathway.avif"
+                    alt="A diagram of our synthetic pathway, depicting how cadaverine controls chromoprotein expression. A promoter + lac regulator controls cad C production, activating the cad B A promoter when there is no cadaverine. The cad B A promoter drives production of the C I repressor, which inhibits the C I-repressible promoter. The C I-repressible promoter drives amil C P expression (blue chromoprotein).">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Figure 2: A visual representation of our CadC pathway.
+                </figcaption>
+            </figure>
             <p>
                 In the future, we hope to add mutations to cadC to make our biosensor more sensitive and specific to
-                cadaverine. Currently, CadC requires low PH, high lysine concentrations, and low cadaverine
+                cadaverine. Currently, CadC requires low pH, high lysine concentrations, and low cadaverine
                 concentrations to become active. However, we want our biosensor to respond only to cadaverine. We found
                 three potential mutations to help with this: D471N, to remove pH dependence, R265C, to remove lysine
                 dependence, and E468D, to increase sensitivity to cadaverine. Together, these mutations could allow our
@@ -135,34 +160,6 @@
                 meat. We hope to reduce the issues caused by static expiration dates by providing consumers with a more
                 reliable way to evaluate chicken freshness.
             </p>
-            <p>
-                We also designed a separate pathway using putrescine, a transcriptional repressor natively present in
-                <i>E.
-                    coli</i> as part of the PUU operon, which is used to break down putrescine. In its native state,
-                PuuR sits
-                on the DNA and blocks transcription of the downstream genes. When putrescine enters the cell, it binds
-                PuuR and releases it from the DNA, allowing transcription to occur. We designed a circuit such that PuuR
-                sits on the promoter driving amilCP expression, so when putrescine is present PuuR is bound by the
-                putrescine, allowing for amilCP to be transcribed and the bacteria turn blue. Simply put: putrescine
-                releases the repressor of chromoprotein amilCP, triggering amilCP expression.
-            </p>
-            <p>
-                Our hardware design involves a biosensor built into standard food packaging for meat trays by replacing
-                the absorbent pad at the bottom. Inside the device, engineered cells are suspended in an agarose
-                hydrogel containing M9 minimal media and IPTG. A secure Janus membrane separates the hydrogel from the
-                meat so meat exudate flows into the hydrogel while preventing leakage through a dual-layer gradient
-                structure. The design is intended to align with the US EPA's TSCA Tier 1 Exemption Guidelines for
-                modified microbial organisms, with the readout shown via a transparent side tab that displays a color
-                change.
-            </p>
-            <p>
-                Ultimately, the expiration dates listed on raw chicken aren't nearly as accurate as needed, so much so
-                that 20% of the amount purchased is discarded solely because of uncertainty around the expiration. Our
-                goal was not only to provide a specific biosensor for determining with high accuracy when raw chicken is
-                expired, but also a tool that ultimately facilitates more precise prediction for when raw chicken spoils
-                in real time. Our solution therefore aims to reduce chicken waste, lessen food poisoning cases from
-                spoiled chicken, and ultimately provide a better solution to a rampant problem.
-            </p>
         </section>
 
         <section id="references" class="mb-5">
@@ -177,8 +174,10 @@
 
             <p>
                 Balamatsia, C. C., Paleologos, E. K., Kontominas, M. G., &amp; Savvaidis, I. N. (2006).
-                Correlation between microbial flora, sensory changes and biogenic amines formation in fresh chicken meat
-                stored aerobically or under modified atmosphere packaging at 4 °C: Possible role of biogenic amines as
+                Correlation between microbial flora, sensory changes and biogenic amines formation in fresh chicken
+                meat
+                stored aerobically or under modified atmosphere packaging at 4 °C: Possible role of biogenic amines
+                as
                 spoilage indicators. <i>Antonie van Leeuwenhoek, 89</i>(1), 9–17. <a
                     href="https://doi.org/10.1007/s10482-005-9003-4">https://doi.org/10.1007/s10482-005-9003-4</a>
             </p>
@@ -218,7 +217,8 @@
             </p>
 
             <p>
-                I. Fox Morone, M. (2025). <i>Buy HPLC systems, instruments for sale, new &amp; used prices | LabX.</i>
+                I. Fox Morone, M. (2025). <i>Buy HPLC systems, instruments for sale, new &amp; used prices |
+                    LabX.</i>
                 Labx.Com. <a
                     href="https://www.labx.com/categories-a/hplc-systems">https://www.labx.com/categories-a/hplc-systems</a>
             </p>
@@ -242,7 +242,8 @@
             </p>
 
             <p>
-                <i>Understanding consumer Food Waste in the U.S. and strategies to reduce it EXPLAINER 1.</i> (2025).
+                <i>Understanding consumer Food Waste in the U.S. and strategies to reduce it EXPLAINER 1.</i>
+                (2025).
                 <a
                     href="https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf">https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf</a>
             </p>
@@ -267,7 +268,8 @@
 
             <p>
                 Wojnowski, W., Płotka-Wasylka, J., Kalinowska, K., Majchrzak, T., Dymerski, T., Szweda, P.,
-                &amp; Namieśnik, J. (2018). Direct determination of cadaverine in the volatile fraction of aerobically
+                &amp; Namieśnik, J. (2018). Direct determination of cadaverine in the volatile fraction of
+                aerobically
                 stored chicken breast samples. <i>Monatshefte Fur Chemie, 149</i>(9), 1521–1525. PubMed Central.
                 <a href="https://doi.org/10.1007/s00706-018-2218-7">https://doi.org/10.1007/s00706-018-2218-7</a>
             </p>
