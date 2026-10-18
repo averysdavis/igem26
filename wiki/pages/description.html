@@ -9,78 +9,159 @@
     <div class="col-12 col-md-3 col-xxl-2 mb-5">
         <nav id="scrollspy-nav" aria-label="On this page" class="bg-light p-3 sticky-top">
             <div class="nav nav-pills flex-column">
+                <a class="nav-link" href="#abstract">Abstract</a>
                 <a class="nav-link" href="#issue">Issue</a>
-                <a class="nav-link" href="#currentsols">Current Solutions</a>
+                <a class="nav-link" href="#oursol">Our Solution</a>
                 <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
 
     <main class="col-12 col-md-9" data-bs-spy="scroll" data-bs-target="#scrollspy-nav">
+        <section id="abstract" class="mb-5">
+            <h2>Abstract</h2>
+            <hr />
+            <p>
+                In the United States alone, 460 million pounds of chicken are wasted annually. A large share of this
+                waste is due to reliance on static expiration dates, which can predict meat spoilage either too early or
+                too late. Moreover, in the U.S., expiration dates for poultry are not federally regulated. According to
+                ReFED, 67% of consumers throw out chicken solely based on the expiration date, regardless of whether
+                it's actually spoiled. And food waste is only one side of the problem-consuming spoiled or contaminated
+                meat can make people sick. Nearly a third of the 1.52 million annual deaths from contaminated food stem
+                directly from meat and poultry.
+            </p>
+            <p>
+                To address the limitations of static expiration dates, we engineered an E. coli-based biosensor to
+                detect cadaverine, a compound produced by bacteria as meat spoils, and convert its concentration into a
+                blue color signal. Because cadaverine accumulates in chicken before noticeable signs of spoilage appear,
+                our biosensor has the potential to provide a more accurate assessment of meat's freshness. We would
+                place this biosensor inside of meat packaging as a replacement for the absorbent pad beneath the
+                chicken. Additionally, we created a mathematical model that uses our biosensor's color readout to
+                predict an expiration date based on the actual condition of a piece of meat.
+            </p>
+        </section>
+
         <section id="issue" class="mb-5">
             <h2>Issue</h2>
             <hr />
             <p>
-                Current meat consumption within the U.S. is at an all time high, with the U.S. Department of Agriculture
-                (USDA) projecting that the consumption of chicken alone will reach 42.2 billion pounds purchased.
-                Coincidentally, the National Chicken Council conservatively estimates that roughly 460 million pounds of
-                chicken are wasted every year. A significant portion of the waste stems from uncertainty on the
-                expiration of chicken.
+                Current meat consumption in the U.S. is at an all-time high, with the USDA projecting that 42.2 billion
+                points of chicken will be purchased in 2026 (Yahoo Finance, 2026). The National Chicken Council
+                conservatively estimates that roughly 460 million pounds of chicken are wasted every year (National
+                Chicken Council, 2024). A significant portion of this waste comes from uncertainty as to when chicken
+                will expire.
             </p>
             <p>
-                The expiration date on a food item is not a measurement. It is a guess, made weeks before purchase, with
-                no definite information about how the package will be stored, handled, or left. There are no uniform
-                federal standards for what date labels mean. The only federally regulated date label in the US is on
-                infant formula (FDA, 2025). All other date labels, "sell by," "best if used by," and "use by," are set
-                by manufacturers as an estimate of peak quality, not safety. Most consumers are unaware, and 44% of
-                Americans mistakenly believe the federal government regulates the phrases on food date labels(ReFED,
-                2025).
+                Currently, the expiration dates on food labels are static. They are predicted before purchase and do not
+                change based on how a package is stored or handled. Furthermore, there are no federal standards for food
+                expiration date labels in the United States, contrary to many consumers' beliefs: 44% of Americans
+                mistakenly believe the federal government regulates the phrases on food date labels (ReFED, 2025). The
+                only federally regulated date labels in the U.S. are for infant formula (FDA, 2025). All other date
+                labels are set by manufacturers as estimates of quality. These labels have a wide variety of names, such
+                as “sell by,” “best if used by,” and “use by,” which can be confusing for consumers. Confusion over date
+                labels accounts for about 20% of consumer food waste (FDA, 2025).
             </p>
             <p>
-                Confusion over date labels accounts for about 20% of consumer food waste (FDA, 2025). For chicken in
-                particular, sixty-seven percent of consumers say they would throw out raw chicken based on a "sell by"
-                label regardless of how it actually looks or smells (ReFED, 2025). Such cautious consumer behavior costs
-                US households $728 per person per year in food discarded uneaten, or $2,913 for a family of four (EPA,
-                2025). Additionally, the USDA estimates 30% of the food supply is lost or wasted at the retail and
-                consumer level (USDA FSIS), and US consumers alone waste 35 million tons of food worth $261 billion
-                every year, generating 154 million metric tons of CO2 in the process (ReFED, 2025).
+                Meat waste is especially harmful relative to other food waste. This is because meat is one of the most
+                expensive foods to produce, requiring significantly more land, water, and energy than any other food
+                category. Meat and poultry account for 30% of the total value of all wasted food in the U.S., despite
+                being just 12% of the total weight (USDA, 2013). Globally, meat waste accounts for $100 billion in
+                losses annually (Compassion in Food Business, n.d.).
             </p>
             <p>
-                Meat sits at the expensive end of that waste. It is the most resource-intensive food to produce, and
-                globally, meat waste accounts for roughly $100 billion in lost value annually (CompassionFood). Spoiled
-                meat that does get eaten can cause illness and death. Unsafe food also costs the world $310 billion
-                annually in productivity losses and medical expenses (WHO, 2024). Even more devastatingly, an estimated
-                866 million people fall ill from contaminated food each year, and 1.52 million die, roughly ⅓ of whom
-                were contaminated by meat and poultry <a
-                    href="https://www.cdc.gov/food-safety/php/data-research/foodborne-illness-sources/index.html"
-                    >(CDC, 25)</a>. Unfortunately, children under five accounted for roughly 143,000 deaths related
-                to food poisoning in 2021 alone (WHO, 2024).
+                Another issue with static expiration dates is that they fail to account for differences in storage
+                conditions. These differences can cause some pieces of meat to spoil earlier than expected. An estimated
+                866 million people fall ill from contaminated food each year, and 1.52 million die. Roughly ⅓ of these
+                illnesses are caused by contaminated meat and poultry (WHO, 2024).
+            </p>
+            <p>
+
+            </p>
+            <p>
+                Overall, the static expiration dates we currently use to predict meat spoilage are limited. Because they
+                are not based on the current condition of a piece of meat, consumers can either waste money by
+                discarding safe food or get sick from consuming spoiled food. It's clear a solution is necessary.
             </p>
         </section>
 
-        <section id="currentsols" class="mb-5">
-            <h2>Current Solutions</h2>
+        <section id="oursol" class="mb-5">
+            <h2>Our Solution</h2>
             <hr />
             <p>
-                The United States government standard for assessing meat spoilage is Total Volatile Basic Nitrogen
-                (TVBN), a group of gaseous compounds, which measures protein breakdown products that accumulate as meat
-                rots. TVBN specifically tells you when meat is already spoiled, as TVBN is only produced once a meat
-                product is already unsafe to eat. The limits on acceptable TVBN levels themselves are contested, and
-                different countries set different thresholds for food safety regulations. Moreover, TVBN standards were
-                originally developed for fish and seafood rather than poultry, and the relationship between TVBN and
-                actual spoilage is inconsistent across different meats, packaging types, and storage conditions (Nychas
-                et al., 2021).
+                We are engineering an E. coli-based biosensor to detect cadaverine in meat exudate. Cadaverine metabolic
+                byproduct produced by bacteria as they break down the amino acids in meat. It appears before any sensory
+                signals of spoilage and increases linearly over storage time (Balamatsia et al., 2006). The
+                concentration of cadaverine correlates (r=0.96) with bacterial count, which is often used to determine
+                meat spoilage (Wojnowski et al., 2018).
             </p>
             <p>
-                In research settings, High Performance Liquid Chromatography or “HPLC” is used to determine spoilage.
-                The total cost for a full HPLC system is also incredibly expensive, costing between 15,000 and 150,000
-                dollars. <a
-                    href="https://www.labx.com/categories-a/hplc-systems"
-                    >(https://www.labx.com/categories-a/hplc-systems)</a>
-                HPLC gives a predictive readout by quantifying specific spoilage compounds over time, but the equipment
-                to run HPLC costs hundreds of thousands of dollars and requires trained operators with results reported
-                out days after sampling. Neither the TVBN or HPLC approach help a consumer come to a fast determination
-                of whether their meat is safe for consumption.
+                To detect cadaverine, our biosensor uses CadC, a membrane-bound transcriptional regulator native to E.
+                coli. Under low PH, high lysine concentrations, and low cadaverine concentrations, it dimerizes and
+                transcribes the cadBA operon. In our pathway, we use CadC to regulate expression of the blue
+                chromoprotein amilCP. Because cadaverine inhibits cadC, we incorporated a CI repressor into our pathway
+                to create an inverse relationship between cadC activity and amilCP expression, so increased
+                concentrations of cadaverine cause a stronger expression of color. When cadaverine is absent, CadC
+                activates expression of the CI repressor, which represses amilCP expression. As cadaverine
+                concentrations increase, cadC is increasingly inhibited, reducing expression of CI. Any remaining CI is
+                degraded due to the CI repressor's LVA degradation tag. This allows amilCP to be expressed, turning the
+                E. coli blue.
+            </p>
+            <p>
+
+            </p>
+            <p>
+                In the future, we hope to add mutations to cadC to make our biosensor more sensitive and specific to
+                cadaverine. Currently, CadC requires low PH, high lysine concentrations, and low cadaverine
+                concentrations to become active. However, we want our biosensor to respond only to cadaverine. We found
+                three potential mutations to help with this: D471N, to remove pH dependence, R265C, to remove lysine
+                dependence, and E468D, to increase sensitivity to cadaverine. Together, these mutations could allow our
+                biosensor to detect cadaverine at concentrations at or below the threshold associated with meat spoilage
+                and reduce interference from other factors.
+            </p>
+            <p>
+                To make our biosensor accessible for consumer use, we created a hardware design that builds our
+                biosensor into standard meat packaging. The biosensor replaces the absorbent pad at the bottom of meat
+                trays, with readout shown via a transparent side tab that displays the color change. Inside the device,
+                engineered cells are suspended in an agarose hydrogel containing M9 minimal media and IPTG. A secure
+                Janus membrane separates the hydrogel from the meat so meat exudate flows into the hydrogel while
+                preventing leakage through a dual-layer gradient structure. The design is intended to align with the US
+                EPA’s TSCA Tier 1 Exemption Guidelines for modified microbial organisms.
+            </p>
+            <p>
+                Ultimately, static expiration dates cannot reliably account for the conditions that influence when
+                individual pieces of chicken spoil. This results in both unnecessary food waste and risk of foodborne
+                illness. Our goal was not only to create a biosensor that accurately detects chicken spoilage, but also
+                to develop a system that can predict spoilage in real time based on the actual condition of a piece of
+                meat. We hope to reduce the issues caused by static expiration dates by providing consumers with a more
+                reliable way to evaluate chicken freshness.
+            </p>
+            <p>
+                We also designed a separate pathway using putrescine, a transcriptional repressor natively present in
+                <i>E.
+                    coli</i> as part of the PUU operon, which is used to break down putrescine. In its native state,
+                PuuR sits
+                on the DNA and blocks transcription of the downstream genes. When putrescine enters the cell, it binds
+                PuuR and releases it from the DNA, allowing transcription to occur. We designed a circuit such that PuuR
+                sits on the promoter driving amilCP expression, so when putrescine is present PuuR is bound by the
+                putrescine, allowing for amilCP to be transcribed and the bacteria turn blue. Simply put: putrescine
+                releases the repressor of chromoprotein amilCP, triggering amilCP expression.
+            </p>
+            <p>
+                Our hardware design involves a biosensor built into standard food packaging for meat trays by replacing
+                the absorbent pad at the bottom. Inside the device, engineered cells are suspended in an agarose
+                hydrogel containing M9 minimal media and IPTG. A secure Janus membrane separates the hydrogel from the
+                meat so meat exudate flows into the hydrogel while preventing leakage through a dual-layer gradient
+                structure. The design is intended to align with the US EPA's TSCA Tier 1 Exemption Guidelines for
+                modified microbial organisms, with the readout shown via a transparent side tab that displays a color
+                change.
+            </p>
+            <p>
+                Ultimately, the expiration dates listed on raw chicken aren't nearly as accurate as needed, so much so
+                that 20% of the amount purchased is discarded solely because of uncertainty around the expiration. Our
+                goal was not only to provide a specific biosensor for determining with high accuracy when raw chicken is
+                expired, but also a tool that ultimately facilitates more precise prediction for when raw chicken spoils
+                in real time. Our solution therefore aims to reduce chicken waste, lessen food poisoning cases from
+                spoiled chicken, and ultimately provide a better solution to a rampant problem.
             </p>
         </section>
 
@@ -88,71 +169,107 @@
             <h2>References</h2>
             <hr />
             <p>
-                National Chicken Council. (2024, February 6). <i>NCC highlights chicken industry's efforts to reduce
-                    food waste.</i> <a
-                    href="https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/"
-                    >https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/</a>
+                AGDAILY Reporters. (2026, May 19). <i>U.S. meat sales are doing the opposite of what you might
+                    expect.</i>
+                Yahoo! Finance. Yahoo Finance. <a
+                    href="https://www.agdaily.com/livestock/u-s-meat-consumption-increases-despite-rising-prices/">https://www.agdaily.com/livestock/u-s-meat-consumption-increases-despite-rising-prices/</a>
             </p>
+
             <p>
-                U.S. Food and Drug Administration. (2023). <i>How to cut food waste and maintain food safety.</i> <a
-                    href="https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety"
-                    >https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety</a>
+                Balamatsia, C. C., Paleologos, E. K., Kontominas, M. G., &amp; Savvaidis, I. N. (2006).
+                Correlation between microbial flora, sensory changes and biogenic amines formation in fresh chicken meat
+                stored aerobically or under modified atmosphere packaging at 4 °C: Possible role of biogenic amines as
+                spoilage indicators. <i>Antonie van Leeuwenhoek, 89</i>(1), 9–17. <a
+                    href="https://doi.org/10.1007/s10482-005-9003-4">https://doi.org/10.1007/s10482-005-9003-4</a>
             </p>
+
             <p>
-                ReFED. (2025). <i>Consumer perceptions of food date labels: 2025 national survey policy brief.</i> <a
-                    href="https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf"
-                    >https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf</a>
+                Bekhit, A. E.-D. A., Holman, B. W. B., Giteru, S. G., &amp; Hopkins, D. L. (2021).
+                Total volatile basic nitrogen (TVB-N) and its role in meat spoilage: A review.
+                <i>Trends in Food Science &amp; Technology, 109</i>, 280–302. <a
+                    href="https://doi.org/10.1016/j.tifs.2021.01.006">https://doi.org/10.1016/j.tifs.2021.01.006</a>
             </p>
+
             <p>
-                U.S. Environmental Protection Agency. (2025, April). <i>The cost of food waste report.</i> <a
-                    href="https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf"
-                    >https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf</a>
+                CDC. (2018, April 19). <i>Foods linked to food poisoning.</i> Centers for Disease Control and
+                Prevention.
+                <a
+                    href="https://www.cdc.gov/foodsafety/foods-linked-illness.html">https://www.cdc.gov/foodsafety/foods-linked-illness.html</a>
             </p>
+
             <p>
-                U.S. Department of Agriculture Food Safety and Inspection Service. (n.d.).
-                <i>Food product dating.</i> <a
-                    href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating"
-                    >https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating</a>
+                Center for Food Safety and Applied Nutrition. (2019).
+                <i>How to cut food waste and maintain food safety.</i> U.S. Food and Drug Administration.
+                <a
+                    href="https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety">https://www.fda.gov/food/consumers/how-cut-food-waste-and-maintain-food-safety</a>
             </p>
+
             <p>
-                ReFED. (2025). <i>Consumer food waste report 2025.</i> <a
-                    href="https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf"
-                    >https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf</a>
+                Chmiel, M., Marek, R., Hać-Szymańczuk, E., Cegiełka, A., Lech, A., Florowski, T., Pietrzak, D.,
+                Marcin, B., &amp; Świder, O. (2022). Changes in the microbiological quality and content of biogenic
+                amines in chicken fillets packed using various techniques and stored under different conditions.
+                <i>Food Microbiology, 102</i>, 103920. <a
+                    href="https://doi.org/10.1016/j.fm.2021.103920">https://doi.org/10.1016/j.fm.2021.103920</a>
             </p>
+
             <p>
-                Compassion in Food Business. (n.d.). <i>Food loss &amp; waste.</i> <a
-                    href="https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/"
-                    >https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/</a>
+                <i>Estimating the Cost of Food Waste to American Consumers.</i> (2025). <a
+                    href="https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf">https://www.epa.gov/system/files/documents/2025-04/costoffoodwastereport_508.pdf</a>
             </p>
+
             <p>
-                World Health Organization. (2024, May). <i>Food safety.</i> <a
-                    href="https://www.who.int/news-room/fact-sheets/detail/food-safety"
-                    >https://www.who.int/news-room/fact-sheets/detail/food-safety</a>
+                I. Fox Morone, M. (2025). <i>Buy HPLC systems, instruments for sale, new &amp; used prices | LabX.</i>
+                Labx.Com. <a
+                    href="https://www.labx.com/categories-a/hplc-systems">https://www.labx.com/categories-a/hplc-systems</a>
             </p>
+
             <p>
-                Nychas, G. J. E., Panagou, E. Z., &amp; Mohareb, F. (2021). Novel approaches for food safety management
-                and communication. <i>Current Opinion in Food Science, 12</i>, 13–20. <a
-                    href="https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X"
-                    >https://www.sciencedirect.com/science/article/abs/pii/S092422442100011X</a>
+                Neff, R., Hopkins Bloomberg, J., Leib, E., Khan, A., &amp; Gunders, D. (2025).
+                <i>Consumer perceptions of food date labels 2025 national survey.</i> <a
+                    href="https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf">https://refed.org/uploads/consumer-perceptions-of-food-date-labels-2025-national-survey-policy-brief.pdf</a>
             </p>
+
             <p>
-                Everts, S. (2020). Forget expiration dates: Spoilage sensors could tell you when food has actually gone
-                bad. <i>Chemical &amp; Engineering News, 98</i>(19). <a
-                    href="https://cen.acs.org/analytical-chemistry/diagnostics/Forget-expiration-dates-Spoilage-sensors/98/i19"
-                    >https://cen.acs.org/analytical-chemistry/diagnostics/Forget-expiration-dates-Spoilage-sensors/98/i19</a>
+                <i>People, planet | food loss &amp; waste.</i> (2018). Compassioninfoodbusiness.Com. <a
+                    href="https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/">https://www.compassioninfoodbusiness.com/rethinking-food/people-planet-animals/people-planet-food-loss-waste/</a>
             </p>
+
             <p>
-                Balamatsia, C. C., Patsias, A., Kontominas, M. G., &amp; Savvaidis, I. N. (2006). Possible role of
-                volatile amines as quality-indicating metabolites in modified atmosphere-packaged chicken fillets:
-                Correlation with microbiological and sensory attributes. <i>Food Microbiology, 23</i>(5), 423–430. <a
-                    href="https://link.springer.com/article/10.1007/s10482-005-9003-4"
-                    >https://link.springer.com/article/10.1007/s10482-005-9003-4</a>
+                tsuper@chickenusa.org. (2024, February 6).
+                <i>NCC highlights chicken industry’s efforts to reduce food waste.</i> National Chicken Council.
+                <a
+                    href="https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/">https://www.nationalchickencouncil.org/ncc-highlights-chicken-industrys-efforts-to-reduce-food-waste/</a>
             </p>
+
             <p>
-                Chmiel, M., Roszko, M., Szypuła, W., Florek, M., &amp; Dmytrow, I. (2022). Profile of biogenic amines in
-                chicken breast fillets packaged under various conditions. <i>Poultry Science, 101</i>(3), 101670. <a
-                    href="https://www.sciencedirect.com/science/article/pii/S0740002021001866"
-                    >https://www.sciencedirect.com/science/article/pii/S0740002021001866</a>
+                <i>Understanding consumer Food Waste in the U.S. and strategies to reduce it EXPLAINER 1.</i> (2025).
+                <a
+                    href="https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf">https://refed.org/uploads/consumer-food-waste-report-2025-final.pdf</a>
+            </p>
+
+            <p>
+                USDA. (2019, October 2). <i>Food product dating | food safety and inspection service.</i>
+                Www.Fsis.Usda.Gov. <a
+                    href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating">https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-product-dating</a>
+            </p>
+
+            <p>
+                <i>USDA ers - ers food loss data help inform the food waste discussion.</i> (n.d.).
+                Www.Ers.Usda.Gov. Retrieved October 11, 2026, from <a
+                    href="https://www.ers.usda.gov/amber-waves/2013/june/ers-food-loss-data-help-inform-the-food-waste-discussion/">https://www.ers.usda.gov/amber-waves/2013/june/ers-food-loss-data-help-inform-the-food-waste-discussion/</a>
+            </p>
+
+            <p>
+                WHO. (2024, October 4). <i>Food safety.</i> World Health Organization: WHO. Who.Int.
+                <a
+                    href="https://www.who.int/news-room/fact-sheets/detail/food-safety">https://www.who.int/news-room/fact-sheets/detail/food-safety</a>
+            </p>
+
+            <p>
+                Wojnowski, W., Płotka-Wasylka, J., Kalinowska, K., Majchrzak, T., Dymerski, T., Szweda, P.,
+                &amp; Namieśnik, J. (2018). Direct determination of cadaverine in the volatile fraction of aerobically
+                stored chicken breast samples. <i>Monatshefte Fur Chemie, 149</i>(9), 1521–1525. PubMed Central.
+                <a href="https://doi.org/10.1007/s00706-018-2218-7">https://doi.org/10.1007/s00706-018-2218-7</a>
             </p>
         </section>
     </main>
