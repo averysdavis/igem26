@@ -1,15 +1,13 @@
 {% extends "layout.html" %}
 
-{% block title %}Parts{% endblock %}
+{% block title %}Parts Library{% endblock %}
 {% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/parts.avif{% endblock %}
-{% block header %}Parts{% endblock %}
+{% block header %}Parts Library{% endblock %}
 
 {% block page_content %}
 <div class="row">
     <main class="col-12 col-md-12">
         <section class="mb-5">
-            <h2>Library</h2>
-            <hr />
             <table class="table">
                 <thead>
                     <tr>
@@ -19,41 +17,51 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><a href="https://registry.igem.org/parts/bba-25uqffq8">BBa_25UQFFQ8</a></td>
-                        <td>Basic part. N-terminal region of csgA, derived from Birnbaum, Daniel P et al., 2021.</td>
+                        <td><a href="https://registry.igem.org/parts/bba-26704ys0">BBa_26704YS0</a></td>
+                        <td>Basic part. This is the gene encoding cadC, the membrane-bound transcriptional regulator. CadC is inhibited by cadaverine. It is derived from Uniprot (P23890) and codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26renfj6">BBa_26RENFJ6</a></td>
+                        <td>Basic part. This is the gene encoding amilCP, the blue/purple chromoprotein. It is derived from <a href="https://registry.igem.org/parts/bba-k592009">BBa_K592009</a> and codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26medo4c">BBa_26MEDO4C</a></td>
+                        <td>Basic part. This is the gene encoding the CI repressor, a transcriptional repressor from bacteriophage lambda, modified by the LVA degradation tag. It is derived from <a href="https://registry.igem.org/parts/bba-c0051">BBa_C0051</a> and codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26l9ckmg">BBa_26L9CKMG</a></td>
+                        <td>Basic part. This is the gene encoding monomeric red fluorescent protein (mRFP1). It is codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26qd2qpu">BBa_26QD2QPU</a></td>
+                        <td>Basic part. This is the SLP2018-2-1208 promoter, a weak promoter, derived from Hossain et al., 2022.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-266zfote">BBa_266ZFOTE</a></td>
+                        <td>Basic part. This is the cadBA promoter, a native <i>E. coli</i> promoter that regulates transcription of the cadBA operon. It is activated by CadC. This sequence includes both CadC binding sites and all five proposed H-NS binding sites identified by Küper and Jung (2005). Binding of H-NS represses transcription under non-inducing conditions.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26wzk7ar">BBa_26WZK7AR</a></td>
+                        <td>Composite part. This is the expression cassette for our chromoprotein control, with amilCP under the control of a T7-lacO promoter. Its coding region was codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-261pztxs">BBa_261PZTXS</a></td>
+                        <td>Composite part. This is a simplified version of our cadaverine biosensor pathway, designed to detect cadaverine and produce decreasing amounts of amilCP as cadaverine concentrations increase. It was designed to be inserted into the Twist backbone pET blank KAN, and its coding regions were codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26rf609j">BBa_26RF609J</a></td>
+                        <td>Composite part. This is our full cadaverine biosensor pathway, designed to detect cadaverine and produce increasing amounts of amilCP as cadaverine concentrations increase. It was designed to be inserted into the Twist backbone pET blank KAN, and its coding regions were codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26asquiz">BBa_26ASQUIZ</a></td>
+                        <td>Composite part. This is one half of our two-plasmid system, in which we split our full cadaverine biosensor pathway (<a href="https://registry.igem.org/parts/bba-26rf609j">BBa_26RF609J</a>) across two plasmids. It contains the gene encoding the CI repressor modified with an LVA degradation tag, followed by the gene encoding mRFP to report CI repressor expression. Both genes are under the cadBA promoter, so their expressions are activated by CadC. This construct was designed to be inserted into the pTwist Amp Medium Copy plasmid backbone from Twist Bioscience, and its coding regions were codon-optimized by Twist Bioscience.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="https://registry.igem.org/parts/bba-26t6wp1h">BBa_26T6WP1H</a></td>
+                        <td>Composite part. This is the other half of our two-plasmid system, in which we split our full cadaverine biosensor pathway (<a href="https://registry.igem.org/parts/bba-26rf609j">BBa_26RF609J</a>) across two plasmids. It contains the gene encoding amilCP under a CI-repressible promoter, as well as the gene encoding CadC under the SLP2018-2-1208 promoter. It was designed to be inserted into the Twist backbone pET blank KAN, and its coding regions were codon-optimized by Twist Bioscience.</td>
                     </tr>
                 </tbody>
             </table>
-        </section>
-
-        <section id="references" class="mb-5">
-            <h2>References</h2>
-            <hr />
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam sollicitudin eu elit eget convallis.
-                Aliquam eu arcu quis nulla semper suscipit. Morbi fringilla ut orci ac vehicula. Etiam leo enim, mattis
-                eu euismod nec, interdum ac orci. Donec egestas convallis neque placerat imperdiet. Vestibulum auctor
-                tortor eget sapien pretium, sit amet consectetur urna feugiat. Proin cursus vulputate venenatis. Nulla
-                lacus sapien, viverra sit amet pulvinar ut, tempor sit amet nulla. Donec eu lectus a metus tincidunt
-                interdum. Quisque posuere commodo tristique. Phasellus viverra quam eu augue sagittis iaculis.
-            </p>
-            <p>
-                Pellentesque sodales, tortor eu finibus eleifend, velit lorem aliquam eros, quis lobortis nulla nisl nec
-                erat. Nam orci ipsum, facilisis nec erat sit amet, faucibus lobortis arcu. Curabitur venenatis pretium
-                est id maximus. Nam at felis accumsan, rutrum augue eu, imperdiet odio. Suspendisse id felis dapibus
-                enim scelerisque faucibus. Duis et turpis feugiat sem laoreet luctus. Vestibulum hendrerit justo sit
-                amet scelerisque hendrerit. Nam tempus tincidunt maximus. Sed ornare at lorem non feugiat. Nulla
-                bibendum turpis at elit luctus sollicitudin.
-            </p>
-            <p>
-                Morbi at bibendum leo. Mauris sed mauris velit. Vestibulum pulvinar, sapien sed dapibus suscipit, metus
-                nulla lacinia eros, a consectetur nunc nulla a sapien. Ut in ipsum quis risus luctus sollicitudin.
-                Suspendisse hendrerit metus at odio tincidunt, ut sodales mi vulputate. Praesent gravida tempus justo
-                non lobortis. Donec auctor porta arcu, vel rhoncus felis vulputate id. Vivamus id felis aliquam nisl
-                ullamcorper auctor. In consectetur purus sit amet tincidunt sodales. Quisque non lobortis sapien, in
-                volutpat leo. Vivamus in lacus tempor, sodales turpis sit amet, tincidunt ex. Fusce et dictum ex.
-                Praesent arcu risus, hendrerit eu finibus in, lacinia sit amet quam.
-            </p>
         </section>
     </main>
 </div>
