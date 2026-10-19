@@ -3,7 +3,7 @@
 /*Scrollspy*/
 #scrollspy-nav .nav-link {
   color: #000000 !important;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 #scrollspy-nav{
