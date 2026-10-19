@@ -13,6 +13,8 @@
                 <a class="nav-link" href="#cycle1">Cycle 1: pET-28a(+) plasmids</a>
                 <a class="nav-link" href="#cycle2">Cycle 2: pET plasmid</a>
                 <a class="nav-link" href="#cycle3">Cycle 3: Site-Directed Mutagenesis</a>
+                <a class="nav-link" href="#cycle4">Cycle 4: pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP plasmid</a>
+                <a class="nav-link" href="#references">References</a>
             </div>
         </nav>
     </div>
@@ -97,7 +99,7 @@
             <p><strong>Build:</strong></p>
             <p>
                 We ordered both plasmids from Twist. Both plasmid constructs were successfully transformed into our NEB
-                T7 express competent E. coli. The following image shows the transformation results of pET-28a(+)_amilCP.
+                T7 express competent <em>E. coli</em>. The following image shows the transformation results of pET-28a(+)_amilCP.
             </p>
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
@@ -301,17 +303,17 @@
             </ol>
             <p>
                 Dpn1 is a restriction enzyme that cuts methylated DNA. We obtain methylated template DNA by extracting
-                plasmid DNA from transformed bacterial cultures, as E. coli naturally contains methyltransferases.
+                plasmid DNA from transformed bacterial cultures, as <em>E. coli</em> naturally contains methyltransferases.
             </p>
             <p>
                 We utilized NEB’s site-directed mutagenesis kit, along with our designed primers, to remove the early
                 start codon from pET-28a(+)_amilCP. Our initial attempts failed, so we added checkpoints to confirm that
                 each individual step worked, including gel electrophoresis to check the length of our products and DNA
                 cleanup to remove buffers for higher transformation efficiency. We were then able to successfully remove
-                the early start codon from our plasmid. We successfully transformed our E. coli to contain the
+                the early start codon from our plasmid. We successfully transformed our <em>E. coli</em> to contain the
                 pET-28a(+)_amilCP SDM plasmid, as shown below.
             </p>
-            
+
             <div class="row justify-content-center align-items-start g-4 py-3">
                 <figure class="col-12 col-md-6 mb-0">
                     <div class="ratio ratio-1x1">
@@ -340,7 +342,7 @@
                 These plates were imaged ~48 hours after the initial streaking. While not clear in the second image, the
                 plate with pET-28a(+)_amilCP SDM bacteria streaked on a LB agar plate contains a smear of bacteria. As
                 the LB/kan plate with pET-28a(+)_amilCP SDM bacteria instead shows distinct colonies, it is clear that
-                our E. coli were successfully transformed with a plasmid that has kanamycin resistance. Some of the
+                our <em>E. coli</em> were successfully transformed with a plasmid that has kanamycin resistance. Some of the
                 colonies on the LB/kan plate were blue, indicative of the leaky T7-lacO promoter in the plasmid backbone
                 resulting in amilCP expression even in the absence of IPTG.
             </p>
@@ -394,7 +396,7 @@
                     src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-3-test-2-chromoprotein-gradient.avif"
                     alt="Fourteen tubes arranged into two rows, each tube placed next to a white reference label. The top row shows a gradient from vivid blue to completely clear, whereas the bottom row shows a gradient from beige to completely clear.">
                 <figcaption class="figure-caption text-center mt-2 px-md-5">
-                    1:2 serial dilutions of induced (top) and uninduced (bottom) cultures of E. coli containing
+                    1:2 serial dilutions of induced (top) and uninduced (bottom) cultures of <em>E. coli</em> containing
                     pET-28a(+)_amilCP SDM. Concentration decreases going left to right. Each tube is photographed next
                     to a white label to account for lighting differences when calculating absorbance.
                 </figcaption>
@@ -412,6 +414,384 @@
                 dry-lab team to calibrate their mathematical model and compare predicted absorbance from images against
                 spectrophotometer readings.
             </p>
+        </section>
+
+        <section id="cycle4" class="mb-5">
+            <h2>Cycle 4: pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP plasmid</h2>
+            <hr />
+
+            <p><strong>Design:</strong></p>
+            <p>
+                In tandem with conducting site-directed mutagenesis, we designed and characterized a new plasmid:
+                pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP. This plasmid was based off of pET_cadC_amilCP and fixed the leaky promoter and
+                leaky terminator. The plasmid had three major changes:
+            </p>
+            <ol>
+                <li>
+                    We changed the T7-lacO promoter to SLP2018-2-1208 promoter (Hossain et al., 2022) with a lac
+                    regulator. SLP2018-2-1208 is a weaker promoter, and we paired the SLP2018-2-1208-lacO with a strong
+                    RBS in hopes of achieving moderate cadC expression while preventing readthrough.
+                </li>
+                <li>
+                    We added the H-NS silencer regions (Kuper &amp; Jung et al., 2006) to the cadBA promoter, extending the
+                    cadBA promoter back to -500 before the transcriptional start point. We realized that our earlier
+                    version of the cadBA promoter did not contain the entirety of the H-NS silencer region, allowing for
+                    transcription even when CadC was not activated. Thus, with the addition of the H-NS silencer region,
+                    we ensure that there is no chromoprotein expression without CadC present.
+                </li>
+                <li>
+                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator with 91% to 98%
+                    termination efficiency (Calvopiña-Chavez et al., 2022). By comparison, the T7 terminator we used
+                    previously had a 62-80% termination efficiency (Calvopiña-Chavez et al., 2022).
+                </li>
+            </ol>
+            <p>
+                In this construct, IPTG induction results in cadC expression, and CadC activation (low pH, high lysine,
+                low cadaverine) activates amilCP production.
+            </p>
+
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-build-pet-cadc-cadbap-amilcp-kan-v3-insert-map.avif"
+                    alt="DNA sequence map of the construct, annotations labeling promoters, ribosome binding sites, terminators, and genes. The two long burgundy stretches mark the genes cadC and amilCP.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    A map of the expression cassette for pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP with cadC and amilCP.
+                </figcaption>
+            </figure>
+
+            <p><strong>Build:</strong></p>
+            <p>
+                We successfully transformed pET_cadC_cadBA_amilCP into <em>E. coli</em>. The plate without kanamycin shows a
+                smear of colonies, while the LB/Kan plate has distinct, sparse colonies, indicating we had successfully
+                selected for the bacteria with our plasmid.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/screenshot-2026-10-18-141621.avif"
+                    alt="Two gloved hands holding two plates. The left plate is labeled LB/kan and has sparse white colonies. The right plate is labeled LB and has a smear of colonies.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Left plate: pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP transformants on an LB/kan plate. Right plate:
+                    pET_<wbr>cadC_<wbr>cadBAp_<wbr>amilCP transformants on an LB plate.
+                </figcaption>
+            </figure>
+
+            <p><strong>Test:</strong></p>
+            <p><strong>IPTG induction assay:</strong></p>
+            <p>
+                To verify that our transformed bacteria produced CadC and amilCP under IPTG induction, we ran an
+                induction assay with a two-fold serial dilution of IPTG, starting at 1 mM and going down to
+                approximately 0.002 mM. We induced our transformed bacteria in LB/Kan.
+            </p>
+            <figure class="py-3">
+                <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
+                    src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-1-inductionassay.avif"
+                    alt="Ten tubes with liquids in a color gradient. The leftmost tube is dark purple, and the liquid gradually lightens to yellow.">
+                <figcaption class="figure-caption text-center mt-2 px-md-5">
+                    Chromoprotein gradient with a 1:2 serial dilution of IPTG, with the highest concentration being 1 mM
+                    (left) and the lowest concentration being approximately 0.002 mM (right).
+                </figcaption>
+            </figure>
+            <p>
+                A clear color gradient from dark purple to light yellow was visible in the serial dilutions. The darkest
+                purple was observed in the presence of 1 mM IPTG, which indicated an increased production of amilCP in
+                the presence of IPTG. This means our construct worked as expected, with amilCP expression increasing
+                with increased CadC activity.
+            </p>
+            <p>
+                The one oddity is that CadC should only activate under high lysine concentrations, low pH, and low
+                cadaverine concentrations. While LB broth naturally contains high amounts of lysine, the broth was not
+                buffered to have low pH, and LB naturally becomes more alkaline as bacteria grow (Kensy et al., 2009).
+                We later realized that this is due to our leaky T7-lacO promoter causing extra expression of CadC under
+                0 mM IPTG, and this additional CadC (beyond the native levels of CadC) drives pH-independent expression
+                (Ude, 2013). This is discussed in more depth below.
+            </p>
+
+            <p><strong>Cadaverine assay (compare 2 different pH values):</strong></p>
+            <p>
+                To verify that cadaverine inhibited cadC, we ran a cadaverine assay, checking the results at 6 hours
+                (discussed in the next section) and 24 hours. We added 0 mM, 4 mM, and 40 mM of cadaverine to uninduced
+                LB/Kan with our transformed bacteria. The LB/Kan was not buffered and was slightly alkaline (pH &gt; 7), as
+                measured using pH strips after incubation of 6 hours or 24 hours. Following incubation, we centrifuged
+                and washed the pellets in PBS, and measured absorbance in a plate reader. At the same time, we ran a
+                similar cadaverine assay in LB/Kan buffered to pH 5.5, checking the results after 24 hours.
+            </p>
+
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-2-1-wavelength-vs-absorbance-at-varying-levels-of-cadaverine-after-24hr-incubation-in-lb.avif"
+                        alt="A graph labeled After 24 hour Incubation in LB showing wavelength from 400–700 nanometers on the x-axis versus absorbance on the y-axis. Three slightly wobbly lines, colored blue, red, and yellow, slope downward. The blue and red lines have noticeable bumps before the 600 nanometers mark, while the yellow line remains linear.">
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-2-2-wavelength-vs-absorbance-at-varying-levels-of-cadaverine-after-24hr-incubation-in-ph-5-5-lb.avif"
+                        alt="A graph labeled After 24 hour Incubation in pH 5.5 LB, showing wavelengths from 400–700 nanometers on the x-axis and absorbance on the y-axis. Four lines slope downward, with bumps before 600 nanometers in the blue and red lines.">
+                </figure>
+            </div>
+            <p class="figure-caption text-center mt-2 px-md-5">
+                Both graphs show wavelength versus absorbance after 24 hours. The first shows cultures grown in unbuffered LB,
+                while the second shows cultures grown in LB buffered to pH 5.5.
+            </p>
+
+            <p>
+                In these graphs, all three spectra are shifted such that they share the same absorbance at 400 nm. Light
+                scattering by bacterial cells produces a substantial background signal that is strongest at shorter
+                wavelengths and gradually decreases as the wavelength increases. In both graphs, there was a prominent
+                bump at approximately 588 nm for the 0 mM and 4 mM cadaverine samples, indicating that there was chromoprotein
+                expression. In contrast, the 40 mM cadaverine samples were flat at approximately 588 nm, indicating that there was no
+                significant chromoprotein expression. This demonstrates that high cadaverine concentrations (40 mM)
+                inhibit CadC after 24 hours, resulting in little to no chromoprotein expression.
+            </p>
+            <p>
+                The similarities between the absorbance curves for the unbuffered LB cultures versus the pH-buffered LB
+                cultures indicates that our construct’s function does not depend on pH. In wild-type <em>E. coli</em>, CadC
+                requires a pH of 5.8 for maximum activation or 6.6 to start activating, remaining dormant at a pH of 7.0
+                (Haneburger et al., 2011). We utilized pH strips to verify that the unbuffered LB/Kan reached pH 7.3–7.7
+                after incubation, and that the pH-buffered LB/Kan maintained pH &lt; 6 after incubation.
+            </p>
+            <p>
+                At pH 7.0, CadC should not have caused amilCP production in our assay. However, Ude (2013)’s
+                dissertation found that in the presence of large quantities of cadC, the cadBA promoter is activated in
+                spite of a pH above 7.0. We used the steady-state kinetic relation and the read-through percentage of
+                our construct’s terminators to calculate the quantity of cadC produced by our uninduced construct. Our
+                approximation found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in
+                native <em>E. coli</em> (Ude, 2013). This excess CadC production is likely due to our leaky lac
+                repressor, which does not completely shut off expression when there is no IPTG, thus causing excess CadC
+                production in uninduced IPTG conditions. The high concentration of CadC likely gave our plasmid pH independence.
+            </p>
+
+            <p><strong>Cadaverine assay (comparing readout at 2 different time points):</strong></p>
+            <p>
+                As mentioned above, we ran a cadaverine assay, checking the results at 6 hours and 24 hours. We added
+                0 mM, 4 mM, and 40 mM of cadaverine to uninduced LB/Kan with our transformed bacteria, centrifuged and
+                washed the pellets in PBS, and measured absorbance in a plate reader.
+            </p>
+            <p>
+                The following images show the pelleted cultures in LB versus PBS six hours after induction.
+            </p>
+
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="rounded d-block mx-auto"
+                        style="height: 350px; width: auto; max-width: 100%; object-fit: contain"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-3-1-yellowandbluepellets.avif"
+                        alt="Three microcentrifuge tubes with green caps. Yellow liquid fills each tube about a fourth of the way. Bluish pellets sit at the bottom of each tube, with the blue color getting lighter from left to right.">
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        Pelleted cultures suspended in LB broth.
+                    </figcaption>
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="rounded d-block mx-auto"
+                        style="height: 350px; width: auto; max-width: 100%; object-fit: contain"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-3-2-clearandbluepellets.avif"
+                        alt="Three microcentrifuge tubes with green caps. Clear liquid fills each tube about a fourth of the way. Bluish pellets sit at the bottom of each tube, with the blue color getting lighter from left to right.">
+                    <figcaption class="figure-caption text-center mt-2 px-md-2">
+                        Pelleted cultures washed and suspended in PBS buffer.
+                    </figcaption>
+                </figure>
+            </div>
+            <p class="figure-caption text-center mt-2 px-md-5">
+                Pelleted cultures six hours after induction. The first image shows LB broth and the second shows PBS buffer.
+                In each image, samples from left to right contain 0 mM, 4 mM, and 40 mM cadaverine.
+            </p>
+
+            <p>
+                Visually, the 0 mM cadaverine samples show blue chromoprotein in the pellet, whereas the 4 mM and 40 mM
+                cadaverine samples produce little blue. Thus, six hours after induction, cadaverine inhibited CadC such
+                that there was almost no visible chromoprotein expression.
+            </p>
+            <p>
+                At six hours and twenty-four hours after induction, we measured the absorbance of our PBS-washed
+                pellets, using a plate reader, and obtained both an endpoint/kinetic read at 588 nm (the wavelength of
+                maximum absorbance for amilCP) and a spectra read from 400 nm–700 nm with 10 nm steps. All readings were
+                blanked to PBS.
+            </p>
+
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-4-1-sixhourgraph.avif"
+                        alt="A graph labeled After 6 hours showing wavelengths from 400–700 nanometers on the x-axis versus absorbance on the y-axis. Three slightly wobbly curves, colored blue, red, and yellow, slope downward. The blue line has a slight bump before the 600 nanometers mark.">
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-4-2-twentyfourhourgraph.avif"
+                        alt="A graph labeled After 24 hours showing wavelengths from 400–700 nanometers on the x-axis versus absorbance on the y-axis. Three slightly wobbly curves, colored blue, red, and yellow, slope downward. The blue and red lines have noticeable bumps before the 600 nanometers mark, while the yellow line has no bump.">
+                </figure>
+            </div>
+            <p class="figure-caption text-center mt-2 px-md-5">
+                Wavelength versus absorbance graphs comparing the readouts after 6 hours and 24 hours of incubation.
+            </p>
+
+            <p>
+                In both graphs, all three spectra are shifted such that they share the same absorbance at 400 nm. Light
+                scattering by bacterial cells produces a substantial background signal that is strongest at shorter
+                wavelengths and gradually decreases as the wavelength increases. In both graphs, there was a clear bump
+                at 588 nm for the 0 mM cadaverine sample. The 4 mM cadaverine samples were flat in the 6-hour graph but
+                had a visible bump at 24 hours. In contrast, the 40 mM cadaverine samples were flat around the 588 nm
+                wavelength in both graphs, indicating that there was no significant chromoprotein expression at the time
+                the reading was taken. In other words, chromoprotein expression is dependent on time, and increased time
+                results in increased chromoprotein expression. If this pathway was inverted to include the CI repressor,
+                based on this assay, we would see chromoprotein expression at 4 mM cadaverine after 6 hours.
+            </p>
+
+            <p>
+                <strong>
+                    Cadaverine assay with increased resolution (measured at 8 different cadaverine concentrations rather
+                    than 3):
+                </strong>
+            </p>
+            <p>
+                To achieve higher resolution in assessing CadC sensitivity to cadaverine, we tested more cadaverine
+                concentrations. We tested 1 ml cultures with cadaverine concentrations of 0 mM, 0.5 mM, 1 mM, 2 mM, 4 mM,
+                8 mM, 20 mM, and 40 mM, with two replicates of each concentration. After growing the cultures for 7
+                hours, we centrifuged the cultures to create pellets and washed the pellets in PBS. We then measured the
+                absorbance using endpoint/kinetic reading at 588 nm and spectral reading from 400–700 nm. We also
+                included PBS as blanks.
+            </p>
+
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-5-1-absorbance-after-7-hours-a-replicates.avif"
+                        alt="A graph labeled Absorbance after 7 hours (A replicates), showing wavelengths from 500–700 nanometers on the x-axis and absorbance on the y-axis. Four curves slope downward, with a bump before 600 nanometers in the blue (0 millimolar) and red (0.5 millimolar) lines.">
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-5-2-absorbance-after-7-hours-b-replicates.avif"
+                        alt="A graph labeled Absorbance after 7 hours (B replicates), showing wavelengths from 500–700 nanometers on the x-axis and absorbance on the y-axis. Four curves slope downward, with a bump before 600 nanometers in the blue (0 millimolar) and red (0.5 millimolar) lines.">
+                </figure>
+            </div>
+            <p class="figure-caption text-center mt-2 px-md-5">
+                Absorbance curves of 0 mM, 0.5 mM, 1 mM, and 2 mM cadaverine samples after 7 hours of incubation.
+                The first graph shows replicate set A, while the second shows replicate set B.
+            </p>
+
+            <p>
+                In these graphs, absorbance curves are shifted to be evenly spaced by 0.01 absorbance units apart at
+                wavelength 500 nm such that the bumps at approximately 588 nm do not collide. Light scattering by bacterial
+                cells produces a substantial background signal that is strongest at shorter wavelengths and gradually
+                decreases as the wavelength increases. For all concentrations, the replicates show similar curves, with
+                the odd bumps for the 0.5 mM B replicate indicating an outlier sample.
+            </p>
+            <p>
+                After 7 hours of incubation, we see that there is a bump at approximately 588 nm for the 0 mM and 0.5 mM
+                lines but negligible bumps at 1 mM and 2 mM. The absorbance curves for 4 mM, 8 mM, 20 mM, and 40 mM are
+                similar, all showing negligible bumps at 588 nm. This suggests that the response threshold after 7 hours
+                lies between 0.5 mM and 1 mM of cadaverine. Should the pathway be inverted by adding the CI repressor
+                (see the design below in the future work section), we expect a biosensor that is uncolored in the absence
+                of cadaverine and produces a blue color at a cadaverine concentration between 0.5 mM and 1 mM.
+            </p>
+            <p>
+                Given that definitively spoiled meat (9 days after packaging) releases around 2 mM of cadaverine (Chmiel
+                et al., 2022), we see that our cadaverine biosensor could likely detect spoiled meat. Additionally,
+                Chmiel et al. (2022) noted that chicken meat was marked as spoiled as early as 6 days after packaging,
+                corresponding to approximately 0.3 mM of cadaverine. With our current assay results, it is clear that our
+                construct still needs sensitivity improvements, but the degree of improvement is feasible and within 10x
+                magnitude. For instance, the sensitivity mutation E468D (Haneburger et al., 2012) should result in a
+                twofold improvement in sensitivity of CadC to cadaverine, feasibly bringing our biosensor into the
+                relevant range.
+            </p>
+
+            <p><strong>Cadaverine assay (compare different IPTG levels)</strong></p>
+            <p>
+                Last but not least, we ran a cadaverine assay using two different IPTG concentrations. We tested
+                cultures with cadaverine concentrations of 0 mM, 2 mM, 4 mM, 8 mM, and 40 mM, as well as with IPTG
+                concentrations of 0 mM and 0.125 mM. We chose 0.125 mM IPTG as it is the lowest IPTG concentration that
+                still produces a visible colorimetric output in LB broth (as demonstrated by our IPTG induction assay).
+                After growing the cultures for 48 hours, we washed the cultures with PBS and measured absorbance.
+            </p>
+
+            <div class="row justify-content-center align-items-start g-4 py-3">
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-6-1-absorbance-curves-after-48-hours-0mm-iptg.avif"
+                        alt="A graph labeled Absorbance after 48 hours (0 millimolar IPTG), showing wavelengths from 450–700 nanometers on the x-axis and absorbance on the y-axis. Five curves slope downward in blue, red, yellow, green, and orange. There is a sizable bump before 600 nanometers in all lines except the orange line, representing 40 millimolar cadaverine.">
+                </figure>
+                <figure class="col-12 col-md-6 mb-0">
+                    <img class="img-fluid rounded d-block mx-auto w-100"
+                        src="https://static.igem.wiki/teams/6080/wiki/engineering/cycle-4/cycle-4-test-6-2-absorbance-curves-after-48-hours-0-125mm-iptg.avif"
+                        alt="A graph labeled Absorbance after 48 hours (0.125 millimolar IPTG), showing wavelengths from 450–700 nanometers on the x-axis and absorbance on the y-axis. Five curves slope downward in blue, red, yellow, green, and orange. There is a strong bump before 600 nanometers in all but the orange line, which represents 40 millimolar cadaverine and has a small bump.">
+                </figure>
+            </div>
+            <p class="figure-caption text-center mt-2 px-md-5">
+                Absorbance curves of 0 mM, 2 mM, 4 mM, 8 mM, and 40 mM cadaverine samples after 48 hours of incubation.
+                The first graph shows the 0 mM IPTG samples, while the second shows the 0.125 mM IPTG samples.
+            </p>
+        </section>
+
+        <section id="references" class="mb-5">
+            <h2>References</h2>
+            <hr />
+
+            <p><em>BioRender: Scientific figure and illustration software</em>. (n.d.). Retrieved October 17, 2026, from
+                <a href="https://www.biorender.com/">https://www.biorender.com/</a></p>
+
+            <p><em>UniProt</em>. (n.d.). UniProt. Retrieved October 17, 2026, from <a
+                    href="https://www.uniprot.org/uniprotkb/P23890/entry">https://www.uniprot.org/uniprotkb/P23890/entry</a>
+            </p>
+
+            <p><em>iGEM registry, BBa_K592009</em>. (n.d.). iGEM Registry. Retrieved October 17, 2026, from <a
+                    href="https://registry.igem.org/parts/bba-k592009">https://registry.igem.org/parts/bba-k592009</a>
+            </p>
+
+            <p><em>iGEM registry, BBa_C0051</em>. (n.d.). iGEM Registry. Retrieved October 17, 2026, from <a
+                    href="https://registry.igem.org/parts/bba-c0051">https://registry.igem.org/parts/bba-c0051</a></p>
+
+            <p><em>SnapGene | Software for everyday molecular biology</em>. Retrieved October 17, 2026, from <a
+                    href="https://www.snapgene.com/">https://www.snapgene.com/</a></p>
+
+            <p><em>Q5 Site-Directed Mutagenesis Kit | NEB</em>. Retrieved October 17, 2026, from <a
+                    href="https://www.neb.com/en-us/products/e0554-q5-site-directed-mutagenesis-kit">https://www.neb.com/en-us/products/e0554-q5-site-directed-mutagenesis-kit</a>
+            </p>
+
+            <p><em>Plasmidsaurus – sequencing as a service company</em>. (n.d.). Plasmidsaurus. Retrieved October 17,
+                2026, from <a href="https://plasmidsaurus.com/">https://plasmidsaurus.com/</a></p>
+
+            <p>Hossain, A., Lopez, E., Halper, S. M., Cetnar, D. P., Reis, A. C., Strickland, D., Klavins, E., &amp;
+                Salis, H. M. (2020). Automated design of thousands of nonrepetitive parts for engineering stable genetic
+                systems. <em>Nature Biotechnology, 38</em>(12), 1466–1475. <a
+                    href="https://doi.org/10.1038/s41587-020-0584-2">https://doi.org/10.1038/s41587-020-0584-2</a></p>
+
+            <p>Küper, C., &amp; Jung, K. (2005). CadC-Mediated Activation of the cadBA Promoter in Escherichia coli.
+                <em>Microbial Physiology, 10</em>(1), 26–39. <a
+                    href="https://doi.org/10.1159/000090346">https://doi.org/10.1159/000090346</a></p>
+
+            <p>Calvopiña-Chavez, D. G., Gardner, M. A., &amp; Griffitts, J. S. (2022). Engineering efficient termination
+                of bacteriophage T7 RNA polymerase transcription. <em>G3: Genes, Genomes, Genetics, 12</em>(6), Article
+                jkac070. <a
+                    href="https://doi.org/10.1093/g3journal/jkac070">https://doi.org/10.1093/g3journal/jkac070</a></p>
+
+            <p>Kensy, F., Zang, E., Faulhammer, C., Tan, R.-K., &amp; Büchs, J. (2009). Validation of a high-throughput
+                fermentation system based on online monitoring of biomass and fluorescence in continuously shaken
+                microtiter plates. <em>Microbial Cell Factories, 8</em>(1), 31. <a
+                    href="https://doi.org/10.1186/1475-2859-8-31">https://doi.org/10.1186/1475-2859-8-31</a></p>
+
+            <p>Ude, S. C. M. (2013). The role of elongation factor EF-P in translation and in copy number control of the
+                transcriptional regulator CadC in Escherichia coli [Doctoral dissertation,
+                Ludwig-Maximilians-Universität München]. Electronic Theses and Dissertations of LMU Munich. <a
+                    href="https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf">https://edoc.ub.uni-muenchen.de/16309/1/Ude_Susanne.pdf</a>
+            </p>
+
+            <p>Haneburger, I., Eichinger, A., Skerra, A., &amp; Jung, K. (2011). New insights into the signaling
+                mechanism of the pH-responsive, membrane-integrated transcriptional activator CadC of Escherichia coli.
+                <em>Journal of Biological Chemistry, 286</em>(12), 10681–10689. <a
+                    href="https://doi.org/10.1074/jbc.M110.196923">https://doi.org/10.1074/jbc.M110.196923</a></p>
+
+            <p>Chmiel, M., Roszko, M., Hać-Szymańczuk, E., Cegiełka, A., Adamczak, L., Florowski, T., Pietrzak, D.,
+                Bryła, M., &amp; Świder, O. (2022). Changes in the microbiological quality and content of biogenic
+                amines in chicken fillets packed using various techniques and stored under different conditions.
+                <em>Food Microbiology, 102</em>, 103920. <a
+                    href="https://doi.org/10.1016/j.fm.2021.103920">https://doi.org/10.1016/j.fm.2021.103920</a></p>
+
+            <p>Haneburger, I., Fritz, G., Jurkschat, N., Tetsch, L., Eichinger, A., Skerra, A., Gerland, U., &amp; Jung,
+                K. (2012). Deactivation of the E. coli pH stress sensor CadC by cadaverine. <em>Journal of Molecular
+                    Biology, 424</em>(1–2), 15–27. <a
+                    href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
+
+            <p>The Alper Lab. (n.d.). Retrieved October 17, 2026, from <a
+                    href="https://utw10252.utweb.utexas.edu/">https://utw10252.utweb.utexas.edu/</a></p>
+
         </section>
     </main>
 </div>
