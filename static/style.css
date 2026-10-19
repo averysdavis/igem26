@@ -3,7 +3,7 @@
 /*Scrollspy*/
 #scrollspy-nav .nav-link {
   color: #000000 !important;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 #scrollspy-nav{
@@ -44,4 +44,11 @@ mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+/* Images inside numbered lists span the full column width; captions stay put */
+li > figure.figure-flush > img {
+  margin-left: -2rem;
+  width: calc(100% + 2rem);
+  max-width: none;
 }
