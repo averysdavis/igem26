@@ -21,20 +21,68 @@
 }
 
 .scroll-container {
+    --logo-gap: 50px;
     display: inline-flex;
     align-items: center;
-    gap: 50px;
+    gap: var(--logo-gap);
     width: max-content;
     /* Animation removed - handled by JS */
 }
 
+/* The duplicated set is one flex child, so it needs the same spacing inside it
+   as the original set has; otherwise the two halves differ in width and the
+   loop jumps when it resets */
+.scroll-container > div[aria-hidden="true"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--logo-gap);
+    flex-shrink: 0;
+}
+
+/* One box per logo, so a wide wordmark can't take up more of the strip than a
+   compact mark; object-fit keeps each logo in proportion inside its box */
 .scroll-container img {
+    width: 280px;
     height: 150px;
+    object-fit: contain;
     background-color: white;
     border-radius: 20px;
     padding: 10px;
     flex-shrink: 0;
     /* Prevent images from shrinking */
+}
+
+/* School logos (Team): a narrower box and smaller gap, so the square crests
+   don't end up marooned in white space */
+.school-logos .scroll-container {
+    --logo-gap: 28px;
+}
+
+.school-logos .scroll-container img {
+    width: 250px;
+    height: 180px;
+}
+
+/* Logos that are a solid block of artwork reaching their own edges: let them
+   use the full width and round the artwork itself rather than the box around it */
+.scroll-container img.logo-wide {
+    width: 390px;
+    height: auto;
+    padding: 0;
+    border-radius: 8px;
+}
+
+/* Sponsor logos (Appreciation) sit square, in a larger box than the school logos */
+.sponsor-logos .scroll-container img {
+    width: 360px;
+    height: 190px;
+    border-radius: 0;
+    padding: 6px;
+}
+
+/* This one is nearly square, so filling the box makes it tower over the wordmarks */
+.sponsor-logos .scroll-container img.logo-short {
+    height: 150px;
 }
 
 /* Pause button: same look as the Human Practices "Disable animation" button (timeline.css) */

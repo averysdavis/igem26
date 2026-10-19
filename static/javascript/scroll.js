@@ -1,5 +1,6 @@
 const autoscroll = document.querySelector('.autoscroll');
 const scrollContainer = document.querySelector('.scroll-container');
+const duplicateSet = scrollContainer.querySelector('[aria-hidden="true"]');
 
 // Start paused for visitors who asked their system for reduced motion
 let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,8 +12,9 @@ function animateScroll() {
     if (!isPaused) {
         scrollPosition -= scrollSpeed;
         
-        // Reset position when we've scrolled one complete set of images
-        const containerWidth = scrollContainer.scrollWidth / 2; // Since we have duplicates
+        // Reset position when we've scrolled one complete set of images. The
+        // duplicate's offset is that exact distance, gap included.
+        const containerWidth = duplicateSet ? duplicateSet.offsetLeft : scrollContainer.scrollWidth / 2;
         if (-scrollPosition >= containerWidth) {
             scrollPosition += containerWidth;
         }
