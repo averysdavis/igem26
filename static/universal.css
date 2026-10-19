@@ -110,6 +110,11 @@ body {
   outline: transparent solid 2px;
 }
 
+/* The skip link's target takes focus programmatically, so it needs no focus ring */
+#skip:focus {
+  outline: none;
+}
+
 /*Accordion*/
 .accordion-button {
   background-color: #492b74;

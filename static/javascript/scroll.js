@@ -1,7 +1,8 @@
 const autoscroll = document.querySelector('.autoscroll');
 const scrollContainer = document.querySelector('.scroll-container');
 
-let isPaused = false;
+// Start paused for visitors who asked their system for reduced motion
+let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scrollPosition = 0;
 let animationId = null;
 const scrollSpeed = 2.5; // Adjust this value to control speed (higher = faster)
@@ -28,11 +29,18 @@ animateScroll();
 // Toggle pause/resume from the button (mouse + keyboard) or by clicking the strip
 const toggleButton = document.querySelector('.autoscroll-toggle');
 
-function togglePause() {
-    isPaused = !isPaused;
+function syncButton() {
     toggleButton.textContent = isPaused ? 'Resume scrolling' : 'Pause scrolling';
     toggleButton.setAttribute('aria-pressed', String(isPaused));
 }
+
+function togglePause() {
+    isPaused = !isPaused;
+    syncButton();
+}
+
+// Label the button for whichever state we started in
+syncButton();
 
 toggleButton.addEventListener('click', togglePause);
 autoscroll.addEventListener('click', togglePause);

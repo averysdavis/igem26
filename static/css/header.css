@@ -5,6 +5,8 @@ header {
     justify-content: center;
     align-items: center;
 
+    /* Fallback so the white title stays readable if the image doesn't load */
+    background-color: #492b74;
     background-image: var(--header-image);
     background-size: cover;
     background-position: center;

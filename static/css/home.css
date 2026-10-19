@@ -41,6 +41,8 @@ header {
   justify-content: center;
   align-items: center;
 
+  /* Fallback so the white title stays readable if the image doesn't load */
+  background-color: #492b74;
   background-image: url("https://static.igem.wiki/teams/6080/wiki/general/headers/home.avif");
   background-size: cover;
   background-position: center;
