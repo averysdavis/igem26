@@ -215,7 +215,7 @@ endblock %} {% block extra_css %}
                   <h4>Advice</h4>
                   <object type="application/pdf" class="landscape-pdf pb-2"
                     title="How to make a scientific presentation PDF"
-                    data="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez-presentation.pdf">
+                    data-src="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez-presentation.pdf">
                     <p>Your browser can't display this PDF inline. <a
                         href="https://static.igem.wiki/teams/6080/wiki/engagement/human-practices/hernandez-presentation.pdf">
                         Open the how to make a scientific presentation PDF</a>.
@@ -976,4 +976,5 @@ endblock %} {% block extra_css %}
 
 {% block extra_js %}
 <script type="text/javascript" src="{{ url_for('static', filename='javascript/timeline.js') }}"></script>
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/object-load.js') }}"></script>
 {% endblock %}

@@ -1,5 +1,10 @@
 /*This CSS applies to everything except the home page */
 
+/* Keep keyboard-focused elements from scrolling up underneath the fixed navbar */
+html {
+  scroll-padding-top: 70px;
+}
+
 /*Scrollspy*/
 #scrollspy-nav .nav-link {
   color: #000000 !important;
@@ -44,6 +49,11 @@ mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+}
+
+/* Inline equations a little wider than a narrow screen shrink to fit instead of widening the page */
+mjx-container:not([display="true"]) > svg {
+  max-width: 100%;
 }
 
 /* Images inside numbered lists span the full column width; captions stay put */

@@ -8,13 +8,14 @@
     cursor: pointer;
 }
 
+/* White fade on both edges; spans the strip's full height so it covers the tallest logos too */
 .autoscroll::after {
     content: "";
     position: absolute;
     top: 0;
+    bottom: 0;
     left: 0;
     right: 0;
-    height: 150px;
     background: linear-gradient(to right, #ffffff 0%, transparent 10%, transparent 90%, #ffffff 100%);
     pointer-events: none;
     z-index: 2;

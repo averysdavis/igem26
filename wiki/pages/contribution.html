@@ -170,7 +170,7 @@
                                 href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf"
                                 aria-label="Open PDF in this tab: Codon Bingo Instructions">Open PDF in this tab</a>
                             <object type="application/pdf" class="portrait-pdf" title="Codon Bingo Instructions PDF"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/codon-bingo-instruction.pdf">Open
                                         the Codon Bingo Instructions PDF</a>.</p>
@@ -200,7 +200,7 @@
                                 href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf"
                                 aria-label="Open PDF in this tab: Hillview Bracelet Activity">Open PDF in this tab</a>
                             <object type="application/pdf" class="portrait-pdf" title="Hillview Bracelet Activity PDF"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/hillview-activity.pdf">Open
                                         the Hillview Bracelet Activity</a>.</p>
@@ -221,7 +221,7 @@
                                 href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf"
                                 aria-label="Open PDF in this tab: Hillview Trait Cards">Open PDF in this tab</a>
                             <object type="application/pdf" class="portrait-pdf" title="Hillview Trait Cards PDF"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/trait-cards-hillview.pdf">Open
                                         the Hillview Trait Cards</a>.</p>
@@ -249,7 +249,7 @@
                                 href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf"
                                 aria-label="Open PDF in this tab: Cheese Making Activity">Open PDF in this tab</a>
                             <object type="application/pdf" class="portrait-pdf" title="Cheese Making Activity PDF"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/cheese-making-activity-for-temple-visit.pdf">Open
                                         the Cheese Making Activity PDF</a>.</p>
@@ -280,7 +280,7 @@
                                 tab</a>
                             <object type="application/pdf" class="portrait-pdf"
                                 title="Strawberry DNA Extraction Protocol PDF (English)"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf"
                                 lang="en">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-english.pdf">Open
@@ -305,7 +305,7 @@
                                 tab</a>
                             <object type="application/pdf" class="portrait-pdf"
                                 title="Strawberry DNA Extraction Protocol PDF (Gujarati)"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf"
                                 lang="gu">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-gujarati.pdf">Open
@@ -330,7 +330,7 @@
                                 tab</a>
                             <object type="application/pdf" class="portrait-pdf"
                                 title="Strawberry DNA Extraction Protocol PDF (Hindi)"
-                                data="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf"
+                                data-src="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf"
                                 lang="hi">
                                 <p>Your browser can't display this PDF inline. <a
                                         href="https://static.igem.wiki/teams/6080/wiki/engagement/inclusivity/strawberry-dna-protocol-translation-hindi.pdf">Open
@@ -354,4 +354,8 @@
     </main>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+<script type="text/javascript" src="{{ url_for('static', filename = 'javascript/object-load.js') }}"></script>
 {% endblock %}

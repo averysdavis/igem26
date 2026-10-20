@@ -28,6 +28,17 @@
     filter: grayscale(0%);
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .team-card,
+    .team-image {
+        transition: none;
+    }
+
+    .team-card:hover {
+        transform: none;
+    }
+}
+
 .role-tag {
     display: inline-block;
     padding: 6px 16px;

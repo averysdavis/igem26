@@ -6,11 +6,17 @@ const duplicateSet = scrollContainer.querySelector('[aria-hidden="true"]');
 let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let scrollPosition = 0;
 let animationId = null;
-const scrollSpeed = 2.5; // Adjust this value to control speed (higher = faster)
+const scrollSpeed = 150; // Pixels per second (higher = faster)
+let lastTime = null;
 
-function animateScroll() {
+function animateScroll(time) {
+    // Move by elapsed time, not per frame, so the speed is the same on 60Hz and 120Hz screens.
+    // Cap the step so returning to a background tab doesn't make the strip jump.
+    const elapsed = lastTime === null ? 0 : Math.min(time - lastTime, 100) / 1000;
+    lastTime = time;
+
     if (!isPaused) {
-        scrollPosition -= scrollSpeed;
+        scrollPosition -= scrollSpeed * elapsed;
         
         // Reset position when we've scrolled one complete set of images. The
         // duplicate's offset is that exact distance, gap included.
@@ -26,7 +32,7 @@ function animateScroll() {
 }
 
 // Start the animation
-animateScroll();
+animationId = requestAnimationFrame(animateScroll);
 
 // Toggle pause/resume from the button (mouse + keyboard) or by clicking the strip
 const toggleButton = document.querySelector('.autoscroll-toggle');
