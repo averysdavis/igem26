@@ -46,7 +46,7 @@
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto"
                     src="https://static.igem.wiki/teams/6080/wiki/engineering/initial-considerations-cadc-ci-amilcp-pathway.avif"
-                    alt="A diagram of our synthetic pathway, depicting how cadaverine controls chromoprotein expression. A promoter + lac regulator controls cad C production, activating the cad B A promoter when there is no cadaverine. The cad B A promoter drives production of the C I repressor, which inhibits the C I-repressible promoter. The C I-repressible promoter drives  amil C P expression (blue chromoprotein).">
+                    alt="A diagram of our synthetic pathway, depicting how cadaverine controls chromoprotein expression. A promoter + lac operator controls cad C production, activating the cad B A promoter when there is no cadaverine. The cad B A promoter drives production of the C I repressor, which inhibits the C I-repressible promoter. The C I-repressible promoter drives  amil C P expression (blue chromoprotein).">
                 <figcaption class="figure-caption text-center mt-2 px-md-5">
                     A diagram of our synthetic cadaverine pathway, designed such that increased concentrations of
                     cadaverine
@@ -70,7 +70,7 @@
                 pathway. This plasmid contains:
             </p>
             <ol>
-                <li>cadC under a T7 promoter and the lac operon</li>
+                <li>cadC under a T7 promoter and the lac operator</li>
                 <li>A CI repressor and LVA tag under the cadBA promoter</li>
                 <li>amilCP under a CI-repressible promoter</li>
             </ol>
@@ -100,7 +100,7 @@
             <h3>Build</h3>
             <p>
                 We ordered both plasmids from Twist. Both plasmid constructs were successfully transformed into our NEB
-                T7 express competent <em>E. coli</em>. The following image shows the transformation results of
+                T7 Express Competent <em>E. coli</em>. The following image shows the transformation results of
                 pET-28a(+)_amilCP.
             </p>
             <figure class="py-3">
@@ -122,7 +122,7 @@
             </p>
             <p>
                 In a similar manner, we transformed our bacteria with pET_cadC_CI_amilCP, using controls as confirmation
-                as successful transformation.
+                of successful transformation.
             </p>
 
             <h3>Test</h3>
@@ -132,7 +132,7 @@
                 expected to show a strong blue color. Additionally, given that our LB was not adjusted to pH 5.5, our
                 induced pET-28a(+)_cadC_CI_amilCP cultures were also expected to be blue, as cadC would not activate the
                 CI repressor gene. However, both of our induced cultures were distinctly non-blue, as evidenced by the
-                images below. To resolve this issue, we sequenced our cultures.
+                images below. To troubleshoot, we sequenced our cultures.
             </p>
             <div class="row justify-content-center align-items-start g-4 py-3">
                 <figure class="col-12 col-md-6 mb-0">
@@ -179,7 +179,7 @@
                 not have triggered the production of CI repressor, thus causing expression of amilCP. However, our
                 results show that there is no amilCP expression. A Claude review of our sequences revealed two possible
                 reasons: a leaky promoter and a leaky terminator. To answer this question, we built another plasmid,
-                which we then characterized in the DBTL cycle 2.
+                which we then characterized in DBTL cycle 2.
             </p>
         </section>
 
@@ -201,7 +201,7 @@
                 easier to troubleshoot. This plasmid, pET_cadC_amilCP, contained the following components:
             </p>
             <ol>
-                <li>cadC under a T7 promoter and the lac operon</li>
+                <li>cadC under a T7 promoter and the lac operator</li>
                 <li>amilCP under the cadBA promoter</li>
             </ol>
             <p>Both of these genes have T7 terminators at the end and the same RBS (sequence provided by our mentor,
@@ -369,7 +369,7 @@
             <h3>Test</h3>
             <p>
                 We ran an induction assay with our pET-28a(+)_amilCP SDM cultures, where pET-28a(+)_amilCP SDM cultures
-                #1.2 and #.13 were treated with no IPTG (uninduced) and 1 mM IPTG (induced).
+                #1.2 and #1.3 were treated with no IPTG (uninduced) and 1 mM IPTG (induced).
             </p>
             <figure class="py-3">
                 <img class="img-fluid rounded d-block mx-auto col-12 col-lg-8"
@@ -391,7 +391,7 @@
             <p>
                 We were able to use the pET-28a(+)_amilCP SDM #1.3 culture to perform a chromoprotein gradient, a
                 reference for our dry-lab team to utilize while building the mathematical model. We prepared induced
-                (1mM) and uninduced cultures of culture #1.3, and created a 1:2 serial dilution series to build a
+                (1mM IPTG) and uninduced cultures of culture #1.3, and created a 1:2 serial dilution series to build a
                 chromoprotein gradient and its corresponding control. This allowed us to measure absorbance of varying
                 chromoprotein levels while accounting for bacterial interference with our uninduced control.
             </p>
@@ -432,12 +432,12 @@
             </p>
             <ol>
                 <li>
-                    We changed the T7-lacO promoter to SLP2018-2-1208 promoter (Hossain et al., 2022) with a lac
-                    regulator. SLP2018-2-1208 is a weaker promoter, and we paired the SLP2018-2-1208-lacO with a strong
+                    We changed the T7-lacO promoter to SLP2018-2-1208 promoter (Hossain et al., 2020) with a lac
+                    operator. SLP2018-2-1208 is a weaker promoter, and we paired the SLP2018-2-1208-lacO with a strong
                     RBS in hopes of achieving moderate cadC expression while preventing readthrough.
                 </li>
                 <li>
-                    We added the H-NS silencer regions (Kuper &amp; Jung et al., 2006) to the cadBA promoter, extending
+                    We added the H-NS silencer regions (Küper &amp; Jung, 2005) to the cadBA promoter, extending
                     the
                     cadBA promoter back to -500 before the transcriptional start point. We realized that our earlier
                     version of the cadBA promoter did not contain the entirety of the H-NS silencer region, allowing for
@@ -445,9 +445,10 @@
                     we ensure that there is no chromoprotein expression without CadC present.
                 </li>
                 <li>
-                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator with 91% to 98%
-                    termination efficiency (Calvopiña-Chavez et al., 2022). By comparison, the T7 terminator we used
-                    previously had a 62-80% termination efficiency (Calvopiña-Chavez et al., 2022).
+                    We switched the wild-type T7 terminator to T7 hyb1, an optimized hybrid terminator for both T7
+                    polymerase and native <em>E. coli</em> polymerase with 91% to 98% termination efficiency
+                    (Calvopiña-Chavez et al., 2022). By comparison, the T7 terminator we used previously had a 62-80%
+                    termination efficiency (Calvopiña-Chavez et al., 2022).
                 </li>
             </ol>
             <p>
@@ -507,7 +508,7 @@
                 The one oddity is that CadC should only activate under high lysine concentrations, low pH, and low
                 cadaverine concentrations. While LB broth naturally contains high amounts of lysine, the broth was not
                 buffered to have low pH, and LB naturally becomes more alkaline as bacteria grow (Kensy et al., 2009).
-                We later realized that this is due to our leaky T7-lacO promoter causing extra expression of CadC under
+                We later realized that this is due to our leaky SLP2018-2-1208-lacO promoter causing extra expression of CadC under
                 0 mM IPTG, and this additional CadC (beyond the native levels of CadC) drives pH-independent expression
                 (Ude, 2013). This is discussed in more depth below.
             </p>
@@ -556,7 +557,7 @@
                 The similarities between the absorbance curves for the unbuffered LB cultures versus the pH-buffered LB
                 cultures indicates that our construct’s function does not depend on pH. In wild-type <em>E. coli</em>,
                 CadC
-                requires a pH of 5.8 for maximum activation or 6.6 to start activating, remaining dormant at a pH of 7.0
+                requires a pH of 5.8 for maximum activation or 6.6 for partial activation, remaining dormant at a pH of 7.0
                 (Haneburger et al., 2011). We utilized pH strips to verify that the unbuffered LB/Kan reached pH 7.3–7.7
                 after incubation, and that the pH-buffered LB/Kan maintained pH &lt; 6 after incubation.
             </p>
@@ -565,10 +566,10 @@
                 dissertation found that in the presence of large quantities of cadC, the cadBA promoter is activated in
                 spite of a pH above 7.0. We used the steady-state kinetic relation and the read-through percentage of
                 our construct’s terminators to calculate the quantity of cadC produced by our uninduced construct. Our
-                approximation found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in
+                estimate found that 63 CadC proteins are produced, nearly 21 times the 1 to 3 CadC produced in
                 native <em>E. coli</em> (Ude, 2013). This excess CadC production is likely due to our leaky lac
-                repressor, which does not completely shut off expression when there is no IPTG, thus causing excess CadC
-                production in uninduced IPTG conditions. The high concentration of CadC likely gave our plasmid pH
+                operator, which does not completely shut off expression when there is no IPTG, thus causing excess CadC
+                production in uninduced IPTG conditions. The high concentration of CadC likely gave our CadC pH
                 independence.
             </p>
 
@@ -964,8 +965,9 @@
                     Biology, 424</em>(1–2), 15–27. <a
                     href="https://doi.org/10.1016/j.jmb.2012.08.023">https://doi.org/10.1016/j.jmb.2012.08.023</a></p>
 
-            <p>The Alper Lab. (n.d.). Retrieved October 17, 2026, from <a
-                    href="https://utw10252.utweb.utexas.edu/">https://utw10252.utweb.utexas.edu/</a></p>
+            <p>Alper, H., Fischer, C., Nevoigt, E., &amp; Stephanopoulos, G. (2005). Tuning genetic control through
+                promoter engineering. <em>Proceedings of the National Academy of Sciences, 102</em>(36), 12678–12683. <a
+                    href="https://doi.org/10.1073/pnas.0504604102">https://doi.org/10.1073/pnas.0504604102</a></p>
 
         </section>
     </main>
