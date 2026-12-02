@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}Awards{% endblock %}
+{% block header_image %}https://static.igem.wiki/teams/6080/wiki/general/headers/awards.avif{% endblock %}
+{% block header %}Awards{% endblock %}
+
+{% block page_content %}
+<div class="row justify-content-center">
+    <main class="col-12">
+        <!-- gold medal -->
+        <figure class="d-flex flex-column align-items-center py-3">
+            <img src="https://static.igem.wiki/teams/6080/wiki/awards/medal-gold.avif"
+                class="img-fluid w-100" style="max-width: 350px;" alt="iGEM gold medal">
+        </figure>
+
+        <!-- team photos -->
+        <div class="row g-4 py-5 align-items-center">
+            <div class="col-12 col-lg-6">
+                <img src="https://static.igem.wiki/teams/6080/wiki/awards/team1.avif"
+                    class="d-block w-100 rounded-4" alt="14 kids wearing purple shirts holding up a gold medal.">
+            </div>
+            <div class="col-12 col-lg-6">
+                <img src="https://static.igem.wiki/teams/6080/wiki/awards/team2.avif"
+                    class="d-block w-100 rounded-4" style="aspect-ratio: 3475 / 2560; object-fit: cover;"
+                    alt="19 people wearing purple shirts in front of a large iGEM logo.">
+            </div>
+        </div>
+        <p class="text-center fs-1 pb-4">Thank you to everyone who made this gold medal possible!</p>
+    </main>
+</div>
+
+{% endblock %}
